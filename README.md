@@ -156,7 +156,7 @@ Ative o GitHub Pages na branch `main`, pasta raiz. O `index.html` gerado é a p�
 
 ## Tagalo
 
-O quarto idioma entrou no mesmo molde dos outros três: 8 portões de A1 a C1, 31 pontos de gramática, 68 questões autorais, baralhos de Baybayin e de primeiras palavras, 3 diálogos e 15 notas (língua, folclore, regiões, religião, história). O filipino não tem exame internacional de proficiência, por isso a escada segue o Quadro Europeu Comum.
+O quarto idioma entrou no mesmo molde dos outros três: 8 portões de A1 a C1, 34 pontos de gramática, 68 questões autorais, baralhos de Baybayin e de primeiras palavras, 3 diálogos e 15 notas (língua, folclore, regiões, religião, história). O filipino não tem exame internacional de proficiência, por isso a escada segue o Quadro Europeu Comum.
 
 O tagalo é uma língua austronésia e não usa caracteres chineses; o que o liga aos outros três é a história. Os laços com a China (comércio de Fujian, empréstimos do hokkien, Binondo, galeões de Manila) e com o Japão (Dilao, ocupação de 1942 a 1945) são antigos. Com a Coreia, são do século XX em diante (Guerra da Coreia, intercâmbio recente).
 
