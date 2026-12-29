@@ -11,10 +11,10 @@ O nome vem do estreito de Kanmon (關門), diante de Shimonoseki, onde foi assin
 | Parte | Conteúdo |
 | --- | --- |
 | Escadas de níveis | Japonês N5 a N1; mandarim HSK 1 a 6 e faixa 7 a 9; coreano TOPIK 1 a 6. Cada nível traz a exigência oficial e o que se espera conseguir fazer |
-| Portões | 27 portões (9 por idioma). O seguinte abre com 60% de domínio no anterior; o nível seguinte abre quando 60% dos portões do nível chegam a 60% |
-| Nivelamento | Até 3 questões por nível; sobe enquanto houver 2 acertos. Define a entrada e serve de resultado inicial no painel |
-| Arsenal teórico | 124 pontos de gramática com exemplos e áudio; 18 notas de cultura e história (6 por idioma) e 7 notas que ligam os três |
-| Prática | 159 questões autorais (lacunas e frases para montar) e 410 itens gerados dos decks: leitura da escrita, significado e escuta |
+| Portões | 27 portões (9 por idioma). O seguinte abre com 60% de domínio e evidência mínima no anterior; o nível seguinte abre quando 60% dos portões do nível cumprem isso |
+| Nivelamento | Teste adaptativo de 10 a 24 questões, com parada por erro-padrão. Define a entrada e serve de resultado inicial no painel |
+| Arsenal teórico | 124 pontos de gramática com exemplos e áudio; 51 notas por país, em cinco categorias (língua e sociedade, folclore, regiões, religião, história), e 7 notas que ligam os três |
+| Prática | 228 questões autorais (lacunas e frases para montar, de 8 a 10 por portão) e 410 itens gerados dos decks: leitura da escrita, significado e escuta |
 | Cartões | Repetição espaçada em caixas de Leitner (1, 3, 7, 14 e 30 dias) |
 | Diálogos | 3 por idioma, com áudio e modo de papel |
 | Escrita | Quadro para traçar sobre o modelo; ordem dos traços animada no japonês |
@@ -23,6 +23,36 @@ O nome vem do estreito de Kanmon (關門), diante de Shimonoseki, onde foi assin
 | Tarefas | Lista de pendências e roteiro de 12 semanas |
 
 O conteúdo dos níveis acima do inicial cobre os pontos centrais de cada nível e cresce por pacotes em `src/data_levels.js`. Ele não substitui um curso completo de cada nível.
+
+## Do protótipo ao Kanmon
+
+O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos com a família de ferramentas e da ampliação de escopo.
+
+| Aspecto | No protótipo (Wikawise) | No Kanmon |
+| --- | --- | --- |
+| Arquitetura | Página estática única gerada de `src/` por `build.py` | Mantida |
+| Motor de modelos | Elo/Rasch pilota; TRI 3PL, BKT, PFA e AFM como sombras | Mantido, sem alterar `models.js` |
+| Log | Uma linha por resposta | Mantido, com seis campos a mais: `tl`, `rt`, `conf`, `src`, `sid`, `pos` |
+| Tutor de IA | Chave do aluno; não dá nota nem altera o modelo | Mantido; recebe o modelo do aluno; questões geradas passam por um portão de forma |
+| Escopo | Mandarim (HSK 3.0) | Japonês, mandarim e coreano, cada um com a escada da própria língua |
+| Nivelamento | Não havia | Teste adaptativo de comprimento variável |
+| Avanço entre unidades | 60% de domínio | 60% de domínio e evidência mínima por habilidade |
+| Posição do item e acerto casual | O acerto casual entrava nos modelos; a posição não era registrada | A posição vai para o log; o painel mostra o efeito de posição e o acerto além do acaso |
+| Learning analytics | Relatório de domínio, acerto e métricas dos modelos | Painel em quatro camadas, com ganho desde o resultado inicial |
+| Dinâmicas de estudo | Prática livre por unidade | Sessão guiada, revisão dos próprios erros, confiança declarada |
+| Teoria | Gramática e vocabulário | Gramática, folclore, regiões, religião e história |
+
+## Quantas questões, e por quê
+
+Nenhum número de questões é fixo.
+
+**Nivelamento (teste adaptativo).** Modelo de TRI de 3 parâmetros, com discriminação 1,2, acerto casual do próprio item e dificuldade definida pelo nível do item numa escala comum. A habilidade é estimada por média a posteriori. Cada questão é escolhida pela informação de Fisher na habilidade atual (Lord, 1980), com sorteio entre as três melhores e balanceamento das habilidades cobertas (Kingsbury e Zara, 1989). O teste para quando o erro-padrão chega a 0,50, com mínimo de 10 e máximo de 24 questões (Weiss e Kingsbury, 1984). O nível de entrada é o primeiro em que a chance de acertar um item típico fica abaixo de 75%.
+
+**Avanço em cada portão (evidência mínima).** O portão seguinte só é liberado com 60% de domínio e com 2 respostas por ponto de teoria (de 8 a 14), sendo ao menos 2 em cada habilidade que o portão trabalha. A decisão sai quando há evidência suficiente, como nos testes de domínio de comprimento variável (Wald, 1947; Reckase, 1983) e na aprendizagem para o domínio (Bloom, 1968; Corbett e Anderson, 1994). A tela mostra a estimativa de quantas questões faltam, calculada com o acerto do próprio aluno naquele portão.
+
+Assim a quantidade depende do aluno, do portão e das habilidades trabalhadas.
+
+**Limite.** As dificuldades dos itens e a discriminação são valores de projeto, ainda não calibrados com respostas reais. O erro-padrão vale sob esses valores; a calibração depende dos logs exportados.
 
 ## Princípios
 
@@ -47,7 +77,7 @@ O conteúdo dos níveis acima do inicial cobre os pontos centrais de cada nível
 | Camada | Indicadores no painel |
 | --- | --- |
 | Descritiva | Questões, acerto, tempo mediano por questão, minutos e dias de estudo, últimos 14 dias |
-| Diagnóstica | Acerto por dimensão, itens mais errados, confiança declarada contra acerto |
+| Diagnóstica | Acerto por dimensão, itens mais errados, confiança declarada contra acerto, efeito de posição na sentada, acerto além do acaso |
 | Preditiva | Brier, log-loss, AUC e acurácia de cada modelo; calibração do piloto |
 | Prescritiva | Até três recomendações do que estudar agora (cartões vencidos, portão parado, teoria a reler, portão em foco) |
 
@@ -71,7 +101,7 @@ O painel mostra também o **avanço desde o resultado inicial**: domínio estima
 
 Não há servidor nem conta. Progresso e log ficam no `localStorage` (`kanmon-v2`). O aluno exporta o log em Painel. Coleta automática exigiria destino configurado, aprovação ética e consentimento.
 
-Cada linha do log: `ts, item, skill, lv, dim, type, ok, counted, w, c, d, hint, keyed, free, prior, lang, tl, mode, before, after, preds, rt, conf, src`. É o formato do Wikawise com quatro campos a mais: `tl` (idioma estudado), `rt` (tempo de resposta em ms), `conf` (confiança de 1 a 3) e `src` (`bank`, `llm`).
+Cada linha do log: `ts, item, skill, lv, dim, type, ok, counted, w, c, d, hint, keyed, free, prior, lang, tl, mode, before, after, preds, rt, conf, src, sid, pos`. É o formato do Wikawise com seis campos a mais: `tl` (idioma estudado), `rt` (tempo de resposta em ms), `conf` (confiança de 1 a 3), `src` (`bank`, `llm`), `sid` (sentada; uma pausa de mais de 30 minutos abre outra) e `pos` (ordem da questão na sentada).
 
 ## Estrutura
 
@@ -81,11 +111,13 @@ build.py                junta src/ em index.html
 tests.js                testes sem navegador (node tests.js)
 src/data.js             nível inicial: decks, portões, questões, diálogos, roteiro
 src/data_levels.js      escadas de níveis e portões dos níveis seguintes
-src/data_culture.js     notas de cultura e história
+src/data_bank2.js       pacote 2 do banco de questões
+src/data_culture.js     notas de língua e sociedade e as que ligam os três idiomas
+src/data_culture2.js    folclore, regiões, religião e história de cada país
 src/strokes.js          ordem dos traços do japonês (KanjiVG)
 src/models.js           Elo, TRI 3PL, BKT, PFA, AFM (igual ao da família)
 src/game.js             pontos e postos
-src/engine.js           itens, seleção adaptativa, desbloqueio, nivelamento, sessão guiada (sem DOM)
+src/engine.js           itens, seleção adaptativa, evidência mínima, teste adaptativo de nivelamento, sessão guiada (sem DOM)
 src/la.js               learning analytics (sem DOM)
 src/llm.js              acesso aos provedores com a chave do aluno (igual ao da família)
 src/tutor.js            prompts condicionados pelo modelo do aluno e validação das questões geradas
@@ -108,7 +140,8 @@ Ative o GitHub Pages na branch `main`, pasta raiz. O `index.html` gerado é a p�
 ## Limites conhecidos
 
 - O conteúdo foi escrito com apoio de IA e ainda não passou por revisão de falantes nativos nem por auditoria cruzada de modelos. Trate-o como rascunho a auditar, como foi feito no Wikawise.
-- Os níveis acima do inicial têm um portão cada, com os pontos centrais e quatro ou cinco questões-semente.
+- Os níveis acima do inicial têm um portão cada, com os pontos centrais e de 8 a 10 questões. O banco ainda é pequeno para um teste adaptativo: no nivelamento, cerca de metade das questões tende a ser de montar frases.
+- As notas de cultura, religião e história são resumos de divulgação; números de censo e datas devem ser conferidos antes de uso em material formal.
 - A animação da ordem dos traços existe só para o japonês.
 - O áudio usa a voz do sistema; sem voz no idioma, os itens de escuta ficam ocultos.
 - Não há reconhecimento de fala nesta versão.
