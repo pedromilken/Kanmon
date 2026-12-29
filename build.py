@@ -5,7 +5,7 @@
 import pathlib, sys
 root = pathlib.Path(__file__).parent
 src = root / "src"
-order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_ui.js"]
+order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_ui.js"]
 js = "\n".join((src / f).read_text(encoding="utf-8") for f in order)
 css = (src / "style.css").read_text(encoding="utf-8")
 DESC = "Kanmon: estudo diário de japonês, mandarim, coreano e tagalo, do básico ao avançado, pelos níveis do JLPT, do HSK 3.0, do TOPIK e do CEFR, com rastreamento do conhecimento, tutor de IA e learning analytics. Derivado do Wikawise."

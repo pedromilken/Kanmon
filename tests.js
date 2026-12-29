@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
 const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA } = ctx;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
@@ -76,7 +76,7 @@ ok(TUTOR.parseItems(gen, "ko").length === 0 && TUTOR.parseItems(gen, "zh").lengt
 ok(TUTOR.parseItems('[{"q":"sem lacuna","o":["a","b","c","d"]},{"q":"x（　）","o":["a","a","c","d"]}]').length === 0, "questões sem lacuna ou com opções repetidas são recusadas");
 ok(TUTOR.SYS.hint("ja", { level: "JLPT N5", weakest: [], strongest: [] }, { q: "q", opts: "a|b" }).includes("sem revelar"), "a pista não revela a resposta");
 /* tagalo */
-ok(DATA.fil.levels.map(l => l.id).join() === "A1,A2,B1,B2,C1" && E.ORDER.fil.length === 8, "tagalo: CEFR A1 a C1, 8 portões");
+ok(DATA.fil.levels.map(l => l.id).join() === "A1,A2,B1,B2,C1" && E.ORDER.fil.length === 12, "tagalo: CEFR A1 a C1, 12 portões");
 ok(DATA.fil.units.every(u => u.q.length >= 8 && u.q.every(q => q.k === "o" ? q.w.length >= 2 : q.o.length === 4 && new Set(q.o).size === 4)), "tagalo: 8+ questões por portão, opções distintas");
 ok(E.ORDER.fil.every(id => E.itemsFor(id, {}).length >= 8) && E.itemsFor("fil1", {}).some(i => i.type === "script") && E.itemsFor("fil2", {}).some(i => i.type === "read"), "tagalo: itens de Baybayin e de leitura no nível inicial");
 ok(DATA.fil.culture.length === 15 && DATA.fil.culture.every(n => DATA.cats[n.cat]), "tagalo: 15 notas, todas com categoria");
@@ -95,5 +95,8 @@ for (const l of E.LANGS) {
 { const t = E.itemsFor("ja1", {}).find(i => i.type === "type" && i.card[1] === "shi"); ok(t && E.typeOk(t, " Shi ") && !E.typeOk(t, "si") && !E.typeOk(t, ""), "digitação: confere a leitura sem diferenciar maiúsculas"); }
 { const t = E.itemsFor("zh1", {}).find(i => i.type === "type"); ok(t && E.typeOk(t, t.card[1]) && E.typeOk(t, t.card[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "")), "digitação: pinyin aceito com ou sem tom"); }
 ok(ALPHA.lessons("ko").some(x => x.cards.some(c => c[0] === "가")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "が" && c[1] === "ga")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "キャ" && c[1] === "kya")), "alfabetização: sílabas do hangul, sons sonoros e combinados do kana");
+/* segundo portão dos níveis acima do inicial */
+for (const l of E.LANGS) ok(DATA[l].levels.slice(1).every(L => L.u.length >= 2) && DATA[l].units.filter(u => /b$/.test(u.id)).every(u => u.g.length >= 4 && u.q.length >= 9 && u.g.every(g => g.t && g.b && g.ex.length)), l + ": todo nível acima do inicial tem ao menos dois portões completos");
+ok(DATA.zh.units.filter(u => /b$/.test(u.id)).every(u => u.g.every(g => g.ex.every(e => e[2]))), "mandarim: exemplos novos com pinyin");
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

@@ -174,3 +174,19 @@ O que mudou:
 - **Comece aqui**: a tela inicial mostra três passos em ordem (alfabetização, nivelamento, sessão guiada).
 
 O que continua limitado: os níveis acima do inicial têm um portão cada (de 19 a 29 exercícios), o que não cobre um nível inteiro de JLPT, HSK ou TOPIK; o banco autoral tem 296 questões; não há reconhecimento de fala nem correção automática da escrita à mão; o conteúdo não foi revisado por falantes nativos.
+
+### Segunda rodada: profundidade, traçado, fala e revisão
+
+- **Mais um portão por nível avançado** (`src/data_depth.js`): 18 portões novos, um para cada nível acima do inicial (N4 a N1, HSK 3 a 7-9, TOPIK 2 a 6, A2 a C1), com estruturas que o primeiro portão do nível não cobria. São 45 portões no total, 458 questões autorais e 2.459 exercícios, além das 1.535 questões de alfabetização.
+- **Conferência do traçado** (tela Escrita): compara a forma desenhada com a forma do sinal numa grade de 64 x 64 e, no japonês, a quantidade de traços. Calibrada com os traços do KanjiVG. Vê se a forma está completa e no lugar; não confere a ordem dos traços nem separa sinais parecidos.
+- **Fala** (tela Diálogos): onde o navegador tem reconhecimento de voz, o botão Falar mostra o que foi entendido e a semelhança com a frase. É autoavaliação e não entra no modelo do aluno. Não foi testada em aparelho real.
+
+## Revisão por falantes nativos
+
+O conteúdo foi escrito sem revisão nativa. Para revisar:
+
+1. `node tools/review.js` gera um CSV por idioma em `review/` (1.756 linhas ao todo), com um identificador estável por linha.
+2. O revisor abre o arquivo no Excel ou no Google Sheets e preenche as três últimas colunas: `ok` (s ou n), `correcao` e `comentario`. A coluna `contexto` diz o que olhar em cada linha: se a regra está certa, se a frase soa natural, se alguma opção errada também serviria.
+3. `node tools/apply_review.js review/arquivo.csv` lista as correções pedidas, com o identificador de cada uma, para aplicação e conferência.
+
+Prioridade sugerida para o revisor: questões de completar e de montar a frase (uma opção errada que também serve invalida a questão), depois exemplos e diálogos, por último as notas culturais.

@@ -113,7 +113,7 @@ function vPratica() {
 function vDialogos() {
   const l = S.tl, ds = TL().dialogs, d = ds[ui.dlg] || ds[0];
   const lines = d.l.map((x, i) => { const hide = ui.role && x[0] === "B" && !ui.shown[i], rd = x[3] && S.reading ? `<span class="rd">${esc(x[3])}</span>` : "";
-    return `<div class="line ${x[0]}"><span class="who">${x[0] === "B" ? "Eu" : "A"}</span><div class="bub ${hide ? "hidden" : ""}"><span class="o" lang="${l}">${esc(x[1])}</span>${rd}<span class="pt">${esc(x[2])}</span><div class="row" style="margin-top:6px">${hide ? `<button class="btn sm" data-reveal="${i}">Revelar a minha fala</button>` : `<button class="btn sm" data-say="${esc(x[1])}" data-l="${l}">Ouvir</button>`}</div></div></div>`; }).join("");
+    return `<div class="line ${x[0]}"><span class="who">${x[0] === "B" ? "Eu" : "A"}</span><div class="bub ${hide ? "hidden" : ""}"><span class="o" lang="${l}">${esc(x[1])}</span>${rd}<span class="pt">${esc(x[2])}</span><div class="row" style="margin-top:6px">${hide ? `<button class="btn sm" data-reveal="${i}">Revelar a minha fala</button>` : `<button class="btn sm" data-say="${esc(x[1])}" data-l="${l}">Ouvir</button>${caps.sr ? `<button class="btn sm" data-speak="${i}">Falar</button>` : ""}`}</div><span class="small muted" id="sr${i}" role="status"></span></div></div>`; }).join("");
   return `<h2>Diálogos</h2><p class="lead">Ouça, depois faça o papel B: sua fala fica borrada, você a diz em voz alta a partir da tradução e só então revela. Para conversar livremente, use o modo Conversa do tutor.</p>
   <div style="--lc:var(--${l})"><div class="chips">${ds.map((x, i) => `<button class="chip" data-dlg="${i}" aria-pressed="${i === ui.dlg}">${esc(x.t)}</button>`).join("")}</div>
   <div class="row" style="margin-bottom:12px"><button class="chip" data-act="role" aria-pressed="${ui.role}">Fazer o papel B</button><button class="btn sm" data-act="playall">Ouvir tudo</button>${l !== "ja" ? `<button class="btn sm" data-act="reading">${S.reading ? "Ocultar" : "Mostrar"} a leitura</button>` : ""}${TUTOR.ready() ? `<button class="btn sm" data-act="troleplay">Continuar esta cena com o tutor</button>` : ""}</div>
@@ -129,16 +129,53 @@ function vEscrita() {
   return `<h2>Escrita</h2><p class="lead">Cubra o modelo em cinza, depois esconda o modelo e escreva de memória, dizendo o som em voz alta.</p>
   <div style="--lc:var(--${l})"><div class="chips">${decks.map((d, i) => `<button class="chip" data-deck="${i}" aria-pressed="${i === di}">${esc(d.t)}</button>`).join("")}</div>
   <div class="wwrap"><div><div class="pad" id="pad"><div class="model ${deck.word ? "w" : ""}" lang="${l}" ${ui.model ? "" : "hidden"}>${esc(c[0])}</div><canvas id="cv"></canvas></div>
-    <div class="row" style="margin-top:10px"><button class="btn" data-act="clear">Limpar</button><button class="btn" data-act="model">${ui.model ? "Esconder" : "Mostrar"} o modelo</button><button class="btn pri" data-act="wrote">Escrevi, próximo</button></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="clear">Limpar</button><button class="btn" data-act="model">${ui.model ? "Esconder" : "Mostrar"} o modelo</button><button class="btn" data-act="padscore">Conferir o traçado</button><button class="btn pri" data-act="wrote">Escrevi, próximo</button></div><p class="small" id="padres" role="status" data-n="${st ? st.length : 0}"></p></div>
   <div><div class="card"><div class="row"><span class="bigc" lang="${l}">${esc(c[0])}</span><div><b class="lc">${esc(c[1])}</b><div class="muted">${esc(c[2])}</div></div><button class="btn sm" data-say="${esc(c[0])}" data-l="${l}">Ouvir</button></div>${so}</div>
     <p class="small muted" style="margin:12px 0 6px">Escritos hoje: ${day(l).w}. Escolha outro sinal:</p><div class="strip">${cs.map((x, i) => `<button class="cbtn ${deck.word ? "w" : ""}" data-ch="${i}" aria-pressed="${i === ci}" lang="${l}">${esc(x[0])}</button>`).join("")}</div></div></div></div>`;
 }
 function initPad() {
   const cv = $("#cv"); if (!cv) return; const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
   const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr); ctx.lineCap = ctx.lineJoin = "round"; ctx.lineWidth = Math.max(5, r.width / 38); ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#15223a";
+  PAD.strokes = 0; { const pr = $("#padres"); if (pr) pr.textContent = ""; }
   let on = false; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  cv.onpointerdown = e => { on = true; cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); };
+  cv.onpointerdown = e => { on = true; PAD.strokes++; cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + .1, y + .1); ctx.stroke(); };
   cv.onpointermove = e => { if (!on) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); }; cv.onpointerup = cv.onpointercancel = () => { on = false; };
+}
+
+/* Conferência do traçado: compara a forma desenhada com a forma do sinal na fonte, numa grade de 64 x 64.
+   Cobertura: quanto do sinal foi traçado (tolerância de duas casas). Precisão: quanto do traço cai sobre o sinal (uma casa).
+   Calibrado com os traços do KanjiVG sobre a fonte: o próprio sinal fica perto de 0,88; um sinal bem diferente, abaixo de 0,75.
+   A medida vê se a forma está completa e no lugar; não separa sinais parecidos (あ e お, por exemplo).
+   No japonês também compara a quantidade de traços com a do KanjiVG. Não confere a ordem nem a direção dos traços. */
+const PAD = { strokes: 0 };
+function padGrid(cv, N) { const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data, g = new Uint8Array(N * N), cw = cv.width / N, ch = cv.height / N;
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (d[(y * cv.width + x) * 4 + 3] > 60) g[Math.min(N - 1, Math.floor(y / ch)) * N + Math.min(N - 1, Math.floor(x / cw))] = 1; return g; }
+function padNear(g, N, i, t) { const x = i % N, y = (i - x) / N; for (let dy = -t; dy <= t; dy++) for (let dx = -t; dx <= t; dx++) { const a = x + dx, b = y + dy; if (a >= 0 && b >= 0 && a < N && b < N && g[b * N + a]) return true; } return false; }
+function padScore() {
+  const cv = $("#cv"), md = $("#pad .model"), out = $("#padres"); if (!cv || !md || !out) return;
+  const N = 64, user = padGrid(cv, N), cs = getComputedStyle(md), off = document.createElement("canvas"); off.width = cv.width; off.height = cv.height;
+  const c = off.getContext("2d"), k = cv.width / cv.getBoundingClientRect().width; c.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * k}px ${cs.fontFamily}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#000"; c.fillText(md.textContent, off.width / 2, off.height / 2);
+  const model = padGrid(off, N); let mu = 0, mn = 0, uu = 0, un = 0;
+  for (let i = 0; i < N * N; i++) { if (model[i]) { mn++; if (padNear(user, N, i, 2)) mu++; } if (user[i]) { un++; if (padNear(model, N, i, 1)) uu++; } }
+  if (!un) return void (out.textContent = "Escreva o sinal antes de conferir.");
+  if (!mn) return void (out.textContent = "Não foi possível ler o modelo neste navegador.");
+  const cov = mu / mn, prec = uu / un, f = cov + prec ? 2 * cov * prec / (cov + prec) : 0, exp = +out.dataset.n;
+  const sOk = !exp || PAD.strokes === exp, verdict = f >= .82 && sOk ? "Forma muito próxima do modelo." : f >= .82 ? "A forma está próxima, mas a quantidade de traços não bate." : f >= .68 ? "Quase: confira as partes que faltaram ou sobraram." : "Ainda longe do modelo: cubra o cinza devagar e tente de novo.";
+  out.textContent = `${verdict} Cobertura do sinal: ${pct(cov)}%. Traço dentro do sinal: ${pct(prec)}%.` + (exp ? ` Traços: você fez ${PAD.strokes}; o sinal tem ${exp}.` : "") + " A conferência olha a forma, não a ordem dos traços, e não separa sinais parecidos.";
+  return f;
+}
+/* Fala: reconhecimento de voz do navegador, quando existe. Mostra o que foi entendido e a semelhança com a frase.
+   É um apoio para autoavaliação: não entra no modelo do aluno, porque o erro pode ser do reconhecedor. */
+function simText(a, b) { const n = s => String(s).toLowerCase().normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu, ""); a = n(a); b = n(b); if (!a || !b) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return 1 - prev[b.length] / Math.max(a.length, b.length); }
+function listen(text, l, out) {
+  if (!SR) return toast("Este navegador não tem reconhecimento de voz. No Chrome e no Safari ele costuma existir.");
+  try { const r = new SR(); r.lang = DATA[l].tts; r.interimResults = false; r.maxAlternatives = 3; out.textContent = "Ouvindo… fale agora.";
+    r.onresult = e => { const alts = Array.from(e.results[0]).map(a => a.transcript), best = alts.map(t => [simText(t, text), t]).sort((a, b) => b[0] - a[0])[0];
+      out.textContent = `Entendi: ${best[1]} (${pct(best[0])}% de semelhança). ` + (best[0] >= .8 ? "Muito bom." : l === "ja" ? "O reconhecedor escreve com kanji; se o som bateu, a diferença pode ser só de escrita." : "Ouça o modelo e repita."); };
+    r.onerror = e => { out.textContent = e.error === "not-allowed" ? "O microfone foi bloqueado. Libere o acesso nas permissões do navegador." : "Não consegui ouvir. Tente de novo."; };
+    r.start(); } catch (e) { out.textContent = "Não foi possível iniciar o microfone aqui."; }
 }
 
 /* ---------- Tutor ---------- */
@@ -256,7 +293,7 @@ function vSobre() {
     ["Teoria", "Gramática e vocabulário", "Gramática, folclore, regiões, religião e história de cada país"]
   ];
   const refs = ["Bloom (1968): aprendizagem para o domínio.", "Corbett e Anderson (1994): Bayesian Knowledge Tracing e o critério de domínio.", "Cen, Koedinger e Junker (2006): Additive Factor Model.", "Pavlik, Cen e Koedinger (2009): Performance Factors Analysis.", "Pelánek (2016): sistemas de pontuação Elo na educação.", "Birnbaum (1968): modelo logístico de três parâmetros.", "Lord (1980) e Weiss e Kingsbury (1984): teste adaptativo e parada por precisão.", "Kingsbury e Zara (1989): balanceamento de conteúdo e controle de exposição.", "Wald (1947) e Reckase (1983): decisão sequencial e testes de domínio de comprimento variável.", "Roediger e Karpicke (2006): prática de recuperação.", "Cepeda e colaboradores (2006): espaçamento.", "Rohrer e Taylor (2007): intercalação.", "Bjork (1994): dificuldades desejáveis.", "Abdelrahman, Wang e Nunes (2023): revisão de knowledge tracing."];
-  return `<h2>Do protótipo ao Kanmon</h2><p class="lead">O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos com a família de ferramentas e da ampliação de escopo para quatro idiomas.</p>
+  return `<p class="anote" style="--lc:var(--seal)"><b>Conteúdo em revisão.</b> As frases, as regras e as notas ainda não passaram por falantes nativos. O pacote de revisão está no repositório, na pasta review.</p><h2>Do protótipo ao Kanmon</h2><p class="lead">O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos com a família de ferramentas e da ampliação de escopo para quatro idiomas.</p>
   <div class="tw"><table><thead><tr><th>Aspecto</th><th>No protótipo (Wikawise)</th><th>No Kanmon</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
   <h3 class="sec">Quantas questões, e por quê</h3><p class="small">Nenhum número de questões é fixo. No nivelamento, o teste adaptativo escolhe cada questão pela informação que ela traz sobre a habilidade estimada e para quando o erro-padrão chega a ${ENGINE.CAT.SE.toFixed(2).replace(".", ",")}, entre ${ENGINE.CAT.MIN} e ${ENGINE.CAT.MAX} questões. Em cada portão, o seguinte só é liberado com 60% de domínio e evidência mínima: 2 respostas por ponto de teoria (de 8 a 14) e ao menos 2 em cada habilidade que o portão trabalha. Assim a quantidade depende do aluno, do portão e das habilidades.</p>
   <p class="small muted">Limite: as dificuldades dos itens e a discriminação são valores de projeto, ainda não calibrados com respostas reais. O erro-padrão mostrado vale sob esses valores; a calibração depende dos logs exportados.</p>
@@ -299,6 +336,7 @@ document.addEventListener("click", e => {
   if (d.del) { S.tasks = S.tasks.filter(t => t.id !== d.del); save(); return render(); }
   if (d.task) { const t = S.tasks.find(t => t.id === d.task); if (t) { t.done = !t.done; save(); } return render(); }
   if (d.al) { ui.al = { l, id: d.al }; ui.alres = null; return render(); }
+  if (d.speak !== undefined) return listen(TL().dialogs[ui.dlg].l[+d.speak][1], l, $("#sr" + d.speak));
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
     case "alback": ui.al = null; return render();
@@ -327,6 +365,7 @@ document.addEventListener("click", e => {
     case "troleplay": ui.tmode = "roleplay"; ui.scene = ui.dlg; ui.chat = []; return go("tutor");
     case "dlgdone": bump(l, "d", 25); toast("Diálogo registrado: 25 pontos."); return render();
     case "clear": return initPad();
+    case "padscore": return void padScore();
     case "model": ui.model = !ui.model; return render();
     case "replay": ui.so++; return render();
     case "wrote": { const di = ui.deck[l] || 0, n = ENGINE.deckCards(l, TL().decks[di]).length; ui.ch[l + di] = ((ui.ch[l + di] || 0) + 1) % n; ui.so++; bump(l, "w", 4); return render(); }
