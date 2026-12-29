@@ -2,8 +2,8 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
-const { DATA, ENGINE: E, KT, LA, TUTOR } = ctx;
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA } = ctx;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
 ok(DATA.ja.levels.map(l => l.id).join() === "N5,N4,N3,N2,N1", "japonês: N5 a N1");
@@ -22,6 +22,7 @@ ok(new Set(all.map(i => i.id)).size === all.length, "ids de item únicos (" + al
 ok(all.every(i => i.d >= 1 && i.d <= 3 && i.c > 0 && i.c < 1 && i.dim && i.lv && i.tl), "itens têm d, c, dim, lv e tl");
 for (const it of all) {
   const o = E.options(it, 1), k = E.answerKey(it);
+  if (it.type === "type") { if (!it.acc.length || !E.typeOk(it, it.card[1].split(",")[0])) { ok(false, "digitação sem resposta aceita: " + it.id); break; } continue; }
   if (it.type === "order") { if (o.length < 2) { ok(false, "frase curta demais: " + it.id); break; } continue; }
   if (!o.some(x => x.key === k)) { ok(false, "resposta fora das opções: " + it.id); break; }
   if (new Set(o.map(x => x.key)).size !== o.length) { ok(false, "opções repetidas: " + it.id); break; }
@@ -38,9 +39,9 @@ const p0 = KT.predictAll(tr, it, it.c); ok(Object.keys(p0).length === 5 && Objec
 for (let i = 0; i < 12; i++) KT.updateAll(tr, it, it.c, 1);
 ok(KT.mastery(tr, "elo") > .6, "12 acertos passam de 60% (" + KT.mastery(tr, "elo").toFixed(2) + ")");
 S.skills.ja1 = tr; ok(!E.unitOpen(S, "ja2", M), "60% de domínio sem evidência mínima não libera o portão seguinte");
-tr.ev = { n: 8, d: { grammar: 4, script: 2, read: 2 } }; ok(E.evidence(S, "ja1").ok && E.unitOpen(S, "ja2", M), "com evidência mínima por habilidade, o segundo portão abre");
-tr.ev = { n: 9, d: { grammar: 9 } }; ok(!E.evidence(S, "ja1").ok && E.evidence(S, "ja1").missD.length === 2, "faltar uma habilidade trabalhada bloqueia a liberação");
-tr.ev = { n: 8, d: { grammar: 4, script: 2, read: 2 } };
+tr.ev = { n: 12, d: Object.fromEntries(E.need("ja1").dims.map(d => [d, 2])) }; ok(E.evidence(S, "ja1").ok && E.unitOpen(S, "ja2", M), "com evidência mínima por habilidade, o segundo portão abre");
+tr.ev = { n: 9, d: { grammar: 9 } }; ok(!E.evidence(S, "ja1").ok && E.evidence(S, "ja1").missD.length === E.need("ja1").dims.length - 1, "faltar uma habilidade trabalhada bloqueia a liberação");
+tr.ev = { n: 12, d: Object.fromEntries(E.need("ja1").dims.map(d => [d, 2])) };
 ok(E.need("ja1").n === 8 && E.need("ko9").n === 10 && E.need("ja6").dims.includes("translate"), "a evidência exigida depende do portão");
 ok(E.estimate(S, "ja2", M, []) > 0 && E.estimate(S, "ja1", M, []) === 0, "estimativa de questões restantes");
 S.start.zh = 2; ok(E.levelOpen(S, "zh", 2, M) && E.unitOpen(S, "zh5", M) && !E.levelOpen(S, "zh", 3, M), "nivelamento abre até o nível de entrada");
@@ -81,5 +82,18 @@ ok(E.ORDER.fil.every(id => E.itemsFor(id, {}).length >= 8) && E.itemsFor("fil1",
 ok(DATA.fil.culture.length === 15 && DATA.fil.culture.every(n => DATA.cats[n.cat]), "tagalo: 15 notas, todas com categoria");
 ok(TUTOR.parseItems(gen, "fil").length === 0, "portão de forma: questão em japonês recusada no tagalo");
 { let st = E.catStart("fil"), k = 0; while (!E.catDone(st) && k < 40) { const it = E.catNext(st); if (!it) break; E.catAnswer(st, it, 0); k++; } ok(k >= 8 && E.catLevel(st) === 0, "nivelamento do tagalo: iniciante entra no A1 (" + k + " itens)"); }
+/* geradores de exercícios e alfabetização */
+for (const l of E.LANGS) {
+  const its = E.ORDER[l].flatMap(id => E.itemsFor(id, { voice: true }));
+  ok(new Set(its.map(i => i.id)).size === its.length, l + ": ids de itens únicos");
+  ok(its.filter(i => i.q && i.q.o).every(i => i.q.o.length === 4 && new Set(i.q.o).size === 4 && E.answerKey(i) === i.q.o[0]), l + ": itens de escolha com 4 opções distintas");
+  ok(E.ORDER[l].every(id => E.itemsFor(id, {}).length >= 19), l + ": ao menos 19 exercícios por portão");
+  ok(["mean", "prod", "rev"].every(t => its.some(i => i.type === t)), l + ": tipos gerados presentes");
+  const Ls = ALPHA.lessons(l); ok(Ls.length >= 5 && new Set(Ls.map(x => x.id)).size === Ls.length && Ls.every(x => x.cards.length >= 2 && x.t), l + ": lições de alfabetização (" + Ls.length + ")");
+  ok(Ls.every(x => { const a = ALPHA.items(l, x, { voice: true }); return a.length >= x.cards.length && a.every(i => i.type === "type" ? i.acc.length : i.q.o.length === 4 && new Set(i.q.o).size === 4); }), l + ": toda lição gera prática válida");
+}
+{ const t = E.itemsFor("ja1", {}).find(i => i.type === "type" && i.card[1] === "shi"); ok(t && E.typeOk(t, " Shi ") && !E.typeOk(t, "si") && !E.typeOk(t, ""), "digitação: confere a leitura sem diferenciar maiúsculas"); }
+{ const t = E.itemsFor("zh1", {}).find(i => i.type === "type"); ok(t && E.typeOk(t, t.card[1]) && E.typeOk(t, t.card[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "")), "digitação: pinyin aceito com ou sem tom"); }
+ok(ALPHA.lessons("ko").some(x => x.cards.some(c => c[0] === "가")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "が" && c[1] === "ga")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "キャ" && c[1] === "kya")), "alfabetização: sílabas do hangul, sons sonoros e combinados do kana");
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

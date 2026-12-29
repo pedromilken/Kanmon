@@ -1,10 +1,10 @@
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
-const VIEWS = ["inicio", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
+const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
-const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha" };
-const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção" };
+const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha", mean: "O que a frase diz?", prod: "Como se diz?", rev: "Escolha a forma escrita", type: "Digite a leitura", dlg: "O que responder?" };
+const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção", vocab: "Vocabulário", dialog: "Diálogo" };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -13,7 +13,7 @@ const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.get
 const pct = x => Math.round(100 * x);
 const caps = { voice: typeof speechSynthesis !== "undefined" };
 
-const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
+const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
 let S = blank();
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -86,7 +86,7 @@ function ask(it, mode, next) {
 }
 function grade() {
   const it = Q.it; Q.done = true;
-  Q.ok = it.type === "order" ? Q.built.map(t => t.label).join("\u0001") === ENGINE.answerKey(it) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
+  Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? Q.built.map(t => t.label).join("\u0001") === ENGINE.answerKey(it) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
   Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, counted: it.src !== "llm" });
   if (RUN) { RUN.n++; if (Q.ok) RUN.ok++; }
   if (Q.res.was < ENGINE.UNLOCK && Q.res.now >= ENGINE.UNLOCK && it.src !== "llm") toast("Portão aberto: o próximo já pode ser praticado.");
@@ -95,12 +95,12 @@ const recent = () => S.log.slice(-6).map(r => r.item);
 function nextFree() {
   const l = S.tl, uid = ui.unit[l] && isOpen(ui.unit[l]) ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
   const it = ENGINE.pick(ENGINE.itemsFor(uid, caps), M(uid), recent(), S.solved); ask(it, "free", () => { nextFree(); render(); });
-  if (it.type === "listen") setTimeout(() => speak(it.card[0], l), 250);
+  if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], l), 250);
 }
 /* fila genérica: revisão de erros, questões do tutor */
 function runQueue(kind, title, items, onEnd) {
   RUN = { kind, title, items, i: 0, n: 0, ok: 0, onEnd };
-  const step = () => { if (RUN.i >= RUN.items.length) { const r = RUN; RUN = null; Q = null; r.onEnd && r.onEnd(r); return render(); } const it = RUN.items[RUN.i++]; ask(it, kind, step); if (it.type === "listen") setTimeout(() => speak(it.card[0], it.tl), 250); render(); };
+  const step = () => { if (RUN.i >= RUN.items.length) { const r = RUN; RUN = null; Q = null; r.onEnd && r.onEnd(r); return render(); } const it = RUN.items[RUN.i++]; ask(it, kind, step); if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], it.tl), 250); render(); };
   step();
 }
 function errorItems(l) { const all = {}; ENGINE.ORDER[l].filter(isOpen).forEach(id => ENGINE.itemsFor(id, caps).forEach(it => { all[it.id] = it; })); return LA.missed(S.log, l, 10).map(m => all[m.item]).filter(Boolean); }

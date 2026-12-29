@@ -204,6 +204,29 @@ code{font:12px ui-monospace,Menlo,monospace}
 #toast.on{opacity:1}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
 @media (max-width:720px){.wwrap{grid-template-columns:minmax(0,1fr)}.meter{margin-left:0}.hero .tiles span{font-size:26px}}
+/* alfabetização e bloco de início */
+.qtext.long{font-size:20px}.qtext.big{font-size:46px;line-height:1.2;font-weight:700}
+#typeform input{flex:1 1 180px;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:18px}
+#typeform input:focus{outline:2px solid var(--lc);outline-offset:1px}
+.anote{border-left:4px solid var(--lc);padding:8px 14px;background:var(--card);border-radius:0 8px 8px 0;max-width:72ch}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:14px}
+.acard{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.acard .g{font-size:46px;line-height:1.15;font-weight:700}.acard .g.w{font-size:24px;line-height:1.5}
+.acard .btn{margin-top:4px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lesson{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;padding:10px 12px;cursor:pointer;font:inherit}
+.lesson .st{grid-row:1/4;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--lc);font-weight:700;font-size:13px}
+.lesson .pv{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson .nm{font-size:13px;font-weight:600;overflow-wrap:anywhere}.lesson .pc{font-size:12px;color:var(--muted)}
+.lesson.ok .st{background:var(--lc);color:var(--paper)}
+.lesson.next{border-color:var(--lc);box-shadow:0 0 0 2px color-mix(in srgb,var(--lc) 35%,transparent)}
+.lesson:hover{border-color:var(--lc)}
+.startsteps{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px;max-width:720px}
+.startsteps li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px}
+.startsteps .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--lc);font-weight:700}
+.startsteps li.done .n{background:var(--lc);color:var(--paper)}
+.startsteps .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.startsteps a.btn{text-decoration:none}
 
 </style>
 </head>
@@ -215,7 +238,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 </header>
 <div class="bar">
   <div class="langs" id="langs" role="group" aria-label="Idioma"></div>
-  <nav class="views" id="nav" aria-label="Seções"><a href="#inicio">Início</a><a href="#trilha">Trilha</a><a href="#arsenal">Arsenal</a><a href="#pratica">Prática</a><a href="#dialogos">Diálogos</a><a href="#escrita">Escrita</a><a href="#tutor">Tutor</a><a href="#tarefas">Tarefas</a><a href="#painel">Painel</a><a href="#ajustes">Ajustes</a><a href="#sobre">Sobre</a></nav>
+  <nav class="views" id="nav" aria-label="Seções"><a href="#inicio">Início</a><a href="#alfabeto">Alfabeto</a><a href="#trilha">Trilha</a><a href="#arsenal">Arsenal</a><a href="#pratica">Prática</a><a href="#dialogos">Diálogos</a><a href="#escrita">Escrita</a><a href="#tutor">Tutor</a><a href="#tarefas">Tarefas</a><a href="#painel">Painel</a><a href="#ajustes">Ajustes</a><a href="#sobre">Sobre</a></nav>
 </div>
 <main id="app"><p class="lead">Carregando o conteúdo dos idiomas.</p></main>
 <div id="toast" role="status"></div>
@@ -1166,36 +1189,75 @@ const ENGINE = (() => {
   }
   const scriptDecks = l => DATA[l].decks.filter(d => !d.word), wordDeck = l => DATA[l].decks.find(d => d.word);
 
-  /* itens de um portão: banco autoral + itens gerados dos decks (só nos portões do nível inicial) */
+  /* ---------- geradores de exercícios ----------
+     Além do banco autoral, cada portão ganha exercícios gerados do próprio conteúdo já revisado:
+     dos exemplos da teoria (frase -> sentido, sentido -> frase), dos baralhos (forma escrita <- leitura ou sentido, digitação da leitura)
+     e dos diálogos (sentido da fala, resposta adequada). Os distratores saem do mesmo portão e dos vizinhos, com semente fixa. */
+  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  const typeClean = rd => /^[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12}(, [A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12})*$/.test(rd || "");
+  const typeAcc = rd => rd.split(/,\s*/).flatMap(x => [norm(x), norm(x).replace(/v/g, "u")]);
+  const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
+  function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
+  const EXP = {}, DLP = {}, IC = {};
+  function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !/[A-Za-z]{3,}/.test(t); }
+  const exPool = l => EXP[l] || (EXP[l] = DATA[l].units.flatMap(u => u.g.flatMap(g => g.ex.filter(e => exOk(l, e)).map(e => ({ u: u.id, e })))));
+  const dlPool = l => DLP[l] || (DLP[l] = DATA[l].dialogs.flatMap((d, di) => d.l.map((x, i) => ({ di, i, e: [x[1], x[2], x[3] || ""], next: d.l[i + 1] ? d.l[i + 1][1] : "" }))));
+  const alphaDeck = dk => !!dk.kana || dk.c.every(c => !c[2] || /^(vogal|consoante|aspirada|tensa)/.test(c[2]));
+
+  /* itens de um portão: banco autoral + itens gerados (decks só nos portões do nível inicial) */
   function itemsFor(uid, caps) {
-    const u = UNITS[uid], l = u.tl, lv = LEVEL_OF[uid] + 1, out = [];
+    const key = uid + (caps && caps.voice ? "v" : ""); if (IC[key]) return IC[key];
+    const u = UNITS[uid], l = u.tl, lv = LEVEL_OF[uid] + 1, out = [], B = { skill: uid, tl: l, lv };
     u.q.forEach((q, i) => out.push(q.k === "o"
-      ? { id: `${uid}:q${i}`, skill: uid, tl: l, lv, type: "order", dim: "translate", d: 3, c: .05, q }
-      : { id: `${uid}:q${i}`, skill: uid, tl: l, lv, type: "gap", dim: "grammar", d: 2, c: 1 / q.o.length, q }));
+      ? { id: `${uid}:q${i}`, ...B, type: "order", dim: "translate", d: 3, c: .05, q }
+      : { id: `${uid}:q${i}`, ...B, type: "gap", dim: "grammar", d: 2, c: 1 / q.o.length, q }));
+    /* exemplos da teoria */
+    const pool = exPool(l), mine = pool.filter(x => x.u === uid), near = pool.filter(x => x.u !== uid && Math.abs(LEVEL_OF[x.u] - LEVEL_OF[uid]) <= 1), far = pool.filter(x => x.u !== uid);
+    mine.forEach((x, i) => {
+      const o1 = distract(uid + ":m" + i, x.e[1], [mine, near, far], y => y.e[1]), o2 = distract(uid + ":p" + i, x.e[0], [mine, near, far], y => y.e[0]);
+      if (o1.length === 3) out.push({ id: `${uid}:m${i}`, ...B, type: "mean", dim: "read", d: 2, c: .25, say: x.e[0], q: { q: x.e[0], o: [x.e[1], ...o1], e: x.e[2] || "" } });
+      if (o2.length === 3) out.push({ id: `${uid}:p${i}`, ...B, type: "prod", dim: "translate", d: 3, c: .25, say: x.e[0], q: { q: x.e[1], o: [x.e[0], ...o2], e: x.e[2] || "" } });
+    });
     const first = DATA[l].levels[0].u, pos = first.indexOf(uid);
     if (pos >= 0) {
       const n = first.length;
-      scriptDecks(l).forEach(dk => deckCards(l, dk).forEach((c, i) => { if (i % n === pos || (pos === 0 && dk === scriptDecks(l)[0])) out.push({ id: `${uid}:s:${dk.id}:${c[0]}`, skill: uid, tl: l, lv, type: "script", dim: "script", d: 1, c: .25, card: c, deck: dk.id }); }));
+      scriptDecks(l).forEach(dk => { const cs = deckCards(l, dk), al = alphaDeck(dk); cs.forEach((c, i) => { if (!(i % n === pos || (pos === 0 && dk === scriptDecks(l)[0]))) return;
+        out.push({ id: `${uid}:s:${dk.id}:${c[0]}`, ...B, type: "script", dim: "script", d: 1, c: .25, card: c, deck: dk.id });
+        const ask = al ? c[1] : c[2], o = distract(`${uid}:v:${dk.id}:${c[0]}`, c[0], [cs.filter(x => (al ? x[1] : x[2]) !== ask)], y => y[0]);
+        if (ask && o.length === 3) out.push({ id: `${uid}:v:${dk.id}:${c[0]}`, ...B, type: "rev", dim: "script", d: 2, c: .25, card: c, say: c[0], q: { q: ask, o: [c[0], ...o], e: "" } });
+        if (typeClean(c[1])) out.push({ id: `${uid}:t:${dk.id}:${c[0]}`, ...B, type: "type", dim: "script", d: 3, c: .02, card: c, say: c[0], acc: typeAcc(c[1]) }); }); });
       const wd = wordDeck(l);
-      if (wd) deckCards(l, wd).forEach((c, i) => { if (i % n !== pos) return;
-        out.push({ id: `${uid}:r:${c[0]}`, skill: uid, tl: l, lv, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
-        if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, skill: uid, tl: l, lv, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); });
+      if (wd) { const cs = deckCards(l, wd); cs.forEach((c, i) => { if (i % n !== pos) return;
+        out.push({ id: `${uid}:r:${c[0]}`, ...B, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
+        const o = distract(`${uid}:w:${c[0]}`, c[0], [cs.filter(x => x[2] !== c[2])], y => y[0]);
+        if (o.length === 3) out.push({ id: `${uid}:w:${c[0]}`, ...B, type: "rev", dim: "vocab", d: 2, c: .25, card: c, say: c[0], q: { q: c[2], o: [c[0], ...o], e: "" } });
+        if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, ...B, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); }); }
+      /* diálogos: cada diálogo pertence a um portão do nível inicial */
+      const dp = dlPool(l);
+      dp.filter(x => Math.min(n - 1, x.di + 1) === pos).forEach(x => {
+        const o1 = distract(`${uid}:dm${x.di}.${x.i}`, x.e[1], [dp], y => y.e[1]);
+        if (o1.length === 3) out.push({ id: `${uid}:dm${x.di}.${x.i}`, ...B, type: "mean", dim: "dialog", d: 2, c: .25, say: x.e[0], q: { q: x.e[0], o: [x.e[1], ...o1], e: x.e[2] } });
+        if (!x.next) return;
+        const o2 = distract(`${uid}:dr${x.di}.${x.i}`, x.next, [dp.filter(y => y.e[0] !== x.e[0])], y => y.e[0]);
+        if (o2.length === 3) out.push({ id: `${uid}:dr${x.di}.${x.i}`, ...B, type: "dlg", dim: "dialog", d: 3, c: .25, say: x.next, q: { q: x.e[0], o: [x.next, ...o2], e: "" } });
+      });
     }
-    return out;
+    return IC[key] = out;
   }
   /* opções estáveis por item + tentativa; devolve [{key,label}] */
   function options(it, seed) {
     const r = rng(it.id + "|" + seed);
-    if (it.type === "gap") return shuffle(it.q.o, r).map(o => ({ key: o, label: o }));
+    if (it.type === "type") return [];
+    if (it.q && it.q.o) return shuffle(it.q.o, r).map(o => ({ key: o, label: o }));
     if (it.type === "order") return shuffle(it.q.w.map((w, i) => ({ key: i, label: w })), r);
     const dk = DATA[it.tl].decks.find(d => d.id === it.deck), cs = deckCards(it.tl, dk);
     const f = it.type === "script" ? 1 : it.type === "read" ? 2 : 0, ans = it.card[f], seen = new Set([ans]), ds = [];
     for (const c of shuffle(cs, r)) { if (!seen.has(c[f]) && c[f]) { seen.add(c[f]); ds.push(c[f]); } if (ds.length >= 3) break; }
     return shuffle([ans, ...ds], r).map(o => ({ key: o, label: o }));
   }
-  const answerKey = it => it.type === "gap" ? it.q.o[0] : it.type === "order" ? it.q.w.join("\u0001") : it.card[it.type === "script" ? 1 : it.type === "read" ? 2 : 0];
-  const answerText = it => it.type === "gap" ? it.q.o[0] : it.type === "order" ? it.q.w.join(" ") : it.card[0] + (it.card[1] ? " · " + it.card[1] : "") + (it.card[2] ? " · " + it.card[2] : "");
-  const prompt = it => it.type === "gap" || it.type === "order" ? it.q.q : it.type === "listen" ? "" : it.card[0];
+  const answerKey = it => it.q && it.q.o ? it.q.o[0] : it.type === "order" ? it.q.w.join("\u0001") : it.card[it.type === "script" ? 1 : it.type === "read" ? 2 : 0];
+  const answerText = it => it.type === "order" ? it.q.w.join(" ") : !it.card ? it.q.o[0] : it.card[0] + (it.card[1] ? " · " + it.card[1] : "") + (it.card[2] ? " · " + it.card[2] : "");
+  const prompt = it => it.q ? it.q.q : it.type === "listen" ? "" : it.card[0];
 
   /* escolha adaptativa em dois passos, como no Wikawise: tipo de exercício, depois o item */
   function pick(items, mastery, recent, solved, r = Math.random) {
@@ -1301,7 +1363,7 @@ const ENGINE = (() => {
     const cur = itemsFor(f, caps), old = opened.flatMap(id => itemsFor(id, caps)), mix = [];
     for (let i = 0; i < 8; i++) { const src = old.length && i % 3 === 2 ? old : cur; const it = pick(src.filter(x => !mix.includes(x)), M(src === cur ? f : src[0].skill), mix.map(x => x.id), S.solved); if (it) mix.push(it); }
     steps.push({ k: "items", items: mix, t: "Prática intercalada", why: "Misturar o portão atual com os antigos obriga a escolher a regra, e não só a aplicá-la." });
-    const prod = cur.filter(x => x.type === "order"); if (prod.length) steps.push({ k: "items", items: shuffle(prod).slice(0, 2), t: "Produção", why: "Montar a frase inteira exige mais do que reconhecer a resposta." });
+    const prod = cur.filter(x => x.type === "order" || x.type === "prod"); if (prod.length) steps.push({ k: "items", items: shuffle(prod).slice(0, 2), t: "Produção", why: "Montar a frase inteira exige mais do que reconhecer a resposta." });
     steps.push({ k: "close", t: "Fecho", why: "Dizer o que ficou difícil orienta a próxima sessão." });
     return { focus: f, steps };
   }
@@ -1312,7 +1374,116 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+})();
+
+/* Kanmon - alfabetização: o primeiro passo de cada idioma, antes dos portões.
+   Cada lição apresenta poucos sinais (de 3 a 8), com som e observação, e depois pratica em três etapas de dificuldade crescente:
+   reconhecer (sinal -> leitura), lembrar (leitura -> sinal) e produzir (digitar a leitura, ouvir e escolher).
+   Lições curtas e prática de recuperação logo após a apresentação seguem a lógica do exemplo resolvido seguido de prática.
+   As respostas entram no log e no modelo do aluno como evidência de "escrita e sons" do primeiro portão do idioma.
+   Uma lição é dada por concluída com 80% de acerto. */
+const ALPHA = (() => {
+  const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
+  const up = s => [...s].map(c => String.fromCharCode(c.charCodeAt(0) + 0x60)).join("");
+  const CACHE = {};
+
+  /* ---------- japonês ---------- */
+  const ROWN = ["a", "ka", "sa", "ta", "na", "ha", "ma", "ya", "ra"];
+  const VOICED = [["g", 1, 1, "ga gi gu ge go"], ["z", 2, 1, "za ji zu ze zo"], ["d", 3, 1, "da ji zu de do"], ["b", 5, 1, "ba bi bu be bo"], ["p", 5, 2, "pa pi pu pe po"]];
+  const YOON = [["き", "ky"], ["し", "sh"], ["ち", "ch"], ["に", "ny"], ["ひ", "hy"], ["み", "my"], ["り", "ry"], ["ぎ", "gy"], ["じ", "j"], ["び", "by"], ["ぴ", "py"]];
+  function kana(deckId, name, kata) {
+    const rows = DATA[deckId], rd = i => DATA.kanaRows[i].split(" "), out = [];
+    const cards = i => [...rows[i]].map((c, j) => c === "-" ? null : [c, rd(i)[j], ""]).filter(Boolean);
+    for (let i = 0; i < 9; i++) out.push({ id: deckId + i, grp: deckId, sec: name, t: `Linha ${ROWN[i]}`, cards: cards(i), deck: deckId });
+    out.push({ id: deckId + 9, grp: deckId, sec: name, t: "wa, o e n", cards: cards(9).concat(cards(10)), deck: deckId });
+    VOICED.forEach(([v, ri, off, r]) => out.push({ id: deckId + "-" + v, grp: deckId + "v", sec: name + ": sons sonoros", t: `Linha ${v}a`, note: v === "p" ? "O círculo (handakuten) transforma h em p." : "Os dois tracinhos (dakuten) deixam o som sonoro.",
+      cards: [...rows[ri]].map((c, j) => [String.fromCharCode(c.charCodeAt(0) + off), r.split(" ")[j], "vem de " + c]) }));
+    const yo = YOON.map(([b, p]) => ["ゃ", "ゅ", "ょ"].map((s, j) => [kata ? up(b + s) : b + s, p + "auo"[j], ""])).flat();
+    [[0, 12, "k, s, t, n"], [12, 21, "h, m, r"], [21, 33, "g, j, b, p"]].forEach(([a, b, t], k) => out.push({ id: deckId + "-y" + k, grp: deckId + "y", sec: name + ": sons combinados", t: `Com ${kata ? "ャ ュ ョ" : "ゃ ゅ ょ"}: ${t}`, note: "Um sinal da coluna i seguido de ya, yu ou yo pequeno forma uma sílaba só.", cards: yo.slice(a, b) }));
+    return out;
+  }
+  function ja() {
+    const kj = DATA.ja.decks.find(d => d.id === "kanji");
+    return kana("hira", "Hiragana").concat(kana("kata", "Katakana", true), chunk(kj.c, 6).map((cs, i) => ({ id: "kanji" + i, grp: "kanji", sec: "Primeiros kanji", t: cs.map(c => c[0]).join(" "), cards: cs, deck: "kanji", ideo: true })));
+  }
+
+  /* ---------- mandarim: pinyin (tons, iniciais, finais) e primeiros caracteres ---------- */
+  const PY = [
+    ["tons", "Os quatro tons e o tom neutro", "A mesma sílaba muda de sentido conforme a melodia. Ouça os quatro e repita com a mão desenhando a curva no ar.", [["mā", "1º tom: alto e plano", "妈, mãe", "妈"], ["má", "2º tom: sobe, como numa pergunta", "麻, cânhamo", "麻"], ["mǎ", "3º tom: desce e volta a subir", "马, cavalo", "马"], ["mà", "4º tom: cai seco, como uma ordem", "骂, xingar", "骂"], ["ma", "tom neutro: curto e leve", "吗, partícula de pergunta", "吗"]]],
+    ["ini1", "Iniciais: b p m f d t n l", "b, d e g não vibram como em português: soam como p, t e c sem sopro. p, t e k levam um sopro de ar.", [["b", "p de pato, sem sopro", "八 bā, oito", "八"], ["p", "p com sopro de ar", "怕 pà, temer", "怕"], ["m", "m de mãe", "妈 mā, mãe", "妈"], ["f", "f de faca", "饭 fàn, refeição", "饭"], ["d", "t de tatu, sem sopro", "大 dà, grande", "大"], ["t", "t com sopro de ar", "他 tā, ele", "他"], ["n", "n de nada", "你 nǐ, você", "你"], ["l", "l de lado", "来 lái, vir", "来"]]],
+    ["ini2", "Iniciais: g k h j q x", "j, q e x se fazem com a língua plana atrás dos dentes de baixo e os lábios abertos.", [["g", "c de casa, sem sopro", "高 gāo, alto", "高"], ["k", "c de casa, com sopro", "看 kàn, ver", "看"], ["h", "rr de carro, mais suave", "好 hǎo, bom", "好"], ["j", "dj de dia, com a língua plana", "家 jiā, casa", "家"], ["q", "tch de tia, com sopro", "七 qī, sete", "七"], ["x", "x de xícara, com a língua plana e os lábios abertos", "小 xiǎo, pequeno", "小"]]],
+    ["ini3", "Iniciais: zh ch sh r z c s", "zh, ch, sh e r se fazem com a ponta da língua enrolada para trás. Depois dessas e de z, c, s, a letra i não soa como i: só prolonga a consoante.", [["zh", "dj com a língua enrolada para trás", "中 zhōng, meio", "中"], ["ch", "tch com a língua enrolada e sopro", "吃 chī, comer", "吃"], ["sh", "x com a língua enrolada", "是 shì, ser", "是"], ["r", "r do inglês red, com a língua enrolada", "人 rén, pessoa", "人"], ["z", "dz, sem sopro", "在 zài, estar em", "在"], ["c", "ts, com sopro", "菜 cài, prato de comida", "菜"], ["s", "s de sapo", "三 sān, três", "三"]]],
+    ["fin1", "Finais simples: a o e i u ü", "ü se escreve u depois de j, q, x e y.", [["a", "a aberto", "八 bā, oito", "八"], ["o", "ô fechado", "波 bō, onda", "波"], ["e", "entre ê e â, feito na garganta", "喝 hē, beber", "喝"], ["i", "i", "你 nǐ, você", "你"], ["u", "u", "不 bù, não", "不"], ["ü", "i com os lábios de u", "女 nǚ, mulher", "女"]]],
+    ["fin2", "Finais: ai ei ao ou an en ang eng ong er", "n final encosta a língua nos dentes; ng final soa atrás, no fundo da boca.", [["ai", "ai", "爱 ài, amar", "爱"], ["ei", "ei", "北 běi, norte", "北"], ["ao", "au", "好 hǎo, bom", "好"], ["ou", "ou", "走 zǒu, andar", "走"], ["an", "an, com a língua nos dentes", "看 kàn, ver", "看"], ["en", "ân, com a língua nos dentes", "很 hěn, muito", "很"], ["ang", "ang, nasal do fundo da boca", "上 shàng, em cima", "上"], ["eng", "âng, nasal do fundo da boca", "朋 péng, amigo", "朋"], ["ong", "ung", "中 zhōng, meio", "中"], ["er", "ar com a língua enrolada", "二 èr, dois", "二"]]],
+    ["fin3", "Finais com i: ia ie iu ian in ing iang iong", "iu se pronuncia iou; ian soa ien.", [["ia", "ia", "家 jiā, casa", "家"], ["ie", "ié", "谢 xiè, agradecer", "谢"], ["iu", "iou", "六 liù, seis", "六"], ["ian", "ien", "天 tiān, céu, dia", "天"], ["in", "in", "新 xīn, novo", "新"], ["ing", "ing", "听 tīng, ouvir", "听"], ["iang", "iang", "想 xiǎng, pensar, querer", "想"], ["iong", "iung", "用 yòng, usar", "用"]]],
+    ["fin4", "Finais com u e ü: ua uo ui uan un uang üe", "ui se pronuncia uei; un se pronuncia uen.", [["ua", "ua", "花 huā, flor", "花"], ["uo", "uô", "多 duō, muito", "多"], ["ui", "uei", "对 duì, certo", "对"], ["uan", "uan", "欢 huān, alegre", "欢"], ["un", "uen", "春 chūn, primavera", "春"], ["uang", "uang", "黄 huáng, amarelo", "黄"], ["üe", "üé", "学 xué, estudar", "学"]]]
+  ];
+  function zh() {
+    const hz = DATA.zh.decks.find(d => d.id === "hanzi");
+    return PY.map(([id, t, note, cards]) => ({ id: "py-" + id, grp: id === "tons" ? "tons" : id.slice(0, 3), sec: "Pinyin", t, note, cards, say: 3 }))
+      .concat(chunk(hz.c, 5).map((cs, i) => ({ id: "hanzi" + i, grp: "hanzi", sec: "Primeiros caracteres", t: cs.map(c => c[0]).join(" "), cards: cs, deck: "hanzi", ideo: true, note: i ? "" : "Ordem dos traços: de cima para baixo, da esquerda para a direita, horizontal antes de vertical, fora antes de dentro, e o traço que fecha a caixa por último." })));
+  }
+
+  /* ---------- coreano: letras e montagem dos blocos ---------- */
+  const LI = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", VI = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", TI = { "ㄱ": 1, "ㄴ": 4, "ㄹ": 8, "ㅁ": 16, "ㅂ": 17, "ㅇ": 21 };
+  const LR = { "ㄱ": "g", "ㄴ": "n", "ㄷ": "d", "ㄹ": "r", "ㅁ": "m", "ㅂ": "b", "ㅅ": "s", "ㅇ": "", "ㅈ": "j", "ㅎ": "h" }, VR = { "ㅏ": "a", "ㅓ": "eo", "ㅗ": "o", "ㅜ": "u", "ㅡ": "eu", "ㅣ": "i" }, TR = { "ㄱ": "k", "ㄴ": "n", "ㄹ": "l", "ㅁ": "m", "ㅂ": "p", "ㅇ": "ng" };
+  const syl = (l, v, t) => String.fromCharCode(0xAC00 + (LI.indexOf(l) * 21 + VI.indexOf(v)) * 28 + (t ? TI[t] : 0));
+  function ko() {
+    const jm = DATA.ko.decks.find(d => d.id === "jamo").c, by = k => jm.filter(c => k.includes(c[2]));
+    const out = [];
+    chunk(by(["consoante"]), 5).forEach((cs, i) => out.push({ id: "jc" + i, grp: "jamo", sec: "Letras do hangul", t: "Consoantes: " + cs.map(c => c[0]).join(" "), cards: cs, deck: "jamo", note: i ? "" : "As consoantes desenham a posição da língua e dos lábios. ㄱ, ㄷ, ㅂ e ㅈ soam mais fracas no começo da palavra e mais sonoras no meio." }));
+    chunk(by(["vogal"]), 5).forEach((cs, i) => out.push({ id: "jv" + i, grp: "jamo", sec: "Letras do hangul", t: "Vogais: " + cs.map(c => c[0]).join(" "), cards: cs, deck: "jamo", note: i ? "Um segundo tracinho acrescenta o som de y: ㅏ a, ㅑ ya." : "Traço vertical: a vogal fica à direita da consoante. Traço horizontal: fica embaixo." }));
+    out.push({ id: "jx", grp: "jamo", sec: "Letras do hangul", t: "Aspiradas, tensas e compostas", cards: by(["aspirada", "tensa", "vogal composta"]), deck: "jamo", note: "Aspirada: com sopro de ar. Tensa: letra dobrada, som seco e sem sopro." });
+    const A = [["ㄱ", "ㅏ"], ["ㄴ", "ㅏ"], ["ㄷ", "ㅏ"], ["ㅁ", "ㅏ"], ["ㅂ", "ㅣ"], ["ㅅ", "ㅣ"], ["ㅈ", "ㅣ"], ["ㅎ", "ㅏ"], ["ㄹ", "ㅣ"], ["ㅇ", "ㅏ"], ["ㅇ", "ㅣ"], ["ㄴ", "ㅓ"]];
+    const B = [["ㄱ", "ㅗ"], ["ㄴ", "ㅜ"], ["ㄷ", "ㅗ"], ["ㅁ", "ㅜ"], ["ㅂ", "ㅜ"], ["ㅅ", "ㅗ"], ["ㅈ", "ㅜ"], ["ㅎ", "ㅗ"], ["ㄹ", "ㅗ"], ["ㅇ", "ㅜ"], ["ㄱ", "ㅡ"], ["ㅇ", "ㅡ"]];
+    const C = [["ㅎ", "ㅏ", "ㄴ"], ["ㄱ", "ㅜ", "ㄱ"], ["ㅁ", "ㅏ", "ㄹ"], ["ㅂ", "ㅏ", "ㅂ"], ["ㅅ", "ㅏ", "ㅁ"], ["ㄱ", "ㅏ", "ㅇ"], ["ㄴ", "ㅜ", "ㄴ"], ["ㅈ", "ㅣ", "ㅂ"], ["ㅁ", "ㅜ", "ㄹ"], ["ㅇ", "ㅣ", "ㄹ"], ["ㄷ", "ㅗ", "ㄴ"], ["ㅅ", "ㅓ", "ㅇ"]];
+    const mk = p => [syl(...p), LR[p[0]] + VR[p[1]] + (p[2] ? TR[p[2]] : ""), p.join(" + ")];
+    out.push({ id: "blk1", grp: "blk1", sec: "Montar sílabas", t: "Vogal à direita", cards: A.map(mk), parts: true, note: "Toda sílaba é um bloco que começa por consoante. Com vogal de traço vertical, a consoante fica à esquerda e a vogal à direita. ㅇ no início é mudo." });
+    out.push({ id: "blk2", grp: "blk2", sec: "Montar sílabas", t: "Vogal embaixo", cards: B.map(mk), parts: true, note: "Com vogal de traço horizontal, a consoante fica em cima e a vogal embaixo." });
+    out.push({ id: "blk3", grp: "blk3", sec: "Montar sílabas", t: "Com consoante final", cards: C.map(mk), parts: true, note: "A terceira peça (batchim) fica embaixo do bloco. ㅇ no fim soa ng; ㄹ no fim soa l; ㄱ e ㅂ no fim soam k e p sem soltar o ar." });
+    return out;
+  }
+
+  /* ---------- tagalo: particularidades do alfabeto latino e o Baybayin ---------- */
+  function fil() {
+    const bb = DATA.fil.decks.find(d => d.id === "bayb").c, out = [];
+    out.push({ id: "abc", grp: "abc", sec: "Alfabeto latino", t: "O que muda em relação ao português", audio: false, note: "O tagalo se lê como se escreve. Estas são as poucas convenções que fogem do esperado.", cards: [["ng", "nasal único, como o ng de sing", "dígrafo; pode começar a palavra: ngayon"], ["ng (palavra)", "lê-se nang", "partícula de posse e de objeto"], ["mga", "lê-se manga", "marca de plural"], ["ñ", "nh", "em palavras vindas do espanhol"], ["h", "sempre aspirado, como o r de rato", "hindi, bahay"], ["c f j q v x z", "só em empréstimos e nomes", "não fazem parte das palavras nativas"]] });
+    out.push({ id: "bb0", grp: "bayb", sec: "Baybayin", t: "Vogais", cards: bb.slice(0, 3), deck: "bayb", note: "O Baybayin tem só três sinais de vogal: a, e/i e o/u." });
+    chunk(bb.slice(3), 5).forEach((cs, i) => out.push({ id: "bb" + (i + 1), grp: "bayb", sec: "Baybayin", t: "Consoantes: " + cs.map(c => c[1].split(",")[0]).join(" "), cards: cs, deck: "bayb", note: i ? "" : "Cada consoante já traz a vogal a." }));
+    const K = [["\u1703", "k"], ["\u170A", "b"], ["\u170B", "m"], ["\u170E", "l"]], kd = [];
+    K.forEach(([g, r]) => { kd.push([g + "\u1712", r + "i", "sinal em cima"], [g + "\u1713", r + "u", "sinal embaixo"], [g + "\u1714", r, "cruz: sem vogal"]); });
+    out.push({ id: "bbk", grp: "bbk", sec: "Baybayin", t: "O kudlit: trocar ou cancelar a vogal", cards: kd, audio: false, note: "Um sinal em cima da consoante troca o a por e ou i; embaixo, por o ou u; a cruz cancela a vogal." });
+    return out;
+  }
+  const BUILD = { ja, zh, ko, fil };
+  const INTRO = {
+    ja: "O japonês usa três escritas ao mesmo tempo. O hiragana (46 sinais) escreve terminações e palavras nativas; o katakana (46) escreve palavras estrangeiras; os kanji carregam o sentido. Comece pelo hiragana: cada sinal é uma sílaba inteira. Vogais longas dobram a duração, e o っ pequeno dobra a consoante seguinte.",
+    zh: "O mandarim não tem alfabeto: cada caractere é uma sílaba com sentido. A porta de entrada é o pinyin, a escrita dos sons em letras latinas. Toda sílaba tem inicial, final e tom. Domine os tons e os sons antes de memorizar caracteres.",
+    ko: "O hangul é um alfabeto de verdade: 14 consoantes e 10 vogais básicas, criadas no século XV para serem aprendidas depressa. As letras não ficam em fila: são montadas em blocos, um por sílaba. Aprenda as letras e, em seguida, a montar os blocos.",
+    fil: "O tagalo usa o alfabeto latino, então você já lê. A alfabetização aqui cobre as poucas convenções próprias (ng, mga) e o Baybayin, a escrita anterior à chegada dos espanhóis, hoje usada em cédulas, logotipos e arte."
+  };
+  const lessons = l => CACHE[l] || (CACHE[l] = BUILD[l]());
+
+  /* prática de uma lição, em três etapas */
+  function items(l, L, caps) {
+    const uid = DATA[l].levels[0].u[0], pool = lessons(l).filter(x => x.grp === L.grp).flatMap(x => x.cards), wide = lessons(l).filter(x => !!x.ideo === !!L.ideo && !!x.say === !!L.say).flatMap(x => x.cards);
+    const B = { skill: uid, tl: l, lv: 1, dim: "script", src: "alpha" }, sayOf = c => L.say ? c[L.say] : c[0], S1 = [], S2 = [], S3 = [];
+    const mc = (id, type, q, ans, f, d, c, extra) => { const o = ENGINE.distract(id, ans, [pool.filter(x => f(x) !== ans), wide.filter(x => f(x) !== ans)], f); return o.length === 3 ? { id, ...B, type, d, c: .25, card: c, say: sayOf(c), q: { q, o: [ans, ...o], e: "" }, ...extra } : null; };
+    L.cards.forEach(c => {
+      const k = `${uid}:A:${L.id}:${c[0]}`;
+      if (L.ideo) { S1.push(mc(k + ":m", "read", c[0], c[2], x => x[2], 1, c)); S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":v", "rev", c[2], c[0], x => x[0], 2, c)); }
+      else if (L.parts) { S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":b", "rev", c[2], c[0], x => x[0], 2, c, { label: "build" })); }
+      else { S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":v", "rev", c[1], c[0], x => x[0], 2, c)); }
+      if (ENGINE.typeClean(c[1])) S3.push({ id: k + ":t", ...B, type: "type", d: 3, c: .02, card: c, say: sayOf(c), acc: ENGINE.typeAcc(c[1]) });
+      if (caps && caps.voice && L.audio !== false) S3.push(mc(k + ":l", "listen", "", c[0], x => x[0], 2, c, { dim: "listen" }));
+    });
+    const r = ENGINE.rng(L.id + ":" + Date.now()), sh = a => ENGINE.shuffle(a.filter(Boolean), r);
+    return sh(S1).concat(sh(S2), sh(S3).slice(0, Math.max(6, 30 - S1.length - S2.length)));
+  }
+  /* revisão geral: mistura das lições já concluídas */
+  function review(l, done, caps, n) { const r = Math.random; return ENGINE.shuffle(lessons(l).filter(x => done[x.id] >= .8).flatMap(x => items(l, x, caps)), r).slice(0, n); }
+  return { lessons, items, review, INTRO };
 })();
 
 /* Kanmon - learning analytics (sem DOM): transforma o log de respostas em indicadores para o aluno e para a pesquisa.
@@ -1503,10 +1674,10 @@ const TUTOR = (() => {
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
-const VIEWS = ["inicio", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
+const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
-const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha" };
-const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção" };
+const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha", mean: "O que a frase diz?", prod: "Como se diz?", rev: "Escolha a forma escrita", type: "Digite a leitura", dlg: "O que responder?" };
+const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção", vocab: "Vocabulário", dialog: "Diálogo" };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1515,7 +1686,7 @@ const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.get
 const pct = x => Math.round(100 * x);
 const caps = { voice: typeof speechSynthesis !== "undefined" };
 
-const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
+const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
 let S = blank();
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -1588,7 +1759,7 @@ function ask(it, mode, next) {
 }
 function grade() {
   const it = Q.it; Q.done = true;
-  Q.ok = it.type === "order" ? Q.built.map(t => t.label).join("\u0001") === ENGINE.answerKey(it) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
+  Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? Q.built.map(t => t.label).join("\u0001") === ENGINE.answerKey(it) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
   Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, counted: it.src !== "llm" });
   if (RUN) { RUN.n++; if (Q.ok) RUN.ok++; }
   if (Q.res.was < ENGINE.UNLOCK && Q.res.now >= ENGINE.UNLOCK && it.src !== "llm") toast("Portão aberto: o próximo já pode ser praticado.");
@@ -1597,12 +1768,12 @@ const recent = () => S.log.slice(-6).map(r => r.item);
 function nextFree() {
   const l = S.tl, uid = ui.unit[l] && isOpen(ui.unit[l]) ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
   const it = ENGINE.pick(ENGINE.itemsFor(uid, caps), M(uid), recent(), S.solved); ask(it, "free", () => { nextFree(); render(); });
-  if (it.type === "listen") setTimeout(() => speak(it.card[0], l), 250);
+  if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], l), 250);
 }
 /* fila genérica: revisão de erros, questões do tutor */
 function runQueue(kind, title, items, onEnd) {
   RUN = { kind, title, items, i: 0, n: 0, ok: 0, onEnd };
-  const step = () => { if (RUN.i >= RUN.items.length) { const r = RUN; RUN = null; Q = null; r.onEnd && r.onEnd(r); return render(); } const it = RUN.items[RUN.i++]; ask(it, kind, step); if (it.type === "listen") setTimeout(() => speak(it.card[0], it.tl), 250); render(); };
+  const step = () => { if (RUN.i >= RUN.items.length) { const r = RUN; RUN = null; Q = null; r.onEnd && r.onEnd(r); return render(); } const it = RUN.items[RUN.i++]; ask(it, kind, step); if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], it.tl), 250); render(); };
   step();
 }
 function errorItems(l) { const all = {}; ENGINE.ORDER[l].filter(isOpen).forEach(id => ENGINE.itemsFor(id, caps).forEach(it => { all[it.id] = it; })); return LA.missed(S.log, l, 10).map(m => all[m.item]).filter(Boolean); }
@@ -1664,6 +1835,38 @@ function download(name, text) {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Arquivo gerado. O conteúdo também foi copiado."), () => toast("Arquivo gerado."));
 }
 
+/* Kanmon - tela de alfabetização e o bloco "Comece aqui" do início */
+const alphaMap = l => (S.alpha[l] = S.alpha[l] || {});
+const alphaCount = l => { const a = alphaMap(l), Ls = ALPHA.lessons(l); return [Ls.filter(x => (a[x.id] || 0) >= .8).length, Ls.length]; };
+function alphaCardHtml(l, L, c) {
+  const main = L.ideo ? c[2] : c[1], sub = L.ideo ? c[1] : c[2];
+  return `<div class="acard"><span class="g ${[...c[0]].length > 2 ? "w" : ""}" lang="${l}">${esc(c[0])}</span><b class="lc">${esc(main)}</b><span class="muted small">${esc(sub || "")}</span>${L.audio === false ? "" : `<button class="btn sm" data-say="${esc(L.say ? c[L.say] : c[0])}" data-l="${l}">Ouvir</button>`}</div>`;
+}
+function vAlfabeto() {
+  const l = S.tl, Ls = ALPHA.lessons(l), a = alphaMap(l), [done, tot] = alphaCount(l), wrap = h => `<div style="--lc:var(--${l})">${h}</div>`;
+  if (ui.al && ui.al.l === l) { const L = Ls.find(x => x.id === ui.al.id);
+    if (L) { const n = ALPHA.items(l, L, caps).length, i = Ls.indexOf(L);
+      return `<h2>${esc(L.sec)}: ${esc(L.t)}</h2><p class="lead">Lição ${i + 1} de ${tot}. Primeiro olhe, ouça e repita em voz alta cada sinal. Depois pratique: reconhecer, lembrar e produzir.</p>` + wrap(`${L.note ? `<p class="anote">${esc(L.note)}</p>` : ""}<div class="agrid">${L.cards.map(c => alphaCardHtml(l, L, c)).join("")}</div>
+      <div class="row" style="margin-top:16px"><button class="btn pri" data-act="alstart">Praticar esta lição (${n} questões)</button>${L.deck ? `<button class="btn" data-act="alwrite">Treinar os traços na Escrita</button>` : ""}<button class="btn" data-act="alback">Voltar às lições</button></div>
+      <p class="small muted" style="margin-top:10px">A lição fica concluída com 80% de acerto. Melhor resultado até agora: ${a[L.id] != null ? pct(a[L.id]) + "%" : "ainda não praticada"}.</p>`); } }
+  const next = Ls.find(x => (a[x.id] || 0) < .8), res = ui.alres && ui.alres.l === l ? ui.alres : null, secs = [...new Set(Ls.map(x => x.sec))];
+  const resHtml = res ? `<div class="fb ${res.ok / res.n >= .8 ? "" : "no"}" style="margin-bottom:14px"><b>${esc(res.t)}:</b> ${res.ok} de ${res.n} (${pct(res.ok / res.n)}%). ${res.rev ? "" : res.ok / res.n >= .8 ? "Lição concluída." : "Reveja os sinais e pratique de novo para chegar a 80%."}</div>` : "";
+  const list = secs.map(sec => `<h3 class="sec">${esc(sec)}</h3><div class="lessons">${Ls.filter(x => x.sec === sec).map(x => { const sc = a[x.id], ok = (sc || 0) >= .8;
+    return `<button type="button" class="lesson ${ok ? "ok" : ""} ${next && next.id === x.id ? "next" : ""}" data-al="${x.id}"><span class="st">${ok ? "✓" : Ls.indexOf(x) + 1}</span><span class="pv" lang="${l}">${esc(x.cards.slice(0, 5).map(c => c[0]).join(" "))}</span><span class="nm">${esc(x.t)}</span><span class="pc">${sc != null ? pct(sc) + "%" : x.cards.length + " sinais"}</span></button>`; }).join("")}</div>`).join("");
+  return `<h2>Alfabetização em ${TL().name.toLowerCase()}</h2><p class="lead">${esc(ALPHA.INTRO[l])}</p>` + wrap(`${resHtml}<div class="card"><div class="row"><b>${done} de ${tot} lições concluídas</b><span class="small muted">Cada lição leva de 3 a 6 minutos.</span></div><div class="sebar"><i style="width:${Math.round(100 * done / tot)}%"></i></div>
+    <div class="row" style="margin-top:12px">${next ? `<button class="btn pri" data-al="${next.id}">${done ? "Continuar" : "Começar"}: ${esc(next.t)}</button>` : `<span class="pill ok">Alfabetização concluída</span>`}${done ? `<button class="btn" data-act="alreview">Revisão geral (15 questões)</button>` : ""}${S.placed[l] ? "" : `<button class="btn" data-place="${l}">Já sei ler: fazer o nivelamento</button>`}</div></div>${list}`);
+}
+/* bloco do início: o próximo passo, em ordem */
+function startHtml(l) {
+  const [done, tot] = alphaCount(l), placed = !!S.placed[l], answered = S.log.some(r => r.tl === l), aOk = done >= tot;
+  const st = [["1", "Alfabetização", `${done} de ${tot} lições`, aOk, `<a class="btn sm ${!aOk && !placed ? "pri" : ""}" href="#alfabeto">${done ? "Continuar" : "Começar"}</a>`],
+    ["2", "Nivelamento", placed ? "feito: " + DATA[l].levels[S.placed[l].li].t : "de 10 a 24 questões; só para quem já estudou", placed, placed ? "" : `<button class="btn sm ${aOk ? "pri" : ""}" data-place="${l}">Fazer</button>`],
+    ["3", "Sessão guiada do dia", "cerca de 15 minutos", false, `<button class="btn sm ${placed || aOk ? "pri" : ""}" data-session="${l}">Iniciar</button>`]];
+  return `<h2>Comece aqui: ${DATA[l].name.toLowerCase()}</h2><p class="lead">${answered ? "Siga na ordem; o que já foi feito aparece marcado." : "Nunca estudou este idioma? Comece pela alfabetização. Já estudou? Faça o nivelamento e pule o que já sabe."}</p>
+  <ol class="startsteps" style="--lc:var(--${l})">${st.map(s => `<li class="${s[3] ? "done" : ""}"><span class="n">${s[3] ? "✓" : s[0]}</span><span class="tx"><b>${s[1]}</b><span class="small muted">${esc(s[2])}</span></span>${s[4]}</li>`).join("")}</ol>
+  <p class="small muted">Depois disso: <a href="#trilha">Trilha</a> mostra os portões, <a href="#arsenal">Arsenal</a> traz a teoria e a cultura, <a href="#pratica">Prática</a> tem os exercícios e os cartões.</p>`;
+}
+
 /* Kanmon - interface: telas e eventos. */
 function frame() {
   $("#langs").innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${S.tl === l}" style="--lc:var(--${l})"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>`).join("");
@@ -1695,6 +1898,7 @@ function vInicio() {
     <div><h3>Rastreamento do conhecimento</h3><p>Elo/Rasch escolhe a próxima questão. TRI 3PL, BKT, PFA e AFM rodam em paralelo e gravam o que previam antes de cada resposta.</p></div>
     <div><h3>Tutor de IA</h3><p>Recebe o seu nível e os seus portões fracos para explicar, dar pistas, conversar e gerar prática. Nunca dá nota nem altera o modelo.</p></div>
     <div><h3>Learning analytics</h3><p>Curva de aprendizagem, calibração dos modelos, ganho desde o resultado inicial e a recomendação do que estudar agora.</p></div></div>
+  ${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
   <div class="grid g3">${cards}</div>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
@@ -1730,13 +1934,14 @@ function qHtml() {
   const it = Q.it, l = it.tl, body = ENGINE.prompt(it);
   let inner;
   if (it.type === "order") inner = `<div class="built" lang="${l}">${Q.built.map((t, i) => `<button class="tok" data-unbuild="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("") || `<span class="muted small">Toque nas palavras na ordem certa.</span>`}</div><div class="bank" lang="${l}">${Q.bank.map((t, i) => `<button class="tok" data-build="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("")}</div>${Q.done ? "" : `<button class="btn pri" data-act="check" ${Q.bank.length ? "disabled" : ""}>Conferir</button>`}`;
-  else { const key = ENGINE.answerKey(it), lang = it.type === "script" || it.type === "read" ? "" : `lang="${l}"`;
+  else if (it.type === "type") inner = Q.done ? `<p class="small muted">Você digitou: <b>${esc(Q.typed || "")}</b></p>` : `<form class="row" id="typeform"><input type="text" id="type-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Leitura em letras latinas" aria-label="Digite a leitura"><button class="btn pri">Conferir</button></form>`;
+  else { const key = ENGINE.answerKey(it), lang = ["script", "read", "mean"].includes(it.type) ? "" : `lang="${l}"`;
     inner = `<div class="opts">${Q.opts.map((o, i) => Q.removed.includes(i) && !Q.done ? "" : `<button class="opt ${Q.done ? (o.key === key ? "right" : Q.pick === i ? "wrong" : "") : ""}" data-opt="${i}" ${Q.done ? "disabled" : ""} ${lang}>${esc(o.label)}</button>`).join("")}</div>`; }
-  const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
+  const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && it.type !== "type" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
   const fb = Q.done ? `<div class="fb ${Q.ok ? "" : "no"}"><b>${Q.ok ? "Certo." : "Ainda não."}</b> Resposta: <span lang="${l}">${esc(ENGINE.answerText(it))}</span>. ${esc((it.q && it.q.e) || "")}${it.src === "llm" ? "" : ` <span class="muted small">Domínio do portão: ${pct(Q.res.was)}% → ${pct(Q.res.now)}%${Q.hint && Q.ok ? " (acerto com pista não conta como evidência)" : ""}.</span>`}</div>
-    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.type === "order" ? it.q.w.join("") : it.type === "gap" ? it.q.o[0] : it.card[0])}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
+    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.say || (it.type === "order" ? it.q.w.join("") : it.type === "gap" ? it.q.o[0] : it.card[0]))}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
   return `<div class="card qcard"><div class="row"><span class="pill">${TYPE_LABEL[it.type]}</span><span class="pill">${DIM_LABEL[it.dim]}</span>${it.src === "llm" ? `<span class="pill warn">gerada por IA, não conta no modelo</span>` : ""}</div>
-    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext" ${it.type === "script" || it.type === "read" ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
+    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.say || it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext ${[...body].length > 8 ? "long" : [...body].length <= 4 && ["script", "read", "type"].includes(it.type) ? "big" : ""}" ${["script", "read", "mean", "dlg", "type"].includes(it.type) ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
 }
 function cardHtml() {
   const l = S.tl, k = ui.card;
@@ -1909,6 +2114,8 @@ function vSobre() {
     ["Motor de modelos", "Elo/Rasch pilota; TRI 3PL, BKT, PFA e AFM rodam como sombras e gravam a previsão antes de cada resposta", "Mantido do Wikawise, sem alterar o código"],
     ["Log", "Uma linha por resposta, no formato comum da família", "Mantido, com seis campos a mais: tl, rt, conf, src, sid e pos"],
     ["Tutor de IA", "Chave do próprio aluno; o tutor não dá nota nem altera o modelo", "Mantido; agora o tutor recebe o modelo do aluno e as questões geradas passam por um portão de forma"],
+    ["Alfabetização", "Não havia: a escrita entrava misturada aos exercícios", "Módulo próprio, anterior aos portões: 70 lições curtas (kana com sons sonoros e combinados, pinyin com tons, hangul com montagem de sílabas, Baybayin), cada uma com apresentação e prática em três etapas"],
+    ["Tipos de exercício", "Completar, montar a frase, leitura de sinais e palavras, escuta", "Os mesmos, mais cinco gerados do conteúdo revisado: sentido da frase, como se diz, forma escrita a partir da leitura, digitação da leitura e resposta em diálogo"],
     ["Escopo", "Um idioma (mandarim, HSK 3.0)", "Quatro idiomas, cada um com a sua escada: JLPT, HSK 3.0, TOPIK e, no tagalo, CEFR"],
     ["Nivelamento", "Não havia; o aluno começava no nível 1", "Teste adaptativo de comprimento variável, com parada por erro-padrão"],
     ["Avanço entre unidades", "60% de domínio", "60% de domínio e evidência mínima por habilidade trabalhada"],
@@ -1926,10 +2133,10 @@ function vSobre() {
 }
 
 /* ---------- render e eventos ---------- */
-const VIEW = { inicio: vInicio, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
+const VIEW = { inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
 function render() {
   frame(); const keep = {}; ["restore-text", "wika-text", "tutor-in"].forEach(id => { const e = document.getElementById(id); if (e) keep[id] = e.value; });
-  $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad();
+  $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad(); { const ti = document.getElementById("type-in"); if (ti) ti.focus(); }
   Object.keys(keep).forEach(id => { const e = document.getElementById(id); if (e && keep[id]) e.value = keep[id]; });
 }
 function go(v) { if (location.hash !== "#" + v) location.hash = v; else { view = v; render(); } }
@@ -1960,8 +2167,13 @@ document.addEventListener("click", e => {
   if (d.ch !== undefined) { ui.ch[l + (ui.deck[l] || 0)] = +d.ch; ui.so++; return render(); }
   if (d.del) { S.tasks = S.tasks.filter(t => t.id !== d.del); save(); return render(); }
   if (d.task) { const t = S.tasks.find(t => t.id === d.task); if (t) { t.done = !t.done; save(); } return render(); }
+  if (d.al) { ui.al = { l, id: d.al }; ui.alres = null; return render(); }
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
+    case "alback": ui.al = null; return render();
+    case "alstart": case "alreview": { const rev = d.act === "alreview", L = rev ? null : ALPHA.lessons(l).find(x => x.id === ui.al.id), its = rev ? ALPHA.review(l, alphaMap(l), caps, 15) : ALPHA.items(l, L, caps), t = rev ? "Revisão geral" : L.sec + ": " + L.t;
+      leaveFlows(); runQueue("alpha", "Alfabetização: " + t, its, r => { if (L && r.n) alphaMap(l)[L.id] = Math.max(alphaMap(l)[L.id] || 0, +(r.ok / r.n).toFixed(2)); save(); ui.alres = r.n ? { l, t, ok: r.ok, n: r.n, rev } : null; ui.al = null; view = "alfabeto"; location.hash = "alfabeto"; }); return go("pratica"); }
+    case "alwrite": { const L = ALPHA.lessons(l).find(x => x.id === ui.al.id), di = TL().decks.findIndex(k => k.id === L.deck), ci = ENGINE.deckCards(l, TL().decks[di]).findIndex(c => c[0] === L.cards[0][0]); ui.deck[l] = di; ui.ch[l + di] = Math.max(0, ci); return go("escrita"); }
     case "reading": S.reading = !S.reading; save(); return render();
     case "free": S.free = !S.free; save(); return render();
     case "conf": S.conf = !S.conf; save(); return render();
@@ -2001,6 +2213,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("submit", e => {
   e.preventDefault();
+  if (e.target.id === "typeform") { if (!Q || Q.done) return; Q.typed = $("#type-in").value.trim(); if (!Q.typed) return toast("Digite a leitura antes de conferir."); grade(); return render(); }
   if (e.target.id === "tform") { const t = $("#task-text").value.trim(); if (!t) return toast("Escreva a tarefa antes de adicionar."); S.tasks.unshift({ id: Date.now().toString(36), t, l: $("#task-lang").value, done: false }); save(); $("#task-text").value = ""; render(); $("#task-text").focus(); }
   if (e.target.id === "tutorform") { const t = $("#tutor-in").value.trim(); if (!t || ui.busy) return; $("#tutor-in").value = ""; tutorSend(t); }
   if (e.target.id === "llmform") { LLM.save({ provider: $("#llm-provider").value, model: $("#llm-model").value.trim(), key: $("#llm-key").value.trim(), url: $("#llm-url").value.trim() }); toast("Ajustes do tutor salvos."); render(); }

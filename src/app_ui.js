@@ -29,6 +29,7 @@ function vInicio() {
     <div><h3>Rastreamento do conhecimento</h3><p>Elo/Rasch escolhe a próxima questão. TRI 3PL, BKT, PFA e AFM rodam em paralelo e gravam o que previam antes de cada resposta.</p></div>
     <div><h3>Tutor de IA</h3><p>Recebe o seu nível e os seus portões fracos para explicar, dar pistas, conversar e gerar prática. Nunca dá nota nem altera o modelo.</p></div>
     <div><h3>Learning analytics</h3><p>Curva de aprendizagem, calibração dos modelos, ganho desde o resultado inicial e a recomendação do que estudar agora.</p></div></div>
+  ${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
   <div class="grid g3">${cards}</div>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
@@ -64,13 +65,14 @@ function qHtml() {
   const it = Q.it, l = it.tl, body = ENGINE.prompt(it);
   let inner;
   if (it.type === "order") inner = `<div class="built" lang="${l}">${Q.built.map((t, i) => `<button class="tok" data-unbuild="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("") || `<span class="muted small">Toque nas palavras na ordem certa.</span>`}</div><div class="bank" lang="${l}">${Q.bank.map((t, i) => `<button class="tok" data-build="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("")}</div>${Q.done ? "" : `<button class="btn pri" data-act="check" ${Q.bank.length ? "disabled" : ""}>Conferir</button>`}`;
-  else { const key = ENGINE.answerKey(it), lang = it.type === "script" || it.type === "read" ? "" : `lang="${l}"`;
+  else if (it.type === "type") inner = Q.done ? `<p class="small muted">Você digitou: <b>${esc(Q.typed || "")}</b></p>` : `<form class="row" id="typeform"><input type="text" id="type-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Leitura em letras latinas" aria-label="Digite a leitura"><button class="btn pri">Conferir</button></form>`;
+  else { const key = ENGINE.answerKey(it), lang = ["script", "read", "mean"].includes(it.type) ? "" : `lang="${l}"`;
     inner = `<div class="opts">${Q.opts.map((o, i) => Q.removed.includes(i) && !Q.done ? "" : `<button class="opt ${Q.done ? (o.key === key ? "right" : Q.pick === i ? "wrong" : "") : ""}" data-opt="${i}" ${Q.done ? "disabled" : ""} ${lang}>${esc(o.label)}</button>`).join("")}</div>`; }
-  const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
+  const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && it.type !== "type" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
   const fb = Q.done ? `<div class="fb ${Q.ok ? "" : "no"}"><b>${Q.ok ? "Certo." : "Ainda não."}</b> Resposta: <span lang="${l}">${esc(ENGINE.answerText(it))}</span>. ${esc((it.q && it.q.e) || "")}${it.src === "llm" ? "" : ` <span class="muted small">Domínio do portão: ${pct(Q.res.was)}% → ${pct(Q.res.now)}%${Q.hint && Q.ok ? " (acerto com pista não conta como evidência)" : ""}.</span>`}</div>
-    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.type === "order" ? it.q.w.join("") : it.type === "gap" ? it.q.o[0] : it.card[0])}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
+    <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.say || (it.type === "order" ? it.q.w.join("") : it.type === "gap" ? it.q.o[0] : it.card[0]))}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
   return `<div class="card qcard"><div class="row"><span class="pill">${TYPE_LABEL[it.type]}</span><span class="pill">${DIM_LABEL[it.dim]}</span>${it.src === "llm" ? `<span class="pill warn">gerada por IA, não conta no modelo</span>` : ""}</div>
-    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext" ${it.type === "script" || it.type === "read" ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
+    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.say || it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext ${[...body].length > 8 ? "long" : [...body].length <= 4 && ["script", "read", "type"].includes(it.type) ? "big" : ""}" ${["script", "read", "mean", "dlg", "type"].includes(it.type) ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
 }
 function cardHtml() {
   const l = S.tl, k = ui.card;
@@ -243,6 +245,8 @@ function vSobre() {
     ["Motor de modelos", "Elo/Rasch pilota; TRI 3PL, BKT, PFA e AFM rodam como sombras e gravam a previsão antes de cada resposta", "Mantido do Wikawise, sem alterar o código"],
     ["Log", "Uma linha por resposta, no formato comum da família", "Mantido, com seis campos a mais: tl, rt, conf, src, sid e pos"],
     ["Tutor de IA", "Chave do próprio aluno; o tutor não dá nota nem altera o modelo", "Mantido; agora o tutor recebe o modelo do aluno e as questões geradas passam por um portão de forma"],
+    ["Alfabetização", "Não havia: a escrita entrava misturada aos exercícios", "Módulo próprio, anterior aos portões: 70 lições curtas (kana com sons sonoros e combinados, pinyin com tons, hangul com montagem de sílabas, Baybayin), cada uma com apresentação e prática em três etapas"],
+    ["Tipos de exercício", "Completar, montar a frase, leitura de sinais e palavras, escuta", "Os mesmos, mais cinco gerados do conteúdo revisado: sentido da frase, como se diz, forma escrita a partir da leitura, digitação da leitura e resposta em diálogo"],
     ["Escopo", "Um idioma (mandarim, HSK 3.0)", "Quatro idiomas, cada um com a sua escada: JLPT, HSK 3.0, TOPIK e, no tagalo, CEFR"],
     ["Nivelamento", "Não havia; o aluno começava no nível 1", "Teste adaptativo de comprimento variável, com parada por erro-padrão"],
     ["Avanço entre unidades", "60% de domínio", "60% de domínio e evidência mínima por habilidade trabalhada"],
@@ -260,10 +264,10 @@ function vSobre() {
 }
 
 /* ---------- render e eventos ---------- */
-const VIEW = { inicio: vInicio, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
+const VIEW = { inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
 function render() {
   frame(); const keep = {}; ["restore-text", "wika-text", "tutor-in"].forEach(id => { const e = document.getElementById(id); if (e) keep[id] = e.value; });
-  $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad();
+  $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad(); { const ti = document.getElementById("type-in"); if (ti) ti.focus(); }
   Object.keys(keep).forEach(id => { const e = document.getElementById(id); if (e && keep[id]) e.value = keep[id]; });
 }
 function go(v) { if (location.hash !== "#" + v) location.hash = v; else { view = v; render(); } }
@@ -294,8 +298,13 @@ document.addEventListener("click", e => {
   if (d.ch !== undefined) { ui.ch[l + (ui.deck[l] || 0)] = +d.ch; ui.so++; return render(); }
   if (d.del) { S.tasks = S.tasks.filter(t => t.id !== d.del); save(); return render(); }
   if (d.task) { const t = S.tasks.find(t => t.id === d.task); if (t) { t.done = !t.done; save(); } return render(); }
+  if (d.al) { ui.al = { l, id: d.al }; ui.alres = null; return render(); }
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
+    case "alback": ui.al = null; return render();
+    case "alstart": case "alreview": { const rev = d.act === "alreview", L = rev ? null : ALPHA.lessons(l).find(x => x.id === ui.al.id), its = rev ? ALPHA.review(l, alphaMap(l), caps, 15) : ALPHA.items(l, L, caps), t = rev ? "Revisão geral" : L.sec + ": " + L.t;
+      leaveFlows(); runQueue("alpha", "Alfabetização: " + t, its, r => { if (L && r.n) alphaMap(l)[L.id] = Math.max(alphaMap(l)[L.id] || 0, +(r.ok / r.n).toFixed(2)); save(); ui.alres = r.n ? { l, t, ok: r.ok, n: r.n, rev } : null; ui.al = null; view = "alfabeto"; location.hash = "alfabeto"; }); return go("pratica"); }
+    case "alwrite": { const L = ALPHA.lessons(l).find(x => x.id === ui.al.id), di = TL().decks.findIndex(k => k.id === L.deck), ci = ENGINE.deckCards(l, TL().decks[di]).findIndex(c => c[0] === L.cards[0][0]); ui.deck[l] = di; ui.ch[l + di] = Math.max(0, ci); return go("escrita"); }
     case "reading": S.reading = !S.reading; save(); return render();
     case "free": S.free = !S.free; save(); return render();
     case "conf": S.conf = !S.conf; save(); return render();
@@ -335,6 +344,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("submit", e => {
   e.preventDefault();
+  if (e.target.id === "typeform") { if (!Q || Q.done) return; Q.typed = $("#type-in").value.trim(); if (!Q.typed) return toast("Digite a leitura antes de conferir."); grade(); return render(); }
   if (e.target.id === "tform") { const t = $("#task-text").value.trim(); if (!t) return toast("Escreva a tarefa antes de adicionar."); S.tasks.unshift({ id: Date.now().toString(36), t, l: $("#task-lang").value, done: false }); save(); $("#task-text").value = ""; render(); $("#task-text").focus(); }
   if (e.target.id === "tutorform") { const t = $("#tutor-in").value.trim(); if (!t || ui.busy) return; $("#tutor-in").value = ""; tutorSend(t); }
   if (e.target.id === "llmform") { LLM.save({ provider: $("#llm-provider").value, model: $("#llm-model").value.trim(), key: $("#llm-key").value.trim(), url: $("#llm-url").value.trim() }); toast("Ajustes do tutor salvos."); render(); }

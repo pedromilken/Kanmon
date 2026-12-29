@@ -23,36 +23,75 @@ const ENGINE = (() => {
   }
   const scriptDecks = l => DATA[l].decks.filter(d => !d.word), wordDeck = l => DATA[l].decks.find(d => d.word);
 
-  /* itens de um portão: banco autoral + itens gerados dos decks (só nos portões do nível inicial) */
+  /* ---------- geradores de exercícios ----------
+     Além do banco autoral, cada portão ganha exercícios gerados do próprio conteúdo já revisado:
+     dos exemplos da teoria (frase -> sentido, sentido -> frase), dos baralhos (forma escrita <- leitura ou sentido, digitação da leitura)
+     e dos diálogos (sentido da fala, resposta adequada). Os distratores saem do mesmo portão e dos vizinhos, com semente fixa. */
+  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  const typeClean = rd => /^[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12}(, [A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12})*$/.test(rd || "");
+  const typeAcc = rd => rd.split(/,\s*/).flatMap(x => [norm(x), norm(x).replace(/v/g, "u")]);
+  const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
+  function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
+  const EXP = {}, DLP = {}, IC = {};
+  function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !/[A-Za-z]{3,}/.test(t); }
+  const exPool = l => EXP[l] || (EXP[l] = DATA[l].units.flatMap(u => u.g.flatMap(g => g.ex.filter(e => exOk(l, e)).map(e => ({ u: u.id, e })))));
+  const dlPool = l => DLP[l] || (DLP[l] = DATA[l].dialogs.flatMap((d, di) => d.l.map((x, i) => ({ di, i, e: [x[1], x[2], x[3] || ""], next: d.l[i + 1] ? d.l[i + 1][1] : "" }))));
+  const alphaDeck = dk => !!dk.kana || dk.c.every(c => !c[2] || /^(vogal|consoante|aspirada|tensa)/.test(c[2]));
+
+  /* itens de um portão: banco autoral + itens gerados (decks só nos portões do nível inicial) */
   function itemsFor(uid, caps) {
-    const u = UNITS[uid], l = u.tl, lv = LEVEL_OF[uid] + 1, out = [];
+    const key = uid + (caps && caps.voice ? "v" : ""); if (IC[key]) return IC[key];
+    const u = UNITS[uid], l = u.tl, lv = LEVEL_OF[uid] + 1, out = [], B = { skill: uid, tl: l, lv };
     u.q.forEach((q, i) => out.push(q.k === "o"
-      ? { id: `${uid}:q${i}`, skill: uid, tl: l, lv, type: "order", dim: "translate", d: 3, c: .05, q }
-      : { id: `${uid}:q${i}`, skill: uid, tl: l, lv, type: "gap", dim: "grammar", d: 2, c: 1 / q.o.length, q }));
+      ? { id: `${uid}:q${i}`, ...B, type: "order", dim: "translate", d: 3, c: .05, q }
+      : { id: `${uid}:q${i}`, ...B, type: "gap", dim: "grammar", d: 2, c: 1 / q.o.length, q }));
+    /* exemplos da teoria */
+    const pool = exPool(l), mine = pool.filter(x => x.u === uid), near = pool.filter(x => x.u !== uid && Math.abs(LEVEL_OF[x.u] - LEVEL_OF[uid]) <= 1), far = pool.filter(x => x.u !== uid);
+    mine.forEach((x, i) => {
+      const o1 = distract(uid + ":m" + i, x.e[1], [mine, near, far], y => y.e[1]), o2 = distract(uid + ":p" + i, x.e[0], [mine, near, far], y => y.e[0]);
+      if (o1.length === 3) out.push({ id: `${uid}:m${i}`, ...B, type: "mean", dim: "read", d: 2, c: .25, say: x.e[0], q: { q: x.e[0], o: [x.e[1], ...o1], e: x.e[2] || "" } });
+      if (o2.length === 3) out.push({ id: `${uid}:p${i}`, ...B, type: "prod", dim: "translate", d: 3, c: .25, say: x.e[0], q: { q: x.e[1], o: [x.e[0], ...o2], e: x.e[2] || "" } });
+    });
     const first = DATA[l].levels[0].u, pos = first.indexOf(uid);
     if (pos >= 0) {
       const n = first.length;
-      scriptDecks(l).forEach(dk => deckCards(l, dk).forEach((c, i) => { if (i % n === pos || (pos === 0 && dk === scriptDecks(l)[0])) out.push({ id: `${uid}:s:${dk.id}:${c[0]}`, skill: uid, tl: l, lv, type: "script", dim: "script", d: 1, c: .25, card: c, deck: dk.id }); }));
+      scriptDecks(l).forEach(dk => { const cs = deckCards(l, dk), al = alphaDeck(dk); cs.forEach((c, i) => { if (!(i % n === pos || (pos === 0 && dk === scriptDecks(l)[0]))) return;
+        out.push({ id: `${uid}:s:${dk.id}:${c[0]}`, ...B, type: "script", dim: "script", d: 1, c: .25, card: c, deck: dk.id });
+        const ask = al ? c[1] : c[2], o = distract(`${uid}:v:${dk.id}:${c[0]}`, c[0], [cs.filter(x => (al ? x[1] : x[2]) !== ask)], y => y[0]);
+        if (ask && o.length === 3) out.push({ id: `${uid}:v:${dk.id}:${c[0]}`, ...B, type: "rev", dim: "script", d: 2, c: .25, card: c, say: c[0], q: { q: ask, o: [c[0], ...o], e: "" } });
+        if (typeClean(c[1])) out.push({ id: `${uid}:t:${dk.id}:${c[0]}`, ...B, type: "type", dim: "script", d: 3, c: .02, card: c, say: c[0], acc: typeAcc(c[1]) }); }); });
       const wd = wordDeck(l);
-      if (wd) deckCards(l, wd).forEach((c, i) => { if (i % n !== pos) return;
-        out.push({ id: `${uid}:r:${c[0]}`, skill: uid, tl: l, lv, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
-        if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, skill: uid, tl: l, lv, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); });
+      if (wd) { const cs = deckCards(l, wd); cs.forEach((c, i) => { if (i % n !== pos) return;
+        out.push({ id: `${uid}:r:${c[0]}`, ...B, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
+        const o = distract(`${uid}:w:${c[0]}`, c[0], [cs.filter(x => x[2] !== c[2])], y => y[0]);
+        if (o.length === 3) out.push({ id: `${uid}:w:${c[0]}`, ...B, type: "rev", dim: "vocab", d: 2, c: .25, card: c, say: c[0], q: { q: c[2], o: [c[0], ...o], e: "" } });
+        if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, ...B, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); }); }
+      /* diálogos: cada diálogo pertence a um portão do nível inicial */
+      const dp = dlPool(l);
+      dp.filter(x => Math.min(n - 1, x.di + 1) === pos).forEach(x => {
+        const o1 = distract(`${uid}:dm${x.di}.${x.i}`, x.e[1], [dp], y => y.e[1]);
+        if (o1.length === 3) out.push({ id: `${uid}:dm${x.di}.${x.i}`, ...B, type: "mean", dim: "dialog", d: 2, c: .25, say: x.e[0], q: { q: x.e[0], o: [x.e[1], ...o1], e: x.e[2] } });
+        if (!x.next) return;
+        const o2 = distract(`${uid}:dr${x.di}.${x.i}`, x.next, [dp.filter(y => y.e[0] !== x.e[0])], y => y.e[0]);
+        if (o2.length === 3) out.push({ id: `${uid}:dr${x.di}.${x.i}`, ...B, type: "dlg", dim: "dialog", d: 3, c: .25, say: x.next, q: { q: x.e[0], o: [x.next, ...o2], e: "" } });
+      });
     }
-    return out;
+    return IC[key] = out;
   }
   /* opções estáveis por item + tentativa; devolve [{key,label}] */
   function options(it, seed) {
     const r = rng(it.id + "|" + seed);
-    if (it.type === "gap") return shuffle(it.q.o, r).map(o => ({ key: o, label: o }));
+    if (it.type === "type") return [];
+    if (it.q && it.q.o) return shuffle(it.q.o, r).map(o => ({ key: o, label: o }));
     if (it.type === "order") return shuffle(it.q.w.map((w, i) => ({ key: i, label: w })), r);
     const dk = DATA[it.tl].decks.find(d => d.id === it.deck), cs = deckCards(it.tl, dk);
     const f = it.type === "script" ? 1 : it.type === "read" ? 2 : 0, ans = it.card[f], seen = new Set([ans]), ds = [];
     for (const c of shuffle(cs, r)) { if (!seen.has(c[f]) && c[f]) { seen.add(c[f]); ds.push(c[f]); } if (ds.length >= 3) break; }
     return shuffle([ans, ...ds], r).map(o => ({ key: o, label: o }));
   }
-  const answerKey = it => it.type === "gap" ? it.q.o[0] : it.type === "order" ? it.q.w.join("\u0001") : it.card[it.type === "script" ? 1 : it.type === "read" ? 2 : 0];
-  const answerText = it => it.type === "gap" ? it.q.o[0] : it.type === "order" ? it.q.w.join(" ") : it.card[0] + (it.card[1] ? " · " + it.card[1] : "") + (it.card[2] ? " · " + it.card[2] : "");
-  const prompt = it => it.type === "gap" || it.type === "order" ? it.q.q : it.type === "listen" ? "" : it.card[0];
+  const answerKey = it => it.q && it.q.o ? it.q.o[0] : it.type === "order" ? it.q.w.join("\u0001") : it.card[it.type === "script" ? 1 : it.type === "read" ? 2 : 0];
+  const answerText = it => it.type === "order" ? it.q.w.join(" ") : !it.card ? it.q.o[0] : it.card[0] + (it.card[1] ? " · " + it.card[1] : "") + (it.card[2] ? " · " + it.card[2] : "");
+  const prompt = it => it.q ? it.q.q : it.type === "listen" ? "" : it.card[0];
 
   /* escolha adaptativa em dois passos, como no Wikawise: tipo de exercício, depois o item */
   function pick(items, mastery, recent, solved, r = Math.random) {
@@ -158,7 +197,7 @@ const ENGINE = (() => {
     const cur = itemsFor(f, caps), old = opened.flatMap(id => itemsFor(id, caps)), mix = [];
     for (let i = 0; i < 8; i++) { const src = old.length && i % 3 === 2 ? old : cur; const it = pick(src.filter(x => !mix.includes(x)), M(src === cur ? f : src[0].skill), mix.map(x => x.id), S.solved); if (it) mix.push(it); }
     steps.push({ k: "items", items: mix, t: "Prática intercalada", why: "Misturar o portão atual com os antigos obriga a escolher a regra, e não só a aplicá-la." });
-    const prod = cur.filter(x => x.type === "order"); if (prod.length) steps.push({ k: "items", items: shuffle(prod).slice(0, 2), t: "Produção", why: "Montar a frase inteira exige mais do que reconhecer a resposta." });
+    const prod = cur.filter(x => x.type === "order" || x.type === "prod"); if (prod.length) steps.push({ k: "items", items: shuffle(prod).slice(0, 2), t: "Produção", why: "Montar a frase inteira exige mais do que reconhecer a resposta." });
     steps.push({ k: "close", t: "Fecho", why: "Dizer o que ficou difícil orienta a próxima sessão." });
     return { focus: f, steps };
   }
@@ -169,5 +208,5 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
 })();

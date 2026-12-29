@@ -161,3 +161,16 @@ O quarto idioma entrou no mesmo molde dos outros três: 8 portões de A1 a C1, 3
 O tagalo é uma língua austronésia e não usa caracteres chineses; o que o liga aos outros três é a história. Os laços com a China (comércio de Fujian, empréstimos do hokkien, Binondo, galeões de Manila) e com o Japão (Dilao, ocupação de 1942 a 1945) são antigos. Com a Coreia, são do século XX em diante (Guerra da Coreia, intercâmbio recente).
 
 O conteúdo foi escrito sem revisão de falante nativo.
+
+## Auditoria de dezembro de 2026: alfabetização e volume de exercícios
+
+Problemas encontrados: não havia módulo de alfabetização (kana, hangul e caracteres apareciam só misturados aos exercícios do primeiro nível, e o mandarim não tinha pinyin nem tons); os portões acima do nível inicial tinham 8 ou 9 exercícios cada; a tela inicial não dizia por onde começar.
+
+O que mudou:
+
+- **Alfabeto** (`src/alpha.js`, `src/app_alpha.js`): 70 lições antes dos portões. Japonês: hiragana e katakana por linha, sons sonoros (dakuten e handakuten), sons combinados (yōon) e os primeiros kanji. Mandarim: tons, iniciais e finais do pinyin e os primeiros caracteres. Coreano: letras e montagem de sílabas, com e sem consoante final. Tagalo: convenções do alfabeto latino, Baybayin e kudlit. Cada lição apresenta de 3 a 12 sinais com som e pratica em três etapas: reconhecer, lembrar, produzir. Conclui com 80% de acerto.
+- **Geradores de exercícios** (`src/engine.js`): cinco tipos novos, criados a partir de conteúdo já revisado (exemplos da teoria, baralhos e diálogos), com distratores do mesmo portão e dos vizinhos: sentido da frase, como se diz, forma escrita a partir da leitura ou do sentido, digitação da leitura e resposta em diálogo.
+- **Volume**: de cerca de 780 para 1.991 exercícios nos portões, mais 1.535 questões de alfabetização. O mínimo por portão passou de 8 para 19.
+- **Comece aqui**: a tela inicial mostra três passos em ordem (alfabetização, nivelamento, sessão guiada).
+
+O que continua limitado: os níveis acima do inicial têm um portão cada (de 19 a 29 exercícios), o que não cobre um nível inteiro de JLPT, HSK ou TOPIK; o banco autoral tem 296 questões; não há reconhecimento de fala nem correção automática da escrita à mão; o conteúdo não foi revisado por falantes nativos.
