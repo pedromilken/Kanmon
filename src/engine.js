@@ -21,7 +21,7 @@ const ENGINE = (() => {
     if (deck.kana) { const out = []; DATA[deck.kana].forEach((row, i) => { const r = DATA.kanaRows[i].split(" "); [...row].forEach((c, j) => { if (c !== "-") out.push([c, r[j], ""]); }); }); return out; }
     return deck.word ? deck.c.map(c => [c[0], c[2] || "", c[1]]) : deck.c;
   }
-  const scriptDecks = l => DATA[l].decks.filter(d => !d.word), wordDeck = l => DATA[l].decks.find(d => d.word);
+  const scriptDecks = l => DATA[l].decks.filter(d => !d.word), wordDeck = l => DATA[l].decks.find(d => d.word && !d.lv);
 
   /* ---------- geradores de exercícios ----------
      Além do banco autoral, cada portão ganha exercícios gerados do próprio conteúdo já revisado:
@@ -76,6 +76,14 @@ const ENGINE = (() => {
         if (o2.length === 3) out.push({ id: `${uid}:dr${x.di}.${x.i}`, ...B, type: "dlg", dim: "dialog", d: 3, c: .25, say: x.next, q: { q: x.e[0], o: [x.next, ...o2], e: "" } });
       });
     }
+    /* vocabulário do nível, repartido entre os portões do nível */
+    const li = LEVEL_OF[uid];
+    if (li > 0) { const gs = DATA[l].levels[li].u, gp = gs.indexOf(uid);
+      DATA[l].decks.filter(d => d.word && d.lv === li).forEach(wd => { const cs = deckCards(l, wd); cs.forEach((c, i) => { if (i % gs.length !== gp) return;
+        out.push({ id: `${uid}:r:${c[0]}`, ...B, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
+        const o = distract(`${uid}:w:${c[0]}`, c[0], [cs.filter(x => x[2] !== c[2])], y => y[0]);
+        if (o.length === 3) out.push({ id: `${uid}:w:${c[0]}`, ...B, type: "rev", dim: "vocab", d: 2, c: .25, card: c, say: c[0], q: { q: c[2], o: [c[0], ...o], e: c[1] || "" } });
+        if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, ...B, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); }); }); }
     return IC[key] = out;
   }
   /* opções estáveis por item + tentativa; devolve [{key,label}] */

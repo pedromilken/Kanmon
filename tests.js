@@ -2,8 +2,8 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
-const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA } = ctx;
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA, REVIEW } = ctx;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
 ok(DATA.ja.levels.map(l => l.id).join() === "N5,N4,N3,N2,N1", "japonês: N5 a N1");
@@ -98,5 +98,14 @@ ok(ALPHA.lessons("ko").some(x => x.cards.some(c => c[0] === "가")) && ALPHA.les
 /* segundo portão dos níveis acima do inicial */
 for (const l of E.LANGS) ok(DATA[l].levels.slice(1).every(L => L.u.length >= 2) && DATA[l].units.filter(u => /b$/.test(u.id)).every(u => u.g.length >= 4 && u.q.length >= 9 && u.g.every(g => g.t && g.b && g.ex.length)), l + ": todo nível acima do inicial tem ao menos dois portões completos");
 ok(DATA.zh.units.filter(u => /b$/.test(u.id)).every(u => u.g.every(g => g.ex.every(e => e[2]))), "mandarim: exemplos novos com pinyin");
+/* vocabulário por nível e questionário de revisão */
+for (const l of E.LANGS) {
+  ok(DATA[l].levels.every((L, i) => !i || DATA[l].decks.some(d => d.word && d.lv === i && d.c.length === 16 && new Set(d.c.map(c => c[0])).size === 16)), l + ": 16 palavras em cada nível acima do inicial");
+  ok(DATA[l].levels.every((L, i) => !i || L.u.every(id => E.itemsFor(id, {}).some(x => x.dim === "vocab"))), l + ": todo portão avançado tem exercício de vocabulário");
+  const its = REVIEW.items(l); ok(its.length > 300 && new Set(its.map(x => x.id)).size === its.length, l + ": itens de revisão com ids únicos (" + its.length + ")");
+  const a = {}; a[its[0].id] = { v: "bad", alt: ["x"], fix: 'a "b"', note: "n" }; const csv = REVIEW.toCsv(l, a, "Fulano");
+  ok(csv.split("\r\n").length === its.length + 2 && csv.includes('"a ""b"""') && csv.includes("errado") && csv.includes("Fulano"), l + ": exportação da revisão em CSV");
+}
+ok(DATA.weeks.every(w => w.length === 4), "roteiro de 12 semanas com os quatro idiomas");
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

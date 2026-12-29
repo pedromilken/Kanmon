@@ -181,12 +181,20 @@ O que continua limitado: os níveis acima do inicial têm um portão cada (de 19
 - **Conferência do traçado** (tela Escrita): compara a forma desenhada com a forma do sinal numa grade de 64 x 64 e, no japonês, a quantidade de traços. Calibrada com os traços do KanjiVG. Vê se a forma está completa e no lugar; não confere a ordem dos traços nem separa sinais parecidos.
 - **Fala** (tela Diálogos): onde o navegador tem reconhecimento de voz, o botão Falar mostra o que foi entendido e a semelhança com a frase. É autoavaliação e não entra no modelo do aluno. Não foi testada em aparelho real.
 
-## Revisão por falantes nativos
+### Terceira rodada: vocabulário por nível e questionário de revisão
 
-O conteúdo foi escrito sem revisão nativa. Para revisar:
+- **Vocabulário em todos os níveis** (`src/data_vocab.js`): 16 palavras por nível acima do inicial (304 palavras novas), com leitura e sentido. Entram nos portões do nível como exercícios de leitura, de escolha da palavra e de escuta, e nos cartões de revisão espaçada quando o nível abre.
+- **Tagalo no roteiro de 12 semanas.**
+- **Totais**: 45 portões, 458 questões autorais e 3.467 exercícios nos portões, mais 1.535 questões de alfabetização.
 
-1. `node tools/review.js` gera um CSV por idioma em `review/` (1.756 linhas ao todo), com um identificador estável por linha.
-2. O revisor abre o arquivo no Excel ou no Google Sheets e preenche as três últimas colunas: `ok` (s ou n), `correcao` e `comentario`. A coluna `contexto` diz o que olhar em cada linha: se a regra está certa, se a frase soa natural, se alguma opção errada também serviria.
-3. `node tools/apply_review.js review/arquivo.csv` lista as correções pedidas, com o identificador de cada uma, para aplicação e conferência.
+## Revisão por especialistas
 
-Prioridade sugerida para o revisor: questões de completar e de montar a frase (uma opção errada que também serve invalida a questão), depois exemplos e diálogos, por último as notas culturais.
+O conteúdo foi escrito sem revisão de falantes nativos. Há dois caminhos para revisar, com os mesmos identificadores:
+
+**Questionário na própria ferramenta.** Envie ao especialista o endereço da ferramenta terminado em `#revisao`. Ele informa o nome, escolhe o idioma, o tipo de item e o nível, e julga um item por vez: correto e natural, correto mas pouco natural, ou errado. Nas questões de completar, marca as opções "erradas" que também serviriam; nas de montar a frase, indica se há outra ordem natural. Pode propor a correção e comentar. A interface existe em português e em inglês. As respostas ficam no navegador dele e saem em CSV pelo botão de baixar.
+
+**Planilha.** `node tools/review.js` gera um CSV por idioma em `review/` (1.968 linhas ao todo), para preencher no Excel ou no Google Sheets.
+
+Nos dois casos, `node tools/apply_review.js arquivo.csv` lista o que foi aprovado e o que pede correção.
+
+Prioridade sugerida: questões de completar e de montar a frase (uma opção errada que também serve invalida a questão), depois exemplos e diálogos, vocabulário e, por último, as notas culturais.

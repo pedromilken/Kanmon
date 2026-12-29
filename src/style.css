@@ -216,3 +216,16 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 .startsteps li.done .n{background:var(--lc);color:var(--paper)}
 .startsteps .tx{flex:1;display:flex;flex-direction:column;min-width:0}
 .startsteps a.btn{text-decoration:none}
+/* questionário de revisão */
+.rvcard{max-width:820px}
+.fld{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.fld input{padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.rvq{font-weight:600;margin:12px 0 8px}
+.rvtxt{font-size:26px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}.rvtxt.sm{font-size:20px}
+.rvtxt .tokv{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;background:var(--paper)}
+.rvpt{margin:4px 0 8px;max-width:70ch}
+.rvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:14px 0 4px}
+.rvv .btn[aria-pressed="true"]{color:var(--paper)}
+.rvv .btn.ok[aria-pressed="true"]{background:var(--good);border-color:var(--good)}
+.rvv .btn.odd[aria-pressed="true"]{background:var(--zh);border-color:var(--zh)}
+.rvv .btn.bad[aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}

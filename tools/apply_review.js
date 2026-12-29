@@ -12,6 +12,7 @@ if (cur || row.length) { row.push(cur); rows.push(row); }
 const H = rows.shift(), ix = k => H.indexOf(k); let ok = 0, fix = 0, blank = 0;
 for (const r of rows) { const v = (r[ix("ok")] || "").trim().toLowerCase(), c = (r[ix("correcao")] || "").trim(), m = (r[ix("comentario")] || "").trim();
   if (!v && !c && !m) { blank++; continue; }
-  if (/^(s|sim|ok|y|yes|x)$/.test(v) && !c) { ok++; continue; }
-  fix++; console.log(`\n[${r[ix("id")]}] ${r[ix("tipo")]}\n  atual:    ${r[ix("texto_no_idioma")] || r[ix("portugues")]}\n  correção: ${c || "(sem texto)"}${m ? "\n  nota:     " + m : ""}`); }
+  if (/^(s|sim|ok|y|yes|x)$/.test(v) && !c && !m) { ok++; continue; }
+  const vd = ix("veredito") >= 0 ? (r[ix("veredito")] || "").trim() : "", alt = ix("tambem_serve") >= 0 ? (r[ix("tambem_serve")] || "").trim() : "", who = ix("revisor") >= 0 ? (r[ix("revisor")] || "").trim() : "";
+  fix++; console.log(`\n[${r[ix("id")]}] ${r[ix("tipo")]}${vd ? " · " + vd : ""}${who ? " · " + who : ""}\n  atual:    ${r[ix("texto_no_idioma")] || r[ix("portugues")]}\n  correção: ${c || "(sem texto)"}${alt ? "\n  também serve: " + alt : ""}${m ? "\n  nota:     " + m : ""}`); }
 console.log(`\n${ok} aprovadas, ${fix} com correção ou comentário, ${blank} sem revisão.`);

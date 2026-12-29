@@ -1,7 +1,7 @@
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "二十一", "二十二", "二十三", "二十四"];
-const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
+const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre", "revisao"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
 const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha", mean: "O que a frase diz?", prod: "Como se diz?", rev: "Escolha a forma escrita", type: "Digite a leitura", dlg: "O que responder?" };
 const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção", vocab: "Vocabulário", dialog: "Diálogo" };
@@ -108,8 +108,8 @@ function errorItems(l) { const all = {}; ENGINE.ORDER[l].filter(isOpen).forEach(
 
 /* ---------- cartões (repetição espaçada, caixas de Leitner) ---------- */
 const ckey = (l, d, c) => l + ":" + d + ":" + c;
-function dueCards(l) { const t = today(), out = []; for (const d of DATA[l].decks) for (const c of ENGINE.deckCards(l, d)) { const s = S.srs[ckey(l, d.id, c[0])]; if (s && s.d <= t) out.push({ d, c }); } return out; }
-function newCard(l) { for (const d of DATA[l].decks) for (const c of ENGINE.deckCards(l, d)) if (!S.srs[ckey(l, d.id, c[0])]) return { d, c }; return null; }
+function dueCards(l) { const t = today(), out = []; for (const d of DATA[l].decks.filter(d => (d.lv || 0) <= curLevel(l))) for (const c of ENGINE.deckCards(l, d)) { const s = S.srs[ckey(l, d.id, c[0])]; if (s && s.d <= t) out.push({ d, c }); } return out; }
+function newCard(l) { for (const d of DATA[l].decks.filter(d => (d.lv || 0) <= curLevel(l))) for (const c of ENGINE.deckCards(l, d)) if (!S.srs[ckey(l, d.id, c[0])]) return { d, c }; return null; }
 function nextCard() { const due = dueCards(S.tl), p = due.length ? due[Math.floor(Math.random() * due.length)] : newCard(S.tl); ui.card = p ? { d: p.d, c: p.c, open: false } : null; ui.cardLang = S.tl; }
 function gradeCard(ok) {
   const l = S.tl, k = ui.card, key = ckey(l, k.d.id, k.c[0]), s = S.srs[key] || { b: 0 };

@@ -5,7 +5,7 @@
 import pathlib, sys
 root = pathlib.Path(__file__).parent
 src = root / "src"
-order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_ui.js"]
+order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_review.js", "app_ui.js"]
 js = "\n".join((src / f).read_text(encoding="utf-8") for f in order)
 css = (src / "style.css").read_text(encoding="utf-8")
 DESC = "Kanmon: estudo diário de japonês, mandarim, coreano e tagalo, do básico ao avançado, pelos níveis do JLPT, do HSK 3.0, do TOPIK e do CEFR, com rastreamento do conhecimento, tutor de IA e learning analytics. Derivado do Wikawise."
@@ -37,7 +37,7 @@ def page(extra=""):
 </div>
 <main id="app"><p class="lead">Carregando o conteúdo dos idiomas.</p></main>
 <div id="toast" role="status"></div>
-<footer>Tudo fica no seu navegador; não há servidor nem conta. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise.</footer>
+<footer>Tudo fica no seu navegador; não há servidor nem conta. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise. <a href="#revisao">Sou especialista e quero revisar o conteúdo</a>.</footer>
 <script>
 {js}
 </script>
