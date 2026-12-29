@@ -1,6 +1,6 @@
 # Kanmon
 
-Estudo diário de **japonês, mandarim e coreano**, do básico ao avançado, em uma única página estática. Cada idioma segue a régua da própria língua (JLPT, HSK 3.0 e TOPIK), e o estudo se apoia em três camadas: **rastreamento do conhecimento (KT)**, **tutor com modelo de linguagem (LLM)** e **learning analytics (LA)**.
+Estudo diário de **japonês, mandarim, coreano e tagalo**, do básico ao avançado, em uma única página estática. Cada idioma segue a régua da própria língua (JLPT, HSK 3.0 e TOPIK; o tagalo, sem exame internacional, usa o CEFR), e o estudo se apoia em três camadas: **rastreamento do conhecimento (KT)**, **tutor com modelo de linguagem (LLM)** e **learning analytics (LA)**.
 
 Faz parte da família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise: mesmo motor de modelos, mesmo formato de log, mesma regra de privacidade.
 
@@ -112,6 +112,7 @@ tests.js                testes sem navegador (node tests.js)
 src/data.js             nível inicial: decks, portões, questões, diálogos, roteiro
 src/data_levels.js      escadas de níveis e portões dos níveis seguintes
 src/data_bank2.js       pacote 2 do banco de questões
+src/data_fil.js         tagalo: Baybayin, 8 portões (CEFR A1 a C1), diálogos e 15 notas de cultura
 src/data_culture.js     notas de língua e sociedade e as que ligam os três idiomas
 src/data_culture2.js    folclore, regiões, religião e história de cada país
 src/strokes.js          ordem dos traços do japonês (KanjiVG)
@@ -152,3 +153,11 @@ Ative o GitHub Pages na branch `main`, pasta raiz. O `index.html` gerado é a p�
 - Especificações do HSK 3.0: programa do exame publicado em novembro de 2025 (300, 500, 1.000, 2.000, 3.600 e 5.400 palavras acumuladas; 11.000 na faixa 7 a 9).
 - Ordem dos traços: [KanjiVG](https://github.com/KanjiVG/kanjivg), de Ulrich Apel, CC BY-SA 3.0.
 - A ordem das lições do japonês inicial acompanha o Minna no Nihongo, e a do mandarim acompanha o Novo Curso HSK; os textos e exercícios são autorais e nenhum trecho dos livros é reproduzido.
+
+## Tagalo
+
+O quarto idioma entrou no mesmo molde dos outros três: 8 portões de A1 a C1, 31 pontos de gramática, 68 questões autorais, baralhos de Baybayin e de primeiras palavras, 3 diálogos e 15 notas (língua, folclore, regiões, religião, história). O filipino não tem exame internacional de proficiência, por isso a escada segue o Quadro Europeu Comum.
+
+O tagalo é uma língua austronésia e não usa caracteres chineses; o que o liga aos outros três é a história. Os laços com a China (comércio de Fujian, empréstimos do hokkien, Binondo, galeões de Manila) e com o Japão (Dilao, ocupação de 1942 a 1945) são antigos. Com a Coreia, são do século XX em diante (Guerra da Coreia, intercâmbio recente).
+
+O conteúdo foi escrito sem revisão de falante nativo.

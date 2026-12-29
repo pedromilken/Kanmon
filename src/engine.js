@@ -7,7 +7,7 @@
      dificuldade desejável    o próximo item fica perto do domínio atual (nem trivial, nem impossível)
      domínio antes de avançar o portão seguinte abre com 60% e o atual é dado por dominado com 85% a 95% */
 const ENGINE = (() => {
-  const LANGS = ["ja", "zh", "ko"], UNLOCK = 0.6, L0 = 0.15;
+  const LANGS = ["ja", "zh", "ko", "fil"], UNLOCK = 0.6, L0 = 0.15;
   const UNITS = {}, LEVEL_OF = {}, ORDER = {};
   LANGS.forEach(l => {
     DATA[l].units.forEach(u => { UNITS[u.id] = u; u.tl = l; });

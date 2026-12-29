@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
 const { DATA, ENGINE: E, KT, LA, TUTOR } = ctx;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
@@ -74,5 +74,12 @@ ok(TUTOR.parseItems('texto ' + gen + ' fim', "ja").length === 1, "questão gerad
 ok(TUTOR.parseItems(gen, "ko").length === 0 && TUTOR.parseItems(gen, "zh").length === 0, "portão de forma recusa questão na escrita errada");
 ok(TUTOR.parseItems('[{"q":"sem lacuna","o":["a","b","c","d"]},{"q":"x（　）","o":["a","a","c","d"]}]').length === 0, "questões sem lacuna ou com opções repetidas são recusadas");
 ok(TUTOR.SYS.hint("ja", { level: "JLPT N5", weakest: [], strongest: [] }, { q: "q", opts: "a|b" }).includes("sem revelar"), "a pista não revela a resposta");
+/* tagalo */
+ok(DATA.fil.levels.map(l => l.id).join() === "A1,A2,B1,B2,C1" && E.ORDER.fil.length === 8, "tagalo: CEFR A1 a C1, 8 portões");
+ok(DATA.fil.units.every(u => u.q.length >= 8 && u.q.every(q => q.k === "o" ? q.w.length >= 2 : q.o.length === 4 && new Set(q.o).size === 4)), "tagalo: 8+ questões por portão, opções distintas");
+ok(E.ORDER.fil.every(id => E.itemsFor(id, {}).length >= 8) && E.itemsFor("fil1", {}).some(i => i.type === "script") && E.itemsFor("fil2", {}).some(i => i.type === "read"), "tagalo: itens de Baybayin e de leitura no nível inicial");
+ok(DATA.fil.culture.length === 15 && DATA.fil.culture.every(n => DATA.cats[n.cat]), "tagalo: 15 notas, todas com categoria");
+ok(TUTOR.parseItems(gen, "fil").length === 0, "portão de forma: questão em japonês recusada no tagalo");
+{ let st = E.catStart("fil"), k = 0; while (!E.catDone(st) && k < 40) { const it = E.catNext(st); if (!it) break; E.catAnswer(st, it, 0); k++; } ok(k >= 8 && E.catLevel(st) === 0, "nivelamento do tagalo: iniciante entra no A1 (" + k + " itens)"); }
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

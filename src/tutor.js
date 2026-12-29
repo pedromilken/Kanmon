@@ -12,14 +12,14 @@ const TUTOR = (() => {
     if (sampleFn) { const r = await sampleFn([{ role: "user", content: system + "\n\n---\n\n" + messages.map(m => (m.role === "user" ? "ALUNO: " : "TUTOR: ") + m.content).join("\n\n") + "\n\nResponda agora como TUTOR." }], { cache: false }); return r.text; }
     throw new Error("Configure um provedor e uma chave em Ajustes para usar o tutor.");
   }
-  const NAMES = { ja: "japonês", zh: "mandarim", ko: "coreano" };
+  const NAMES = { ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo (filipino)" };
   function base(tl, prof) {
     return [`Você é um tutor de ${NAMES[tl]} para um falante de português do Brasil. Responda em português, com exemplos em ${NAMES[tl]}.`,
       `Modelo do aluno (estimado por knowledge tracing; use para calibrar a explicação, não o mencione como número): nível ${prof.level}.`,
       prof.weakest.length ? `Portões mais fracos: ${prof.weakest.map(w => w.t + " (" + Math.round(w.m * 100) + "%)").join(", ")}.` : "Ainda sem histórico de respostas.",
       prof.strongest.length ? `Portões mais firmes: ${prof.strongest.map(w => w.t).join(", ")}.` : "",
       `Regras: use só vocabulário e gramática até o nível do aluno, salvo quando ele pedir mais. Seja breve (até 150 palavras). Prefira uma analogia prática a jargão.`,
-      tl === "zh" ? "Acrescente pinyin aos exemplos." : tl === "ko" ? "Não use romanização, salvo se o aluno pedir." : "Use kana nos exemplos até o N5; a partir do N4, kanji com leitura entre parênteses."].filter(Boolean).join("\n");
+      tl === "fil" ? "Escreva em filipino padrão, sem Taglish, salvo se o aluno pedir; indique o foco do verbo quando ele for o ponto da dúvida." : tl === "zh" ? "Acrescente pinyin aos exemplos." : tl === "ko" ? "Não use romanização, salvo se o aluno pedir." : "Use kana nos exemplos até o N5; a partir do N4, kanji com leitura entre parênteses."].filter(Boolean).join("\n");
   }
   const SYS = {
     hint: (tl, prof, it) => base(tl, prof) + `\n\nO aluno está diante desta questão e AINDA NÃO respondeu. Dê uma pista socrática em até 3 frases, sem revelar a resposta nem eliminar opções pelo nome.\nQuestão: ${it.q}\nOpções: ${it.opts}`,
@@ -35,7 +35,7 @@ const TUTOR = (() => {
      a frase e todas as opções precisam estar na escrita do idioma estudado (kana ou kanji; hanzi sem kana nem hangul; hangul).
      Em texto gerado por modelo, o significado pode estar certo e a forma errada (escrita trocada, mistura de idiomas),
      e isso pesa mais em línguas de escrita não latina; por isso a forma é conferida por regra, e não pelo próprio modelo. */
-  const SCRIPT = { ja: s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7af]/.test(s), zh: s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(s), ko: s => /[\uac00-\ud7af]/.test(s) && !/[\u3040-\u30ff]/.test(s) };
+  const SCRIPT = { ja: s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7af]/.test(s), zh: s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(s), ko: s => /[\uac00-\ud7af]/.test(s) && !/[\u3040-\u30ff]/.test(s), fil: s => /[A-Za-z]/.test(s) && !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(s) };
   function parseItems(text, tl) {
     const form = SCRIPT[tl] || (() => true);
     const m = String(text).match(/\[[\s\S]*\]/); if (!m) return [];
