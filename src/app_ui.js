@@ -1,7 +1,15 @@
 /* Kanmon - interface: telas e eventos. */
+/* menu em cinco grupos; o segundo nível mostra as telas do grupo, com o nome adaptado ao idioma em estudo */
+const MENU = [["Início", ["inicio"]], ["Aprender", ["alfabeto", "trilha", "arsenal"]], ["Treinar", ["pratica", "dialogos", "escrita", "tutor"]], ["Acompanhar", ["painel", "tarefas"]], ["Mais", ["ajustes", "sobre"]]], lastIn = {};
+const VL = { alfabeto: { ja: "Kana e kanji", zh: "Pinyin e caracteres", ko: "Hangul", fil: "Alfabeto e Baybayin" }, trilha: { ja: "Trilha do JLPT", zh: "Trilha do HSK", ko: "Trilha do TOPIK", fil: "Trilha A1 a C1" }, arsenal: "Gramática e cultura", pratica: "Exercícios e cartões", dialogos: "Diálogos", escrita: { ja: "Escrita: kana e kanji", zh: "Escrita: caracteres", ko: "Escrita: hangul", fil: "Escrita: Baybayin" }, tutor: "Tutor de IA", painel: "Progresso", tarefas: "Tarefas e roteiro", ajustes: "Ajustes", sobre: "Sobre" };
+const vlabel = (v, l) => typeof VL[v] === "string" ? VL[v] : VL[v][l];
 function frame() {
   $("#langs").innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${S.tl === l}" style="--lc:var(--${l})"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>`).join("");
-  document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const l = S.tl, g = MENU.find(m => m[1].includes(view)) || MENU[0]; lastIn[g[0]] = view;
+  $("#nav").style.setProperty("--lc", `var(--${l})`); $("#subnav").style.setProperty("--lc", `var(--${l})`);
+  $("#nav").innerHTML = MENU.map(m => `<a href="#${lastIn[m[0]] || m[1][0]}" ${m === g ? 'aria-current="page"' : ""}>${m[0]}</a>`).join("");
+  $("#subnav").innerHTML = g[1].length > 1 ? g[1].map(v => `<a href="#${v}" ${v === view ? 'aria-current="page"' : ""}>${esc(vlabel(v, l))}</a>`).join("") : "";
+  $("#subnav").hidden = g[1].length < 2;
   $("#meter").innerHTML = `<span><b>${streak()}</b>dias seguidos</span><span><b>${S.xp}</b>pontos</span><span><b>${esc(ROLES[GAME.role(S.xp)])}</b>posto</span>`;
 }
 function gates(l, ids) {
@@ -21,17 +29,11 @@ function vInicio() {
     return `<section class="card" style="--lc:var(--${x})"><div class="lhead"><span class="nat" lang="${x}">${DATA[x].native}</span><span class="muted">${DATA[x].name}</span><span class="pill">${esc(DATA[x].levels[li].t)}</span></div>
       <div class="ladder">${DATA[x].levels.map((L, j) => `<i class="${j < li ? "past" : j === li ? "cur" : ""}" title="${esc(L.t)}"></i>`).join("")}</div>
       <p class="small muted">${wk && wk[i] ? "Foco da semana: " + esc(wk[i]) : esc(DATA[x].levels[li].can)}</p><ul class="goals">${goals}</ul>
-      <div class="row"><button class="btn pri" data-session="${x}">Sessão guiada</button>${S.placed[x] ? "" : `<button class="btn" data-place="${x}">Nivelamento</button>`}<span class="pill ${due ? "warn" : "ok"}">${due} ${due === 1 ? "cartão vence" : "cartões vencem"}</span></div></section>`; }).join("");
+      <div class="row"><button class="btn pri" data-session="${x}">Sessão guiada</button>${S.placed[x] ? "" : `<button class="btn" data-place="${x}">Nivelamento</button>`}<span class="pill ${due ? "warn" : "ok"}">${due} ${due === 1 ? "cartão vence" : "cartões vencem"}</span></div></section>`; });
   const adv = adviceHtml(l), openT = S.tasks.filter(t => !t.done).slice(0, 3);
-  return `<div class="hero"><div class="tiles" aria-hidden="true"><span lang="zh">关门</span><span lang="ja">関門</span><span lang="ko">관문</span><span lang="fil">tarangkahan</span></div>
-    <p class="lead">Quatro idiomas, do básico ao avançado, cada um pela sua régua: JLPT, HSK 3.0, TOPIK e, no tagalo, o CEFR. O estudo é guiado por rastreamento do conhecimento, por um tutor de IA que lê o seu modelo de aluno e por um painel de learning analytics.</p></div>
-  <div class="pillars"><div><h3>Quatro escadas</h3><p>N5 a N1, HSK 1 a 9, TOPIK 1 a 6 e A1 a C1. Um teste de nivelamento define por onde você entra, e cada portão abre com 60% de domínio no anterior.</p></div>
-    <div><h3>Rastreamento do conhecimento</h3><p>Elo/Rasch escolhe a próxima questão. TRI 3PL, BKT, PFA e AFM rodam em paralelo e gravam o que previam antes de cada resposta.</p></div>
-    <div><h3>Tutor de IA</h3><p>Recebe o seu nível e os seus portões fracos para explicar, dar pistas, conversar e gerar prática. Nunca dá nota nem altera o modelo.</p></div>
-    <div><h3>Learning analytics</h3><p>Curva de aprendizagem, calibração dos modelos, ganho desde o resultado inicial e a recomendação do que estudar agora.</p></div></div>
-  ${startHtml(l)}
+  return `${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
-  <div class="grid g3">${cards}</div>
+  <div class="grid">${cards[LANGS.indexOf(l)]}</div><h3 class="sec">Outros idiomas</h3><div class="grid g3">${cards.filter((c, i) => i !== LANGS.indexOf(l)).join("")}</div>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
   <h3 class="sec">Tarefas abertas</h3>${openT.length ? `<ul class="tasks">${openT.map(taskLi).join("")}</ul>` : `<p class="muted small">Nenhuma tarefa aberta. Crie uma na seção Tarefas.</p>`}`;
 }
@@ -98,14 +100,15 @@ function vPratica() {
     return `<h2>Sessão guiada de ${DATA[SES.l].name.toLowerCase()}</h2>` + wrap(bar + body + `<div class="row" style="margin-top:14px"><button class="btn sm" data-act="sesquit">Sair da sessão</button></div>`);
   }
   if (RUN) return `<h2>${esc(RUN.title)}</h2><p class="lead">Questão ${RUN.i} de ${RUN.items.length}.</p>` + wrap((Q ? qHtml() : "") + `<div class="row" style="margin-top:14px"><button class="btn sm" data-act="runquit">Sair</button></div>`);
-  const cur = ui.unit[l] && isOpen(ui.unit[l]) ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = cur;
-  const chips = ENGINE.ORDER[l].filter(isOpen).map(id => `<button class="chip" data-unit="${id}" aria-pressed="${id === cur}"><span lang="ja">${NUM[ENGINE.ORDER[l].indexOf(id)]}</span> ${esc(uname(id))}</button>`).join("");
+  const cur = ui.unit[l] && ENGINE.UNITS[ui.unit[l]] && ENGINE.UNITS[ui.unit[l]].tl === l ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = cur;
+  const pli = ENGINE.LEVEL_OF[cur], lvChips = `<p class="small muted" style="margin:0 0 4px">Nível</p><div class="chips">${DATA[l].levels.map((L, i) => `<button class="chip" data-plv="${i}" aria-pressed="${i === pli}">${esc(L.t)}${ENGINE.levelOpen(S, l, i, M) ? "" : " · fechado"}</button>`).join("")}</div><p class="small muted" style="margin:6px 0 4px">Portão</p>`;
+  const chips = lvChips + DATA[l].levels[pli].u.map(id => `<button class="chip" data-unit="${id}" aria-pressed="${id === cur}"><span lang="ja">${NUM[ENGINE.ORDER[l].indexOf(id)]}</span> ${esc(uname(id))}${isOpen(id) ? "" : " · fechado"}</button>`).join("");
   const errs = errorItems(l).length;
   const modes = `<div class="row" style="margin-bottom:10px"><button class="chip" data-mode="q" aria-pressed="${ui.mode === "q"}">Questões</button><button class="chip" data-mode="c" aria-pressed="${ui.mode === "c"}">Cartões</button><button class="btn sm" data-session="${l}">Sessão guiada</button><button class="btn sm" data-act="errors" ${errs ? "" : "disabled"}>Rever meus erros (${errs})</button>${TUTOR.ready() ? `<button class="btn sm" data-act="tgen">Gerar 5 questões com o tutor</button>` : ""}</div>`;
   let body;
   if (ui.mode === "c") { if (ui.card === undefined || ui.cardLang !== l) nextCard(); body = cardHtml(); }
   else { if (!Q || Q.it.tl !== l || Q.it.skill !== cur || Q.mode !== "free") nextFree(); body = qHtml(); }
-  const ev = ENGINE.evidence(S, cur), est = ENGINE.estimate(S, cur, M, S.log), evline = `<p class="small muted evl">Portão ${esc(uname(cur))}: ${pct(M(cur))}% de domínio; evidência ${Math.min(ev.n, ev.need)} de ${ev.need} respostas${ev.missD.length ? ", faltando " + ev.missD.map(x => x.miss + " de " + DIM_LABEL[x.d].toLowerCase()).join(" e ") : ""}. ${ENGINE.passed(S, cur, M) ? "O portão seguinte já está liberado." : est >= 60 ? "No ritmo atual, mais de 60 questões para liberar o seguinte: vale reler a teoria." : "Estimativa: cerca de " + est + " questões para liberar o seguinte."}</p>`;
+  const ev = ENGINE.evidence(S, cur), est = ENGINE.estimate(S, cur, M, S.log), evline = `${isOpen(cur) ? "" : `<p class="anote small">Este portão ainda está fechado na Trilha. Você pode treinar aqui à vontade: o que acertar já conta para o domínio dele, mas a Trilha continua abrindo na ordem.</p>`}<p class="small muted evl">Portão ${esc(uname(cur))}: ${pct(M(cur))}% de domínio; evidência ${Math.min(ev.n, ev.need)} de ${ev.need} respostas${ev.missD.length ? ", faltando " + ev.missD.map(x => x.miss + " de " + DIM_LABEL[x.d].toLowerCase()).join(" e ") : ""}. ${ENGINE.passed(S, cur, M) ? "O portão seguinte já está liberado." : est >= 60 ? "No ritmo atual, mais de 60 questões para liberar o seguinte: vale reler a teoria." : "Estimativa: cerca de " + est + " questões para liberar o seguinte."}</p>`;
   return `<h2>Prática</h2><p class="lead">A próxima questão fica perto do seu domínio atual. Hoje: ${day(l).q} questões e ${day(l).c} cartões em ${TL().name.toLowerCase()}.</p>` + wrap(`<div class="chips">${chips}</div>${modes}${ui.mode === "q" ? evline : ""}${body}`);
 }
 
@@ -293,7 +296,13 @@ function vSobre() {
     ["Teoria", "Gramática e vocabulário", "Gramática, folclore, regiões, religião e história de cada país"]
   ];
   const refs = ["Bloom (1968): aprendizagem para o domínio.", "Corbett e Anderson (1994): Bayesian Knowledge Tracing e o critério de domínio.", "Cen, Koedinger e Junker (2006): Additive Factor Model.", "Pavlik, Cen e Koedinger (2009): Performance Factors Analysis.", "Pelánek (2016): sistemas de pontuação Elo na educação.", "Birnbaum (1968): modelo logístico de três parâmetros.", "Lord (1980) e Weiss e Kingsbury (1984): teste adaptativo e parada por precisão.", "Kingsbury e Zara (1989): balanceamento de conteúdo e controle de exposição.", "Wald (1947) e Reckase (1983): decisão sequencial e testes de domínio de comprimento variável.", "Roediger e Karpicke (2006): prática de recuperação.", "Cepeda e colaboradores (2006): espaçamento.", "Rohrer e Taylor (2007): intercalação.", "Bjork (1994): dificuldades desejáveis.", "Abdelrahman, Wang e Nunes (2023): revisão de knowledge tracing."];
-  return `<p class="anote" style="--lc:var(--seal)"><b>Conteúdo em revisão.</b> As frases, as regras e as notas ainda não passaram por falantes nativos. Se você é falante nativo ou professor, responda ao <a href="#revisao">questionário de revisão</a>.</p><h2>Do protótipo ao Kanmon</h2><p class="lead">O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos com a família de ferramentas e da ampliação de escopo para quatro idiomas.</p>
+  return `<div class="hero"><div class="tiles" aria-hidden="true"><span lang="zh">关门</span><span lang="ja">関門</span><span lang="ko">관문</span><span lang="fil">tarangkahan</span></div>
+    <p class="lead">Quatro idiomas, do básico ao avançado, cada um pela sua régua: JLPT, HSK 3.0, TOPIK e, no tagalo, o CEFR. O estudo é guiado por rastreamento do conhecimento, por um tutor de IA que lê o seu modelo de aluno e por um painel de learning analytics.</p></div>
+  <div class="pillars"><div><h3>Quatro escadas</h3><p>N5 a N1, HSK 1 a 9, TOPIK 1 a 6 e A1 a C1. Um teste de nivelamento define por onde você entra, e cada portão abre com 60% de domínio no anterior.</p></div>
+    <div><h3>Rastreamento do conhecimento</h3><p>Elo/Rasch escolhe a próxima questão. TRI 3PL, BKT, PFA e AFM rodam em paralelo e gravam o que previam antes de cada resposta.</p></div>
+    <div><h3>Tutor de IA</h3><p>Recebe o seu nível e os seus portões fracos para explicar, dar pistas, conversar e gerar prática. Nunca dá nota nem altera o modelo.</p></div>
+    <div><h3>Learning analytics</h3><p>Curva de aprendizagem, calibração dos modelos, ganho desde o resultado inicial e a recomendação do que estudar agora.</p></div></div>
+  <p class="anote" style="--lc:var(--seal)"><b>Conteúdo em revisão.</b> As frases, as regras e as notas ainda não passaram por falantes nativos. Se você é falante nativo ou professor, responda ao <a href="avaliacao.html">formulário de avaliação</a>.</p><h2>Do protótipo ao Kanmon</h2><p class="lead">O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos com a família de ferramentas e da ampliação de escopo para quatro idiomas.</p>
   <div class="tw"><table><thead><tr><th>Aspecto</th><th>No protótipo (Wikawise)</th><th>No Kanmon</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
   <h3 class="sec">Quantas questões, e por quê</h3><p class="small">Nenhum número de questões é fixo. No nivelamento, o teste adaptativo escolhe cada questão pela informação que ela traz sobre a habilidade estimada e para quando o erro-padrão chega a ${ENGINE.CAT.SE.toFixed(2).replace(".", ",")}, entre ${ENGINE.CAT.MIN} e ${ENGINE.CAT.MAX} questões. Em cada portão, o seguinte só é liberado com 60% de domínio e evidência mínima: 2 respostas por ponto de teoria (de 8 a 14) e ao menos 2 em cada habilidade que o portão trabalha. Assim a quantidade depende do aluno, do portão e das habilidades.</p>
   <p class="small muted">Limite: as dificuldades dos itens e a discriminação são valores de projeto, ainda não calibrados com respostas reais. O erro-padrão mostrado vale sob esses valores; a calibração depende dos logs exportados.</p>
@@ -301,7 +310,7 @@ function vSobre() {
 }
 
 /* ---------- render e eventos ---------- */
-const VIEW = { inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre, revisao: vRevisao };
+const VIEW = { inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
 function render() {
   frame(); const keep = {}; ["restore-text", "wika-text", "tutor-in"].forEach(id => { const e = document.getElementById(id); if (e) keep[id] = e.value; });
   $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad(); { const ti = document.getElementById("type-in"); if (ti) ti.focus(); }
@@ -322,6 +331,7 @@ document.addEventListener("click", e => {
   if (d.read) { if (!S.read[d.read]) { S.read[d.read] = 1; bump(l, "g", 5); } return render(); }
   if (d.alv !== undefined) { ui.lv[l] = +d.alv; return render(); }
   if (d.ccat) { ui.cat[l] = d.ccat; return render(); }
+  if (d.plv !== undefined) { const us = DATA[l].levels[+d.plv].u; ui.unit[l] = us.find(id => M(id) < MASTER()) || us[0]; Q = null; ui.mode = "q"; return render(); }
   if (d.unit) { ui.unit[l] = d.unit; Q = null; return render(); }
   if (d.mode) { ui.mode = d.mode; return render(); }
   if (d.conf) { Q.conf = Q.conf === +d.conf ? 0 : +d.conf; return render(); }

@@ -1,7 +1,7 @@
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "二十一", "二十二", "二十三", "二十四"];
-const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre", "revisao"];
+const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
 const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha", mean: "O que a frase diz?", prod: "Como se diz?", rev: "Escolha a forma escrita", type: "Digite a leitura", dlg: "O que responder?" };
 const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção", vocab: "Vocabulário", dialog: "Diálogo" };
@@ -94,7 +94,7 @@ function grade() {
 }
 const recent = () => S.log.slice(-6).map(r => r.item);
 function nextFree() {
-  const l = S.tl, uid = ui.unit[l] && isOpen(ui.unit[l]) ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
+  const l = S.tl, uid = ui.unit[l] && ENGINE.UNITS[ui.unit[l]] && ENGINE.UNITS[ui.unit[l]].tl === l ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
   const it = ENGINE.pick(ENGINE.itemsFor(uid, caps), M(uid), recent(), S.solved); ask(it, "free", () => { nextFree(); render(); });
   if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], l), 250);
 }

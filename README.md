@@ -187,14 +187,17 @@ O que continua limitado: os níveis acima do inicial têm um portão cada (de 19
 - **Tagalo no roteiro de 12 semanas.**
 - **Totais**: 45 portões, 458 questões autorais e 3.371 exercícios nos portões, mais 1.535 questões de alfabetização.
 
-## Revisão por especialistas
+## Avaliação por especialistas
 
-O conteúdo foi escrito sem revisão de falantes nativos. Há dois caminhos para revisar, com os mesmos identificadores:
+O conteúdo foi escrito sem revisão de falantes nativos. A avaliação é feita por um formulário à parte, fora da ferramenta:
 
-**Questionário na própria ferramenta.** Envie ao especialista o endereço da ferramenta terminado em `#revisao`. Ele informa o nome, escolhe o idioma, o tipo de item e o nível, e julga um item por vez: correto e natural, correto mas pouco natural, ou errado. Nas questões de completar, marca as opções "erradas" que também serviriam; nas de montar a frase, indica se há outra ordem natural. Pode propor a correção e comentar. A interface existe em português e em inglês. As respostas ficam no navegador dele e saem em CSV pelo botão de baixar.
+- **`avaliacao.html`**: página própria, em português e em inglês. O especialista se identifica, escolhe o idioma e os níveis que examinou e avalia 29 afirmações em seis partes (correção linguística, exercícios, alfabetização e escrita, níveis e progressão, cultura, ensino e uso), numa escala de 1 a 5 com a opção "não avaliei". Cada parte tem um campo de comentário, e o fim traz quatro perguntas abertas, uma delas para o que não foi perguntado, e uma nota geral de 0 a 10. As respostas saem em um arquivo CSV, que ele envia a quem pediu a avaliação.
+- **`tools/criar_google_forms.gs`**: cria o mesmo formulário no Google Forms, com as respostas reunidas na conta de quem o criou. Abra script.google.com, cole o arquivo, escolha `criarFormulario` e execute.
 
-**Planilha.** `node tools/review.js` gera um CSV por idioma em `review/` (1.968 linhas ao todo), para preencher no Excel ou no Google Sheets.
+As duas versões saem da mesma lista de perguntas, em `tools/build_form.py`.
 
-Nos dois casos, `node tools/apply_review.js arquivo.csv` lista o que foi aprovado e o que pede correção.
+Para quem quiser conferir frase por frase, `node tools/review.js` gera uma planilha por idioma em `review/`, e `node tools/apply_review.js arquivo.csv` lista as correções pedidas.
 
-Prioridade sugerida: questões de completar e de montar a frase (uma opção errada que também serve invalida a questão), depois exemplos e diálogos, vocabulário e, por último, as notas culturais.
+## Menu
+
+O menu tem cinco grupos (Início, Aprender, Treinar, Acompanhar, Mais), e o segundo nível mostra as telas do grupo com o nome adaptado ao idioma em estudo: Kana e kanji, Pinyin e caracteres, Hangul, Alfabeto e Baybayin; Trilha do JLPT, do HSK, do TOPIK. A tela Início mostra o idioma escolhido em destaque. Em Treinar > Exercícios e cartões, o aluno escolhe o nível e o portão; um portão ainda fechado na Trilha pode ser treinado, sem alterar a ordem de abertura.
