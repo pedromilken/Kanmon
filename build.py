@@ -38,7 +38,7 @@ def page(extra=""):
 </div>
 <main id="app"><p class="lead">Carregando o conteúdo dos idiomas.</p></main>
 <div id="toast" role="status"></div>
-<footer>Tudo fica no seu navegador; não há servidor nem conta. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise. <a href="avaliacao.html">Sou especialista e quero avaliar a ferramenta</a>.</footer>
+<footer>Tudo fica no seu navegador; não há servidor nem conta. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise.</footer>
 <script>
 {js}
 </script>

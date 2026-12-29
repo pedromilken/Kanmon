@@ -189,12 +189,13 @@ O que continua limitado: os níveis acima do inicial têm um portão cada (de 19
 
 ## Avaliação por especialistas
 
-O conteúdo foi escrito sem revisão de falantes nativos. A avaliação é feita por um formulário à parte, fora da ferramenta:
+O conteúdo foi escrito sem revisão de falantes nativos. A avaliação é feita fora da ferramenta, por um formulário do Google Forms.
 
-- **`avaliacao.html`**: página própria, em português e em inglês. O especialista se identifica, escolhe o idioma e os níveis que examinou e avalia 29 afirmações em seis partes (correção linguística, exercícios, alfabetização e escrita, níveis e progressão, cultura, ensino e uso), numa escala de 1 a 5 com a opção "não avaliei". Cada parte tem um campo de comentário, e o fim traz quatro perguntas abertas, uma delas para o que não foi perguntado, e uma nota geral de 0 a 10. As respostas saem em um arquivo CSV, que ele envia a quem pediu a avaliação.
-- **`tools/criar_google_forms.gs`**: cria o mesmo formulário no Google Forms, com as respostas reunidas na conta de quem o criou. Abra script.google.com, cole o arquivo, escolha `criarFormulario` e execute.
+`tools/criar_google_forms.gs` cria o formulário: abra script.google.com, cole o arquivo, escolha `criarFormulario` e execute uma vez. O registro de execução mostra o endereço para responder e o endereço para ver as respostas, que ficam na conta de quem criou.
 
-As duas versões saem da mesma lista de perguntas, em `tools/build_form.py`.
+O formulário pede a identificação do especialista (língua materna, formação, idioma e níveis examinados) e traz 29 afirmações em seis partes (correção linguística, exercícios, alfabetização e escrita, níveis e progressão, cultura, ensino e uso), numa escala de 1 a 5 com a opção "não avaliei". Cada parte tem um campo de comentário; o fim traz quatro perguntas abertas, uma delas para o que não foi perguntado, e uma nota geral de 0 a 10. Cada pergunta aparece em português e em inglês.
+
+As perguntas ficam em `tools/build_form.py`, que gera o script.
 
 Para quem quiser conferir frase por frase, `node tools/review.js` gera uma planilha por idioma em `review/`, e `node tools/apply_review.js arquivo.csv` lista as correções pedidas.
 
