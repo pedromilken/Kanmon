@@ -1,7 +1,7 @@
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
-const VIEWS = ["inicio", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes"];
+const VIEWS = ["inicio", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
 const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha" };
 const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção" };
@@ -21,7 +21,7 @@ try {
   else { const o = JSON.parse(localStorage.getItem("kanmon.v1") || "null"); if (o && o.v === 1) { S.tasks = o.tasks || []; S.srs = o.srs || {}; S.tl = o.lang || "ja"; } }
 } catch (e) {}
 let view = "inicio";
-const ui = { unit: {}, mode: "q", card: undefined, dlg: 0, role: false, shown: {}, deck: {}, ch: {}, model: true, so: 0, tmode: "chat", chat: [], busy: false, scene: 0, lv: {} };
+const ui = { unit: {}, mode: "q", card: undefined, dlg: 0, role: false, shown: {}, deck: {}, ch: {}, model: true, so: 0, tmode: "chat", chat: [], busy: false, scene: 0, lv: {}, cat: {} };
 let Q = null, SES = null, PL = null, RUN = null;
 const cloud = { ref: null, ready: false, status: "local", timer: 0, busy: false, again: false };
 
@@ -68,12 +68,13 @@ function curLevel(l) { let li = 0; DATA[l].levels.forEach((L, i) => { if (ENGINE
 /* registra uma resposta: todos os modelos gravam a previsão ANTES de ver o resultado; só o piloto decide o que o aluno vê */
 function record(it, ok, o = {}) {
   const counted = o.counted === false ? 0 : 1, t = tr(it.skill), c = it.c, preds = KT.predictAll(t, it, c), was = M(it.skill), half = !!(o.hint && ok);
-  if (counted && !half) { KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
+  const last = S.log[S.log.length - 1], cont = last && Date.now() - last.ts < 18e5, sid = cont ? last.sid : Date.now().toString(36), pos = cont ? (last.pos || 0) + 1 : 1;
+  if (counted && !half) { const ev = t.ev || (t.ev = { n: 0, d: {} }); ev.n++; ev.d[it.dim] = (ev.d[it.dim] || 0) + 1; KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
   t.L = +KT.mastery(t, S.pilot).toFixed(4);
   if (ok && counted) S.solved[it.id] = 1;
   const xp = counted ? GAME.gain(S, it.d, ok, o.hint ? .5 : 1) : 2; S.xp += xp; if (counted) S.lastWrong = !ok;
   day(it.tl).q++;
-  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank" });
+  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank", sid, pos });
   if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
   save(); return { xp, was, now: t.L };
 }
@@ -126,18 +127,14 @@ function sessionNext() {
   render();
 }
 
-/* ---------- nivelamento ---------- */
-function startPlacement(l) { S.tl = l; PL = { l, plan: ENGINE.placementPlan(l), li: 0, k: 0, ok: 0, res: [] }; placementAsk(); }
-function placementAsk() { const lv = PL.plan[PL.li]; ask(lv.items[PL.k], "placement", placementStep); render(); }
-function placementStep() {
-  if (Q.ok) PL.ok++; PL.k++;
-  const lv = PL.plan[PL.li];
-  if (PL.k < lv.items.length) return placementAsk();
-  PL.res.push({ li: PL.li, ok: PL.ok, n: lv.items.length });
-  const pass = PL.ok >= 2, last = PL.li === PL.plan.length - 1;
-  if (pass && !last) { PL.li++; PL.k = 0; PL.ok = 0; return placementAsk(); }
-  S.start[PL.l] = PL.li;
-  S.placed[PL.l] = { ts: Date.now(), li: S.start[PL.l], res: PL.res }; PL.done = true; Q = null; save(); render();
+/* ---------- nivelamento (teste adaptativo de comprimento variável; ver engine.js) ---------- */
+function startPlacement(l) { S.tl = l; PL = { l, st: ENGINE.catStart(l), done: false }; placementAsk(); }
+function placementAsk() { const it = ENGINE.catNext(PL.st); if (!it) return placementEnd(); ask(it, "placement", placementStep); render(); }
+function placementStep() { ENGINE.catAnswer(PL.st, Q.it, Q.ok); return ENGINE.catDone(PL.st) ? placementEnd() : placementAsk(); }
+function placementEnd() {
+  const st = PL.st, li = ENGINE.catLevel(st); S.start[PL.l] = li;
+  S.placed[PL.l] = { ts: Date.now(), li, theta: +st.theta.toFixed(2), se: +st.se.toFixed(2), n: st.resp.length, ok: st.resp.filter(r => r[1]).length, rel: +ENGINE.catReliability(st).toFixed(2), dims: st.dims };
+  PL.done = true; Q = null; save(); render();
 }
 
 /* ---------- importação do resultado preliminar do Wikawise (mandarim) ---------- */

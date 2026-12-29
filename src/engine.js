@@ -66,15 +66,41 @@ const ENGINE = (() => {
     return byType[ty].reduce((b, it) => { const s = score(it); return b == null || s < b.s ? { it, s } : b; }, null).it;
   }
 
-  /* desbloqueio: o portão n precisa do n-1 com 60%; o nível L precisa de 60% dos portões do nível anterior com 60% */
+  /* Quantas respostas um portão pede antes de liberar o seguinte (evidência mínima).
+     Depende do próprio portão: 2 respostas por ponto de teoria, entre 8 e 14, e ao menos 2 em cada dimensão que ele trabalha
+     (escuta fica de fora, porque depende de haver voz no aparelho). Depende do aluno: além da evidência, o domínio precisa chegar a 60%.
+     Base: testes de domínio de comprimento variável (Wald, 1947; Reckase, 1983) e aprendizagem para o domínio (Bloom, 1968;
+     Corbett e Anderson, 1994): decide-se quando há evidência suficiente, não depois de um número fixo de questões. */
+  const DIMS_OF = {};
+  function need(uid) {
+    if (!DIMS_OF[uid]) DIMS_OF[uid] = [...new Set(itemsFor(uid, {}).map(i => i.dim))];
+    return { n: Math.max(8, Math.min(14, 2 * UNITS[uid].g.length)), dims: DIMS_OF[uid], perDim: 2 };
+  }
+  function evidence(S, uid) {
+    const nd = need(uid), ev = (S.skills[uid] && S.skills[uid].ev) || { n: 0, d: {} };
+    const missN = Math.max(0, nd.n - ev.n), missD = nd.dims.map(d => ({ d, miss: Math.max(0, nd.perDim - (ev.d[d] || 0)) })).filter(x => x.miss > 0);
+    return { n: ev.n, need: nd.n, missN, missD, ok: missN === 0 && missD.length === 0, left: Math.max(missN, missD.reduce((a, x) => a + x.miss, 0)) };
+  }
+  const passed = (S, uid, M) => M(uid) >= UNLOCK && ((S.start[UNITS[uid].tl] || 0) > LEVEL_OF[uid] || evidence(S, uid).ok);
+  /* desbloqueio: o portão n precisa do n-1 com 60% de domínio E evidência mínima; o nível L, de 60% dos portões do nível anterior */
   function levelOpen(S, l, li, M) {
     if (li === 0 || S.free || (S.start[l] || 0) >= li) return true;
-    const prev = DATA[l].levels[li - 1].u; return prev.filter(id => M(id) >= UNLOCK).length / prev.length >= UNLOCK;
+    const prev = DATA[l].levels[li - 1].u; return prev.filter(id => passed(S, id, M)).length / prev.length >= UNLOCK;
   }
   function unitOpen(S, uid, M) {
     const l = UNITS[uid].tl, li = LEVEL_OF[uid], us = DATA[l].levels[li].u, i = us.indexOf(uid);
     if (S.free) return true; if (!levelOpen(S, l, li, M)) return false;
-    return i === 0 || (S.start[l] || 0) > li || M(us[i - 1]) >= UNLOCK;
+    return i === 0 || (S.start[l] || 0) > li || passed(S, us[i - 1], M);
+  }
+  /* estimativa de quantas questões faltam para o portão liberar o seguinte: simula a atualização esperada do piloto
+     com o acerto observado do aluno neste portão (suavizado) e soma a evidência que falta */
+  function estimate(S, uid, M, log) {
+    if (passed(S, uid, M)) return 0;
+    const rows = log.filter(r => r.skill === uid && r.counted), acc = (rows.filter(r => r.ok).length + 3.5) / (rows.length + 5);
+    const E = KT.MODELS.elo, tr = S.skills[uid], m = tr && tr.m && tr.m.elo ? { th: tr.m.elo.th, n: tr.m.elo.n } : E.init(L0);
+    let k = 0; const sig = x => 1 / (1 + Math.exp(-x));
+    while (sig(m.th) < UNLOCK && k < 60) { const p = .25 + .75 * sig(m.th), K = E.K0 / (1 + E.DEC * m.n); m.th += K * (acc * (1 - p) - (1 - acc) * p * E.WRONG); m.n++; k++; }
+    return Math.max(k, evidence(S, uid).left);
   }
   /* prior hierárquico: 15% no primeiro portão; depois, metade 15% e metade o domínio do portão anterior;
      portões abaixo do nível de entrada (nivelamento) começam em 70% */
@@ -86,10 +112,43 @@ const ENGINE = (() => {
   /* portão em foco: o primeiro aberto e ainda não dominado */
   function focus(S, l, M, master) { const open = ORDER[l].filter(id => unitOpen(S, id, M)); return open.find(id => M(id) < master) || open[open.length - 1]; }
 
-  /* nivelamento: até 3 questões-semente por nível, subindo enquanto houver 2 acertos; devolve o plano de itens */
-  function placementPlan(l) {
-    return DATA[l].levels.map((L, li) => { const pool = L.u.flatMap(id => itemsFor(id, {}).filter(it => it.type === "gap")); return { li, items: shuffle(pool).slice(0, 3) }; });
+  /* Nivelamento por teste adaptativo (CAT) de comprimento variável.
+     Modelo: TRI de 3 parâmetros, com discriminação a = 1,2, acerto casual c do próprio item e dificuldade b definida pelo nível
+     do item numa escala comum (-2,5 no primeiro nível a +2,5 no último, mais ou menos 0,5 pela dificuldade autoral).
+     Habilidade: média a posteriori (EAP) numa grade de 81 pontos, com prior normal de desvio 1,5.
+     Seleção: máxima informação de Fisher na habilidade atual (Lord, 1980), sorteando entre os 3 melhores para não repetir
+     sempre os mesmos itens e forçando, a cada 3 questões, a dimensão menos coberta (Kingsbury e Zara, 1989).
+     Parada: erro-padrão da habilidade até 0,50, com no mínimo 10 e no máximo 24 questões (Weiss e Kingsbury, 1984).
+     Assim o número de questões depende do aluno (quanto mais coerentes as respostas, mais cedo para), do banco de itens
+     e das habilidades trabalhadas. Os parâmetros são a priori de projeto e devem ser recalibrados com os logs. */
+  const CAT = { A: 1.2, SD: 1.5, SE: 0.5, MIN: 10, MAX: 24, PASS: 0.75, GRID: Array.from({ length: 81 }, (_, i) => -4 + i * 0.1) };
+  const sigm = x => 1 / (1 + Math.exp(-x));
+  const levelB = (l, li) => { const n = DATA[l].levels.length; return -2.5 + 5 * li / (n - 1); };
+  const catB = it => levelB(it.tl, it.lv - 1) + (it.d - 2) * 0.5;
+  const p3 = (th, it) => it.c + (1 - it.c) * sigm(CAT.A * (th - catB(it)));
+  function info(th, it) { const p = p3(th, it); return CAT.A * CAT.A * ((1 - p) / p) * Math.pow((p - it.c) / (1 - it.c), 2); }
+  function catStart(l) {
+    const pool = ORDER[l].flatMap(id => itemsFor(id, {})).filter(it => it.type !== "listen");
+    return { l, pool, used: [], resp: [], theta: 0, se: CAT.SD, dims: {} };
   }
+  function catEstimate(st) {
+    let w = CAT.GRID.map(t => Math.exp(-0.5 * Math.pow(t / CAT.SD, 2)));
+    st.resp.forEach(([it, y]) => { w = w.map((x, i) => { const p = p3(CAT.GRID[i], it); return x * (y ? p : 1 - p); }); });
+    const z = w.reduce((a, b) => a + b, 0) || 1, mu = w.reduce((a, x, i) => a + x * CAT.GRID[i], 0) / z;
+    st.theta = mu; st.se = Math.sqrt(w.reduce((a, x, i) => a + x * Math.pow(CAT.GRID[i] - mu, 2), 0) / z); return st;
+  }
+  function catNext(st, r = Math.random) {
+    let cand = st.pool.filter(it => !st.used.includes(it.id)); if (!cand.length) return null;
+    if (st.resp.length % 3 === 2) { const dims = [...new Set(cand.map(i => i.dim))].sort((a, b) => (st.dims[a] || 0) - (st.dims[b] || 0)); const c2 = cand.filter(i => i.dim === dims[0]); if (c2.length) cand = c2; }
+    const top = cand.map(it => ({ it, i: info(st.theta, it) })).sort((a, b) => b.i - a.i).slice(0, 3);
+    return top[Math.floor(r() * top.length)].it;
+  }
+  function catAnswer(st, it, ok) { st.used.push(it.id); st.resp.push([it, ok ? 1 : 0]); st.dims[it.dim] = (st.dims[it.dim] || 0) + 1; return catEstimate(st); }
+  const catDone = st => st.resp.length >= CAT.MAX || (st.resp.length >= CAT.MIN && st.se <= CAT.SE) || st.used.length >= st.pool.length;
+  /* nível de entrada: o primeiro que o aluno ainda não domina; um nível conta como dominado quando a chance de acertar
+     um item típico dele (c = 0,25) chega a 75%, bem acima do acerto casual */
+  function catLevel(st) { let li = 0; DATA[st.l].levels.forEach((L, i) => { if (li === i && .25 + .75 * sigm(CAT.A * (st.theta - levelB(st.l, i))) >= CAT.PASS) li = i + 1; }); return Math.min(li, DATA[st.l].levels.length - 1); }
+  const catReliability = st => Math.max(0, 1 - st.se * st.se / (CAT.SD * CAT.SD));
   /* sessão guiada (cerca de 15 minutos): revisão espaçada, ponto novo, prática intercalada, produção, fecho */
   function sessionPlan(S, l, M, master, caps, due) {
     const f = focus(S, l, M, master), opened = ORDER[l].filter(id => unitOpen(S, id, M) && id !== f), steps = [];
@@ -110,5 +169,5 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, placementPlan, sessionPlan, profile };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
 })();

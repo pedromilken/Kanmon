@@ -31,11 +31,16 @@ const TUTOR = (() => {
       `Cada questão traz uma frase em português seguida da frase em ${NAMES[tl]} com uma lacuna marcada por （　）, quatro opções e uma explicação curta. Exatamente UMA opção pode tornar a frase correta; as outras três devem ser erradas sem ambiguidade.\n` +
       `Responda SOMENTE com JSON válido, sem texto antes ou depois, neste formato: [{"q":"...","o":["certa","errada","errada","errada"],"e":"..."}]. A primeira opção de "o" é sempre a correta.`
   };
-  /* valida o JSON de questões geradas: 4 opções distintas, lacuna presente, textos curtos */
-  function parseItems(text) {
+  /* valida o JSON de questões geradas: 4 opções distintas, lacuna presente, textos curtos e portão de forma:
+     a frase e todas as opções precisam estar na escrita do idioma estudado (kana ou kanji; hanzi sem kana nem hangul; hangul).
+     Em texto gerado por modelo, o significado pode estar certo e a forma errada (escrita trocada, mistura de idiomas),
+     e isso pesa mais em línguas de escrita não latina; por isso a forma é conferida por regra, e não pelo próprio modelo. */
+  const SCRIPT = { ja: s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7af]/.test(s), zh: s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(s), ko: s => /[\uac00-\ud7af]/.test(s) && !/[\u3040-\u30ff]/.test(s) };
+  function parseItems(text, tl) {
+    const form = SCRIPT[tl] || (() => true);
     const m = String(text).match(/\[[\s\S]*\]/); if (!m) return [];
     let arr; try { arr = JSON.parse(m[0]); } catch (e) { return []; }
-    return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && new Set(x.o.map(String)).size === 4 && x.q.length < 300 && /[（(]\s*[)）]/.test(x.q.replace(/\u3000/g, " ")))
+    return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && new Set(x.o.map(String)).size === 4 && x.q.length < 300 && /[（(]\s*[)）]/.test(x.q.replace(/\u3000/g, " ")) && form(x.q) && x.o.every(o => form(String(o))))
       .map(x => ({ k: "m", q: x.q, o: x.o.map(String), e: typeof x.e === "string" ? x.e.slice(0, 300) : "" }));
   }
   return { probe, ready, chat, SYS, parseItems, hasSample: () => !!sampleFn };

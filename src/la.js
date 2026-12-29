@@ -51,6 +51,14 @@ const LA = (() => {
     const m = {}; counted(log, tl).forEach(r => { const o = m[r.item] = m[r.item] || { item: r.item, n: 0, err: 0 }; o.n++; if (!r.ok) o.err++; });
     return Object.values(m).filter(o => o.err > 0).sort((a, b) => b.err - a.err || b.n - a.n).slice(0, top);
   }
+  /* efeito de posição: acerto conforme a ordem da questão dentro da mesma sentada (fadiga ou aquecimento).
+     A posição do item e o acerto casual são confundidores conhecidos na avaliação de modelos de KT;
+     por isso o log guarda a posição e o painel mostra o acerto também corrigido pelo acaso: (acerto - c) / (1 - c). */
+  function byPosition(log, tl) {
+    const edges = [[1, 5], [6, 10], [11, 15], [16, 20], [21, 999]];
+    return edges.map(([a, b]) => { const rows = counted(log, tl).filter(r => r.pos >= a && r.pos <= b); return { label: b > 100 ? a + "+" : a + "-" + b, n: rows.length, acc: rows.length ? rows.filter(r => r.ok).length / rows.length : null }; });
+  }
+  function corrected(log, tl) { const rows = counted(log, tl); if (!rows.length) return null; const acc = rows.filter(r => r.ok).length / rows.length, c = mean(rows.map(r => r.c || 0)); return Math.max(0, (acc - c) / (1 - c)); }
   /* ganho desde o resultado preliminar: domínio no primeiro registro de cada portão x domínio atual */
   function gain(log, tl, masteryNow) {
     return bySkill(log, tl).map(o => ({ skill: o.skill, before: o.first, now: masteryNow(o.skill), n: o.n }));
@@ -71,5 +79,5 @@ const LA = (() => {
     return { tool: "kanmon", version: 2, exported: new Date().toISOString(), pilot: S.pilot, start: S.start, xp: S.xp,
       mastery: Object.fromEntries(Object.keys(S.skills).map(k => [k, +masteryOf(k).toFixed(4)])), log: S.log };
   }
-  return { summary, daily, learningCurve, modelScores, calibration, confidence, bySkill, byDim, missed, gain, advise, exportData, median, mean };
+  return { summary, daily, learningCurve, modelScores, calibration, confidence, bySkill, byDim, missed, gain, advise, exportData, median, mean, byPosition, corrected };
 })();

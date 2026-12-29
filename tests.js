@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_culture.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
 const { DATA, ENGINE: E, KT, LA, TUTOR } = ctx;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
@@ -37,10 +37,24 @@ const tr = KT.ensure({ L: .15 }), it = all.find(i => i.skill === "ja1" && i.type
 const p0 = KT.predictAll(tr, it, it.c); ok(Object.keys(p0).length === 5 && Object.values(p0).every(p => p > 0 && p < 1), "cinco modelos preveem antes da resposta");
 for (let i = 0; i < 12; i++) KT.updateAll(tr, it, it.c, 1);
 ok(KT.mastery(tr, "elo") > .6, "12 acertos passam de 60% (" + KT.mastery(tr, "elo").toFixed(2) + ")");
-S.skills.ja1 = tr; ok(E.unitOpen(S, "ja2", M), "o segundo portão abre com 60% no primeiro");
+S.skills.ja1 = tr; ok(!E.unitOpen(S, "ja2", M), "60% de domínio sem evidência mínima não libera o portão seguinte");
+tr.ev = { n: 8, d: { grammar: 4, script: 2, read: 2 } }; ok(E.evidence(S, "ja1").ok && E.unitOpen(S, "ja2", M), "com evidência mínima por habilidade, o segundo portão abre");
+tr.ev = { n: 9, d: { grammar: 9 } }; ok(!E.evidence(S, "ja1").ok && E.evidence(S, "ja1").missD.length === 2, "faltar uma habilidade trabalhada bloqueia a liberação");
+tr.ev = { n: 8, d: { grammar: 4, script: 2, read: 2 } };
+ok(E.need("ja1").n === 8 && E.need("ko9").n === 10 && E.need("ja6").dims.includes("translate"), "a evidência exigida depende do portão");
+ok(E.estimate(S, "ja2", M, []) > 0 && E.estimate(S, "ja1", M, []) === 0, "estimativa de questões restantes");
 S.start.zh = 2; ok(E.levelOpen(S, "zh", 2, M) && E.unitOpen(S, "zh5", M) && !E.levelOpen(S, "zh", 3, M), "nivelamento abre até o nível de entrada");
 ok(E.prior(S, "zh1", M) === .7, "portões abaixo da entrada começam em 70%");
-for (const l of E.LANGS) ok(E.placementPlan(l).every(p => p.items.length === 3 && p.items.every(i => i.type === "gap")), l + ": nivelamento com 3 lacunas por nível");
+/* teste adaptativo: comprimento variável, parada por erro-padrão, nível coerente com a habilidade */
+function cat(l, theta) { const st = E.catStart(l); while (!E.catDone(st)) { const it = E.catNext(st); const p = it.c + (1 - it.c) / (1 + Math.exp(-E.CAT.A * (theta - E.catB(it)))); E.catAnswer(st, it, Math.random() < p); } return st; }
+for (const l of E.LANGS) {
+  const lo = Array.from({ length: 12 }, () => cat(l, -3.5)), hi = Array.from({ length: 12 }, () => cat(l, 3.2));
+  ok(lo.concat(hi).every(s => s.resp.length >= E.CAT.MIN && s.resp.length <= E.CAT.MAX), l + ": de " + E.CAT.MIN + " a " + E.CAT.MAX + " questões");
+  ok(lo.every(s => s.resp.length === E.CAT.MAX || s.se <= E.CAT.SE || s.used.length === s.pool.length), l + ": parada por erro-padrão ou pelo máximo");
+  const mlo = lo.reduce((a, s) => a + E.catLevel(s), 0) / 12, mhi = hi.reduce((a, s) => a + E.catLevel(s), 0) / 12;
+  ok(mlo < 1 && mhi > DATA[l].levels.length - 2.2, l + ": iniciante entra no primeiro nível e avançado perto do último (" + mlo.toFixed(1) + " / " + mhi.toFixed(1) + ")");
+  ok(lo.concat(hi).every(s => Object.keys(s.dims).length >= 2), l + ": o teste cobre mais de uma habilidade");
+}
 const plan = E.sessionPlan(S, "ja", M, .85, caps, 4);
 ok(plan.focus === "ja2" && plan.steps[0].k === "cards" && plan.steps.some(s => s.k === "items" && s.items.some(i => i.skill === "ja1")) && plan.steps[plan.steps.length - 1].k === "close", "sessão guiada: revisão, intercalação com portão antigo e fecho");
 /* learning analytics sobre um log sintético */
@@ -52,9 +66,12 @@ const ms = LA.modelScores(log, "ja"); ok(ms.length === 5 && ms.every(m => m.brie
 ok(LA.calibration(log, "elo", "ja").reduce((a, b) => a + b.n, 0) === 40, "calibração cobre todas as respostas");
 ok(LA.confidence(log, "ja").reduce((a, b) => a + b.n, 0) === 40, "confiança declarada");
 ok(LA.gain(log, "ja", () => .5)[0].before != null, "ganho desde o início");
+ok(LA.byPosition(log.map((r, i) => Object.assign({ pos: i + 1, c: .25 }, r)), "ja").reduce((a, b) => a + b.n, 0) === 40 && LA.corrected(log.map(r => Object.assign({ c: .25 }, r)), "ja") <= sm.acc, "efeito de posição e acerto além do acaso");
 ok(LA.advise({ due: 3, skills: LA.bySkill(log, "ja"), now: Date.now(), name: x => x, mastery: () => .3, focus: "ja1" }).length >= 2, "recomendações");
 /* tutor: validação das questões geradas */
-ok(TUTOR.parseItems('texto [{"q":"Eu: わたし（　）がくせい です。","o":["は","を","に","で"],"e":"tópico"}] fim').length === 1, "questão gerada válida é aceita");
+const gen = '[{"q":"Eu: わたし（　）がくせい です。","o":["は","を","に","で"],"e":"tópico"}]';
+ok(TUTOR.parseItems('texto ' + gen + ' fim', "ja").length === 1, "questão gerada válida é aceita");
+ok(TUTOR.parseItems(gen, "ko").length === 0 && TUTOR.parseItems(gen, "zh").length === 0, "portão de forma recusa questão na escrita errada");
 ok(TUTOR.parseItems('[{"q":"sem lacuna","o":["a","b","c","d"]},{"q":"x（　）","o":["a","a","c","d"]}]').length === 0, "questões sem lacuna ou com opções repetidas são recusadas");
 ok(TUTOR.SYS.hint("ja", { level: "JLPT N5", weakest: [], strongest: [] }, { q: "q", opts: "a|b" }).includes("sem revelar"), "a pista não revela a resposta");
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");

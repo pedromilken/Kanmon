@@ -186,6 +186,9 @@ tr.now td{background:color-mix(in srgb,var(--seal) 9%,transparent)}
 .days span{font-size:10px;color:var(--muted)}
 .plain{padding-left:18px;margin:6px 0 10px}
 code{font:12px ui-monospace,Menlo,monospace}
+.sebar{height:8px;background:var(--line);border-radius:4px;max-width:660px;margin:0 0 12px;overflow:hidden}
+.sebar i{display:block;height:100%;background:var(--seal)}
+.evl{margin:0 0 10px;max-width:70ch}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
 #toast.on{opacity:1}
 footer{max-width:1000px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}

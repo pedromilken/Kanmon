@@ -5,7 +5,7 @@
 import pathlib, sys
 root = pathlib.Path(__file__).parent
 src = root / "src"
-order = ["data.js", "data_levels.js", "data_culture.js", "strokes.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_ui.js"]
+order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "strokes.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_ui.js"]
 js = "\n".join((src / f).read_text(encoding="utf-8") for f in order)
 css = (src / "style.css").read_text(encoding="utf-8")
 DESC = "Kanmon: estudo diário de japonês, mandarim e coreano, do básico ao avançado, pelos níveis do JLPT, do HSK 3.0 e do TOPIK, com rastreamento do conhecimento, tutor de IA e learning analytics. Derivado do Wikawise."
@@ -33,7 +33,7 @@ def page(extra=""):
 </header>
 <div class="bar">
   <div class="langs" id="langs" role="group" aria-label="Idioma"></div>
-  <nav class="views" id="nav" aria-label="Seções"><a href="#inicio">Início</a><a href="#trilha">Trilha</a><a href="#arsenal">Arsenal</a><a href="#pratica">Prática</a><a href="#dialogos">Diálogos</a><a href="#escrita">Escrita</a><a href="#tutor">Tutor</a><a href="#tarefas">Tarefas</a><a href="#painel">Painel</a><a href="#ajustes">Ajustes</a></nav>
+  <nav class="views" id="nav" aria-label="Seções"><a href="#inicio">Início</a><a href="#trilha">Trilha</a><a href="#arsenal">Arsenal</a><a href="#pratica">Prática</a><a href="#dialogos">Diálogos</a><a href="#escrita">Escrita</a><a href="#tutor">Tutor</a><a href="#tarefas">Tarefas</a><a href="#painel">Painel</a><a href="#ajustes">Ajustes</a><a href="#sobre">Sobre</a></nav>
 </div>
 <main id="app"><p class="lead">Carregando o conteúdo dos três idiomas.</p></main>
 <div id="toast" role="status"></div>
