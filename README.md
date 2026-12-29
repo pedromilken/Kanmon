@@ -4,7 +4,7 @@ Estudo diário de **japonês, mandarim, coreano e tagalo**, do básico ao avanç
 
 Faz parte da família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise: mesmo motor de modelos, mesmo formato de log, mesma regra de privacidade.
 
-O nome vem do estreito de Kanmon (關門), diante de Shimonoseki, onde foi assinado o tratado de 1895 entre China e Japão sobre a Coreia. A palavra existe nos três idiomas e significa portão: guānmén, かんもん, 관문.
+O nome vem do estreito de Kanmon (關門), diante de Shimonoseki, onde foi assinado o tratado de 1895 entre China e Japão sobre a Coreia. A palavra existe em chinês, japonês e coreano e significa portão: guānmén, かんもん, 관문.
 
 ## O que tem dentro
 
@@ -13,7 +13,7 @@ O nome vem do estreito de Kanmon (關門), diante de Shimonoseki, onde foi assin
 | Escadas de níveis | Japonês N5 a N1; mandarim HSK 1 a 6 e faixa 7 a 9; coreano TOPIK 1 a 6. Cada nível traz a exigência oficial e o que se espera conseguir fazer |
 | Portões | 27 portões (9 por idioma). O seguinte abre com 60% de domínio e evidência mínima no anterior; o nível seguinte abre quando 60% dos portões do nível cumprem isso |
 | Nivelamento | Teste adaptativo de 10 a 24 questões, com parada por erro-padrão. Define a entrada e serve de resultado inicial no painel |
-| Arsenal teórico | 124 pontos de gramática com exemplos e áudio; 51 notas por país, em cinco categorias (língua e sociedade, folclore, regiões, religião, história), e 7 notas que ligam os três |
+| Arsenal teórico | 124 pontos de gramática com exemplos e áudio; 51 notas por país, em cinco categorias (língua e sociedade, folclore, regiões, religião, história), e 8 notas que ligam os idiomas |
 | Prática | 228 questões autorais (lacunas e frases para montar, de 8 a 10 por portão) e 410 itens gerados dos decks: leitura da escrita, significado e escuta |
 | Cartões | Repetição espaçada em caixas de Leitner (1, 3, 7, 14 e 30 dias) |
 | Diálogos | 3 por idioma, com áudio e modo de papel |
@@ -34,7 +34,7 @@ O esqueleto é o do Wikawise. As mudanças vêm de análises e estudos feitos co
 | Motor de modelos | Elo/Rasch pilota; TRI 3PL, BKT, PFA e AFM como sombras | Mantido, sem alterar `models.js` |
 | Log | Uma linha por resposta | Mantido, com seis campos a mais: `tl`, `rt`, `conf`, `src`, `sid`, `pos` |
 | Tutor de IA | Chave do aluno; não dá nota nem altera o modelo | Mantido; recebe o modelo do aluno; questões geradas passam por um portão de forma |
-| Escopo | Mandarim (HSK 3.0) | Japonês, mandarim e coreano, cada um com a escada da própria língua |
+| Escopo | Mandarim (HSK 3.0) | Japonês, mandarim, coreano e tagalo, cada um com a sua escada |
 | Nivelamento | Não havia | Teste adaptativo de comprimento variável |
 | Avanço entre unidades | 60% de domínio | 60% de domínio e evidência mínima por habilidade |
 | Posição do item e acerto casual | O acerto casual entrava nos modelos; a posição não era registrada | A posição vai para o log; o painel mostra o efeito de posição e o acerto além do acaso |
@@ -113,7 +113,7 @@ src/data.js             nível inicial: decks, portões, questões, diálogos, r
 src/data_levels.js      escadas de níveis e portões dos níveis seguintes
 src/data_bank2.js       pacote 2 do banco de questões
 src/data_fil.js         tagalo: Baybayin, 8 portões (CEFR A1 a C1), diálogos e 15 notas de cultura
-src/data_culture.js     notas de língua e sociedade e as que ligam os três idiomas
+src/data_culture.js     notas de língua e sociedade e as que ligam os idiomas
 src/data_culture2.js    folclore, regiões, religião e história de cada país
 src/strokes.js          ordem dos traços do japonês (KanjiVG)
 src/models.js           Elo, TRI 3PL, BKT, PFA, AFM (igual ao da família)

@@ -9,7 +9,7 @@ order = ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_
 js = "\n".join((src / f).read_text(encoding="utf-8") for f in order)
 css = (src / "style.css").read_text(encoding="utf-8")
 DESC = "Kanmon: estudo diário de japonês, mandarim, coreano e tagalo, do básico ao avançado, pelos níveis do JLPT, do HSK 3.0, do TOPIK e do CEFR, com rastreamento do conhecimento, tutor de IA e learning analytics. Derivado do Wikawise."
-SEARCH = "Kanmon é uma ferramenta de estudo de japonês, mandarim e coreano. Nela a pessoa faz o nivelamento, lê gramática, cultura e história, responde questões adaptativas, revisa cartões, treina diálogos, escreve à mão, conversa com um tutor de IA e acompanha um painel de learning analytics. O visual usa tinta índigo, um selo vermelhão e portões que abrem conforme o domínio."
+SEARCH = "Kanmon é uma ferramenta de estudo de japonês, mandarim, coreano e tagalo. Nela a pessoa faz o nivelamento, lê gramática, cultura e história, responde questões adaptativas, revisa cartões, treina diálogos, escreve à mão, conversa com um tutor de IA e acompanha um painel de learning analytics. O visual usa tinta índigo, um selo vermelhão e portões que abrem conforme o domínio."
 def page(extra=""):
     return f"""<!doctype html>
 <html lang="pt-BR">

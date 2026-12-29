@@ -23,9 +23,9 @@ function vInicio() {
       <p class="small muted">${wk && wk[i] ? "Foco da semana: " + esc(wk[i]) : esc(DATA[x].levels[li].can)}</p><ul class="goals">${goals}</ul>
       <div class="row"><button class="btn pri" data-session="${x}">Sessão guiada</button>${S.placed[x] ? "" : `<button class="btn" data-place="${x}">Nivelamento</button>`}<span class="pill ${due ? "warn" : "ok"}">${due} ${due === 1 ? "cartão vence" : "cartões vencem"}</span></div></section>`; }).join("");
   const adv = adviceHtml(l), openT = S.tasks.filter(t => !t.done).slice(0, 3);
-  return `<div class="hero"><div class="tiles" aria-hidden="true"><span lang="zh">关门</span><span lang="ja">関門</span><span lang="ko">관문</span></div>
-    <p class="lead">Três idiomas, do básico ao avançado, cada um pela régua da própria língua: JLPT, HSK 3.0 e TOPIK. O estudo é guiado por rastreamento do conhecimento, por um tutor de IA que lê o seu modelo de aluno e por um painel de learning analytics.</p></div>
-  <div class="pillars"><div><h3>Três escadas</h3><p>N5 a N1, HSK 1 a 9 e TOPIK 1 a 6. Um teste de nivelamento define por onde você entra, e cada portão abre com 60% de domínio no anterior.</p></div>
+  return `<div class="hero"><div class="tiles" aria-hidden="true"><span lang="zh">关门</span><span lang="ja">関門</span><span lang="ko">관문</span><span lang="fil">tarangkahan</span></div>
+    <p class="lead">Quatro idiomas, do básico ao avançado, cada um pela sua régua: JLPT, HSK 3.0, TOPIK e, no tagalo, o CEFR. O estudo é guiado por rastreamento do conhecimento, por um tutor de IA que lê o seu modelo de aluno e por um painel de learning analytics.</p></div>
+  <div class="pillars"><div><h3>Quatro escadas</h3><p>N5 a N1, HSK 1 a 9, TOPIK 1 a 6 e A1 a C1. Um teste de nivelamento define por onde você entra, e cada portão abre com 60% de domínio no anterior.</p></div>
     <div><h3>Rastreamento do conhecimento</h3><p>Elo/Rasch escolhe a próxima questão. TRI 3PL, BKT, PFA e AFM rodam em paralelo e gravam o que previam antes de cada resposta.</p></div>
     <div><h3>Tutor de IA</h3><p>Recebe o seu nível e os seus portões fracos para explicar, dar pistas, conversar e gerar prática. Nunca dá nota nem altera o modelo.</p></div>
     <div><h3>Learning analytics</h3><p>Curva de aprendizagem, calibração dos modelos, ganho desde o resultado inicial e a recomendação do que estudar agora.</p></div></div>
@@ -243,7 +243,7 @@ function vSobre() {
     ["Motor de modelos", "Elo/Rasch pilota; TRI 3PL, BKT, PFA e AFM rodam como sombras e gravam a previsão antes de cada resposta", "Mantido do Wikawise, sem alterar o código"],
     ["Log", "Uma linha por resposta, no formato comum da família", "Mantido, com seis campos a mais: tl, rt, conf, src, sid e pos"],
     ["Tutor de IA", "Chave do próprio aluno; o tutor não dá nota nem altera o modelo", "Mantido; agora o tutor recebe o modelo do aluno e as questões geradas passam por um portão de forma"],
-    ["Escopo", "Um idioma (mandarim, HSK 3.0)", "Três idiomas, cada um com a escada da própria língua: JLPT, HSK 3.0 e TOPIK"],
+    ["Escopo", "Um idioma (mandarim, HSK 3.0)", "Quatro idiomas, cada um com a sua escada: JLPT, HSK 3.0, TOPIK e, no tagalo, CEFR"],
     ["Nivelamento", "Não havia; o aluno começava no nível 1", "Teste adaptativo de comprimento variável, com parada por erro-padrão"],
     ["Avanço entre unidades", "60% de domínio", "60% de domínio e evidência mínima por habilidade trabalhada"],
     ["Posição do item e acerto casual", "O acerto casual entrava nos modelos; a posição não era registrada", "A posição na sentada vai para o log, e o painel mostra o efeito de posição e o acerto além do acaso"],

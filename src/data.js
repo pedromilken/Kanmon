@@ -1,4 +1,4 @@
-/* Kanmon - conteúdo-base dos três idiomas (nível inicial): decks, portões, questões e diálogos.
+/* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
 const DATA = {
   start: "2027-01-04",
