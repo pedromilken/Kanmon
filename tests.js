@@ -1,0 +1,61 @@
+/* Testes sem navegador: node tests.js */
+const fs = require("fs"), vm = require("vm");
+const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
+vm.createContext(ctx);
+for (const f of ["data.js", "data_levels.js", "data_culture.js", "models.js", "game.js", "engine.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+const { DATA, ENGINE: E, KT, LA, TUTOR } = ctx;
+let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
+/* escadas de níveis */
+ok(DATA.ja.levels.map(l => l.id).join() === "N5,N4,N3,N2,N1", "japonês: N5 a N1");
+ok(DATA.zh.levels.length === 7 && DATA.ko.levels.length === 6, "mandarim: 7 faixas; coreano: 6 níveis");
+for (const l of E.LANGS) {
+  const ids = DATA[l].units.map(u => u.id), inLv = DATA[l].levels.flatMap(L => L.u);
+  ok(new Set(ids).size === ids.length, l + ": ids de portão únicos");
+  ok(inLv.length === ids.length && inLv.every(id => ids.includes(id)), l + ": todo portão pertence a exatamente um nível");
+  ok(DATA[l].units.every(u => u.g.length >= 3 && u.q.length >= 4), l + ": todo portão tem teoria e questões");
+  ok(DATA[l].culture.every(c => c.lv < DATA[l].levels.length && c.b.length > 80), l + ": notas de cultura válidas");
+}
+ok(DATA.shared.length >= 5, "notas comuns aos três idiomas");
+/* itens */
+const caps = { voice: true }, all = E.LANGS.flatMap(l => E.ORDER[l].flatMap(id => E.itemsFor(id, caps)));
+ok(new Set(all.map(i => i.id)).size === all.length, "ids de item únicos (" + all.length + ")");
+ok(all.every(i => i.d >= 1 && i.d <= 3 && i.c > 0 && i.c < 1 && i.dim && i.lv && i.tl), "itens têm d, c, dim, lv e tl");
+for (const it of all) {
+  const o = E.options(it, 1), k = E.answerKey(it);
+  if (it.type === "order") { if (o.length < 2) { ok(false, "frase curta demais: " + it.id); break; } continue; }
+  if (!o.some(x => x.key === k)) { ok(false, "resposta fora das opções: " + it.id); break; }
+  if (new Set(o.map(x => x.key)).size !== o.length) { ok(false, "opções repetidas: " + it.id); break; }
+  if (o.length < 3) { ok(false, "menos de 3 opções: " + it.id); break; }
+}
+ok(all.filter(i => i.type === "gap").every(i => new Set(i.q.o).size === i.q.o.length), "lacunas sem opções repetidas");
+/* rastreamento, desbloqueio e nivelamento */
+const S = { skills: {}, solved: {}, read: {}, start: {}, free: false, pilot: "elo" };
+const M = id => S.skills[id] ? KT.mastery(S.skills[id], "elo") : ((S.start[E.UNITS[id].tl] || 0) > E.LEVEL_OF[id] ? .7 : 0);
+ok(E.unitOpen(S, "ja1", M) && !E.unitOpen(S, "ja2", M), "só o primeiro portão abre no início");
+ok(!E.levelOpen(S, "ja", 1, M), "N4 fechado no início");
+const tr = KT.ensure({ L: .15 }), it = all.find(i => i.skill === "ja1" && i.type === "gap");
+const p0 = KT.predictAll(tr, it, it.c); ok(Object.keys(p0).length === 5 && Object.values(p0).every(p => p > 0 && p < 1), "cinco modelos preveem antes da resposta");
+for (let i = 0; i < 12; i++) KT.updateAll(tr, it, it.c, 1);
+ok(KT.mastery(tr, "elo") > .6, "12 acertos passam de 60% (" + KT.mastery(tr, "elo").toFixed(2) + ")");
+S.skills.ja1 = tr; ok(E.unitOpen(S, "ja2", M), "o segundo portão abre com 60% no primeiro");
+S.start.zh = 2; ok(E.levelOpen(S, "zh", 2, M) && E.unitOpen(S, "zh5", M) && !E.levelOpen(S, "zh", 3, M), "nivelamento abre até o nível de entrada");
+ok(E.prior(S, "zh1", M) === .7, "portões abaixo da entrada começam em 70%");
+for (const l of E.LANGS) ok(E.placementPlan(l).every(p => p.items.length === 3 && p.items.every(i => i.type === "gap")), l + ": nivelamento com 3 lacunas por nível");
+const plan = E.sessionPlan(S, "ja", M, .85, caps, 4);
+ok(plan.focus === "ja2" && plan.steps[0].k === "cards" && plan.steps.some(s => s.k === "items" && s.items.some(i => i.skill === "ja1")) && plan.steps[plan.steps.length - 1].k === "close", "sessão guiada: revisão, intercalação com portão antigo e fecho");
+/* learning analytics sobre um log sintético */
+const log = []; let t = Date.now() - 3 * 864e5; const tr2 = KT.ensure({ L: .15 });
+for (let i = 0; i < 40; i++) { const y = Math.random() < .3 + i * .015 ? 1 : 0, preds = KT.predictAll(tr2, it, it.c), b = KT.mastery(tr2, "elo"); KT.updateAll(tr2, it, it.c, y); log.push({ ts: t += 6e4, item: it.id, skill: "ja1", tl: "ja", dim: "grammar", ok: y, counted: 1, preds, rt: 4000, before: b, after: KT.mastery(tr2, "elo"), conf: 1 + i % 3 }); }
+const sm = LA.summary(log, "ja"); ok(sm.n === 40 && sm.rt === 4000 && sm.minutes >= 2, "resumo descritivo");
+ok(LA.learningCurve(log, "ja").length === 12 && LA.learningCurve(log, "ja")[0].n === 1, "curva de aprendizagem por oportunidade");
+const ms = LA.modelScores(log, "ja"); ok(ms.length === 5 && ms.every(m => m.brier >= 0 && m.brier <= 1 && m.logloss > 0), "métricas dos cinco modelos");
+ok(LA.calibration(log, "elo", "ja").reduce((a, b) => a + b.n, 0) === 40, "calibração cobre todas as respostas");
+ok(LA.confidence(log, "ja").reduce((a, b) => a + b.n, 0) === 40, "confiança declarada");
+ok(LA.gain(log, "ja", () => .5)[0].before != null, "ganho desde o início");
+ok(LA.advise({ due: 3, skills: LA.bySkill(log, "ja"), now: Date.now(), name: x => x, mastery: () => .3, focus: "ja1" }).length >= 2, "recomendações");
+/* tutor: validação das questões geradas */
+ok(TUTOR.parseItems('texto [{"q":"Eu: わたし（　）がくせい です。","o":["は","を","に","で"],"e":"tópico"}] fim').length === 1, "questão gerada válida é aceita");
+ok(TUTOR.parseItems('[{"q":"sem lacuna","o":["a","b","c","d"]},{"q":"x（　）","o":["a","a","c","d"]}]').length === 0, "questões sem lacuna ou com opções repetidas são recusadas");
+ok(TUTOR.SYS.hint("ja", { level: "JLPT N5", weakest: [], strongest: [] }, { q: "q", opts: "a|b" }).includes("sem revelar"), "a pista não revela a resposta");
+console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
+process.exit(fail ? 1 : 0);
