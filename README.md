@@ -185,7 +185,7 @@ O que continua limitado: os níveis acima do inicial têm um portão cada (de 19
 
 - **Vocabulário em todos os níveis** (`src/data_vocab.js`): 16 palavras por nível acima do inicial (304 palavras novas), com leitura e sentido. Entram nos portões do nível como exercícios de leitura, de escolha da palavra e de escuta, e nos cartões de revisão espaçada quando o nível abre.
 - **Tagalo no roteiro de 12 semanas.**
-- **Totais**: 45 portões, 458 questões autorais e 3.467 exercícios nos portões, mais 1.535 questões de alfabetização.
+- **Totais**: 45 portões, 458 questões autorais e 3.371 exercícios nos portões, mais 1.535 questões de alfabetização.
 
 ## Revisão por especialistas
 
