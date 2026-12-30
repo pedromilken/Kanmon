@@ -9,7 +9,7 @@
     decks: [
       { id: "deva", t: "Devanágari", c: DEVANAGARI.concat([["ळ", "ḷa", "consoante retroflexa: l com a língua para trás"]]) },
       { id: "voc", t: "Primeiras palavras", word: true, c: [["नमस्कार", "olá", "namaskar"], ["धन्यवाद", "obrigado", "dhanyavad"], ["हो", "sim", "ho"], ["नाही", "não", "nahi"], ["घर", "casa", "ghar"], ["पाणी", "água", "pani"], ["भाकरी", "pão", "bhakri"], ["मित्र", "amigo", "mitra"], ["काम", "trabalho", "kam"], ["शाळा", "escola", "shala"], ["आज", "hoje", "aj"], ["उद्या", "amanhã", "udya"], ["काल", "ontem", "kal"], ["रस्ता", "rua", "rasta"], ["पैसा", "dinheiro", "paisa"], ["वेळ", "tempo", "vel"], ["मूल", "criança", "mul"], ["स्त्री", "mulher", "stri"], ["पुरुष", "homem", "purush"], ["शहर", "cidade", "shahar"], ["पुस्तक", "livro", "pustak"], ["गाडी", "carro", "gadi"], ["पण", "mas", "pan"], ["खूप", "muito", "khup"]] },
-      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["न्याहारी", "café da manhã", "nyahari"], ["जेवण", "refeição", "jevan"], ["दुकान", "loja", "dukan"], ["तिकीट", "passagem", "tikit"], ["प्रवास", "viagem", "pravas"], ["सुट्टी", "folga, férias", "sutti"], ["स्वयंपाकघर", "cozinha", "svayampakghar"], ["बाजार", "mercado", "bajar"], ["डावीकडे", "à esquerda", "davikade"], ["उजवीकडे", "à direita", "ujvikade"], ["जवळ", "perto", "javal"], ["लांब", "longe", "lamb"]] },
+      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["नाश्ता", "café da manhã", "nashta"], ["जेवण", "refeição", "jevan"], ["दुकान", "loja", "dukan"], ["तिकीट", "passagem", "tikit"], ["प्रवास", "viagem", "pravas"], ["सुट्टी", "folga, férias", "sutti"], ["स्वयंपाकघर", "cozinha", "svayampakghar"], ["बाजार", "mercado", "bajar"], ["डावीकडे", "à esquerda", "davikade"], ["उजवीकडे", "à direita", "ujvikade"], ["जवळ", "perto", "javal"], ["लांब", "longe", "lamb"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["विकास", "desenvolvimento", "vikas"], ["कंपनी", "empresa", "kampani"], ["पगार", "salário", "pagar"], ["सल्ला", "conselho", "salla"], ["यश", "sucesso", "yash"], ["अपयश", "fracasso", "apayash"], ["प्रयत्न", "tentativa, esforço", "prayatna"], ["कदाचित", "talvez", "kadachit"], ["अजून", "ainda", "ajun"], ["वातावरण", "ambiente", "vatavaran"], ["आवश्यक", "necessário", "avashyak"], ["कठीण", "difícil", "kathin"]] }
     ],
     units: [
@@ -28,8 +28,8 @@
         o("Meu nome é Ana.", ["माझे", "नाव", "अना", "आहे"])
       ] },
       { id: "mr2", t: "Lugar e posse", sub: "Posposições presas à palavra, चा, ची, चे", g: [
-        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para).", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak teblavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
-        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro).", ex: [["रामचा भाऊ", "o irmão de Ram", "Ramcha bhau"], ["रामची बहीण", "a irmã de Ram", "Ramchi bahin"], ["रामचे घर", "a casa de Ram", "Ramche ghar"]] },
+        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para). Antes dela, a palavra pode mudar de forma: घर, घरात; टेबल, टेबलावर.", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak teblavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
+        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro). Se o possuído está no plural ou leva posposição, a forma muda (por exemplo, च्या).", ex: [["रामचा भाऊ", "o irmão de Ram", "Ramcha bhau"], ["रामची बहीण", "a irmã de Ram", "Ramchi bahin"], ["रामचे घर", "a casa de Ram", "Ramche ghar"]] },
         { t: "Plural", b: "मुलगा, मुलगे (meninos); मुलगी, मुली (meninas).", ex: [["दोन मुली", "duas meninas", "don muli"]] }
       ], q: [
         m("Em casa: （　）", ["घरात", "घरावर", "घरचा", "घरला"]),
@@ -57,7 +57,7 @@
       ] },
       { id: "mr4", t: "A2: agora, passado e futuro", sub: "Contínuo, passado com concordância e futuro", g: [
         { t: "Ação em curso", b: "Verbo em -त + आहे.", ex: [["मी वाचत आहे.", "Estou lendo.", "Mi vachat ahe."]] },
-        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, concorda com o objeto.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
+        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, concorda com o objeto; se o objeto leva -ला, o verbo fica no neutro singular.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
         { t: "Futuro", b: "मी जाईन, तो जाईल.", ex: [["मी उद्या जाईन.", "Irei amanhã.", "Mi udya jain."]] }
       ], q: [
         m("Estou lendo: मी वाचत （　）.", ["आहे", "आहात", "होते", "जाईन"]),

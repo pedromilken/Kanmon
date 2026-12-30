@@ -44,7 +44,7 @@
       ] },
       { id: "pa3", t: "Presente habitual e perguntas", sub: "-ਦਾ e -ਦੀ, ਨਹੀਂ, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais ਹੋਣਾ.", ex: [["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।", "Falo punjabi (homem).", "Main Panjabi bolda han."], ["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।", "Falo punjabi (mulher).", "Main Panjabi boldi han."]] },
-        { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
+        { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo, e o auxiliar costuma cair: ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
         { t: "Gostar", b: "Quem gosta vai na forma ਮੈਨੂੰ.", ex: [["ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।", "Gosto de chá.", "Mainu chah pasand hai."]] }
       ], q: [
         m("Falo punjabi (homem): ਮੈਂ ਪੰਜਾਬੀ （　） ਹਾਂ।", ["ਬੋਲਦਾ", "ਬੋਲਦੀ", "ਬੋਲਦੇ", "ਬੋਲਣਾ"]),
@@ -58,7 +58,7 @@
       ] },
       { id: "pa4", t: "A2: agora, passado e futuro", sub: "ਰਿਹਾ ਹੈ, passado e futuro", g: [
         { t: "Ação em curso", b: "Radical + ਰਿਹਾ, ਰਹੀ ou ਰਹੇ, mais ਹੋਣਾ.", ex: [["ਮੈਂ ਪੜ੍ਹ ਰਿਹਾ ਹਾਂ।", "Estou lendo (homem).", "Main parh riha han."]] },
-        { t: "Passado", b: "Com verbo transitivo, o verbo concorda com o objeto: ਕਿਤਾਬ é feminino, daí ਪੜ੍ਹੀ. Com intransitivo, concorda com o sujeito.", ex: [["ਮੈਂ ਕਿਤਾਬ ਪੜ੍ਹੀ।", "Li o livro.", "Main kitab parhi."], ["ਮੈਂ ਗਿਆ। ਮੈਂ ਗਈ।", "Fui (homem). Fui (mulher).", "Main gia. Main gai."]] },
+        { t: "Passado", b: "Com verbo transitivo, o verbo concorda com o objeto: ਕਿਤਾਬ é feminino, daí ਪੜ੍ਹੀ. Com intransitivo, concorda com o sujeito. Na terceira pessoa, o sujeito do transitivo leva ਨੇ: ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ (ele leu o livro); com ਮੈਂ, não.", ex: [["ਮੈਂ ਕਿਤਾਬ ਪੜ੍ਹੀ।", "Li o livro.", "Main kitab parhi."], ["ਮੈਂ ਗਿਆ। ਮੈਂ ਗਈ।", "Fui (homem). Fui (mulher).", "Main gia. Main gai."]] },
         { t: "Futuro", b: "ਮੈਂ ਜਾਵਾਂਗਾ (homem), ਜਾਵਾਂਗੀ (mulher); ਉਹ ਜਾਵੇਗਾ, ਜਾਵੇਗੀ.", ex: [["ਮੈਂ ਕੱਲ੍ਹ ਜਾਵਾਂਗਾ।", "Irei amanhã.", "Main kallh javanga."]] }
       ], q: [
         m("Estou lendo (homem): ਮੈਂ ਪੜ੍ਹ （　） ਹਾਂ।", ["ਰਿਹਾ", "ਰਹੀ", "ਰਹੇ", "ਰਹਿੰਦਾ"]),

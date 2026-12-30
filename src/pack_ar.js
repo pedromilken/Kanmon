@@ -8,14 +8,14 @@
     alphaIntro: "O árabe se escreve da direita para a esquerda, com 28 letras, todas consoantes ou vogais longas. As letras se ligam e mudam de forma conforme a posição na palavra, e as vogais curtas em geral não são escritas. Aqui você aprende a forma isolada e o nome de cada letra. O conteúdo é de árabe padrão, o da escrita e dos noticiários; a fala do dia a dia muda de país para país.",
     decks: [
       { id: "abj", t: "Alfabeto árabe", c: [["ا", "alif", "vogal: a longo; apoio da hamza"], ["ب", "ba", "consoante: b"], ["ت", "ta", "consoante: t"], ["ث", "tha", "consoante: th do inglês think"], ["ج", "jim", "consoante: j"], ["ح", "ḥa", "consoante: h forte, do fundo da garganta"], ["خ", "kha", "consoante: rr de carro"], ["د", "dal", "consoante: d"], ["ذ", "dhal", "consoante: th do inglês this"], ["ر", "ra", "consoante: r vibrante"], ["ز", "zay", "consoante: z"], ["س", "sin", "consoante: s"], ["ش", "shin", "consoante: x de xícara"], ["ص", "ṣad", "consoante: s enfático"], ["ض", "ḍad", "consoante: d enfático"], ["ط", "ṭa", "consoante: t enfático"], ["ظ", "ẓa", "consoante: z enfático"], ["ع", "ayn", "consoante: aperto no fundo da garganta"], ["غ", "ghayn", "consoante: r gutural"], ["ف", "fa", "consoante: f"], ["ق", "qaf", "consoante: k feito no fundo da garganta"], ["ك", "kaf", "consoante: k"], ["ل", "lam", "consoante: l"], ["م", "mim", "consoante: m"], ["ن", "nun", "consoante: n"], ["ه", "ha", "consoante: h suave"], ["و", "waw", "consoante: w; também u longo"], ["ي", "ya", "consoante: y; também i longo"]] },
-      { id: "voc", t: "Primeiras palavras", word: true, c: [["مرحبا", "olá", "marhaba"], ["شكرا", "obrigado", "shukran"], ["نعم", "sim", "naam"], ["لا", "não", "la"], ["بيت", "casa", "bayt"], ["ماء", "água", "ma"], ["خبز", "pão", "khubz"], ["صديق", "amigo", "sadiq"], ["عمل", "trabalho", "amal"], ["مدرسة", "escola", "madrasa"], ["اليوم", "hoje", "al-yawm"], ["غدا", "amanhã", "ghadan"], ["أمس", "ontem", "ams"], ["شارع", "rua", "shari"], ["مال", "dinheiro", "mal"], ["وقت", "tempo", "waqt"], ["طفل", "criança", "tifl"], ["امرأة", "mulher", "imraa"], ["رجل", "homem", "rajul"], ["مدينة", "cidade", "madina"], ["كتاب", "livro", "kitab"], ["سيارة", "carro", "sayyara"], ["لكن", "mas", "lakin"], ["جدا", "muito", "jiddan"]] },
+      { id: "voc", t: "Primeiras palavras", word: true, c: [["مرحبًا", "olá", "marhaba"], ["شكرًا", "obrigado", "shukran"], ["نعم", "sim", "naam"], ["لا", "não", "la"], ["بيت", "casa", "bayt"], ["ماء", "água", "ma"], ["خبز", "pão", "khubz"], ["صديق", "amigo", "sadiq"], ["عمل", "trabalho", "amal"], ["مدرسة", "escola", "madrasa"], ["اليوم", "hoje", "al-yawm"], ["غدًا", "amanhã", "ghadan"], ["أمس", "ontem", "ams"], ["شارع", "rua", "shari"], ["مال", "dinheiro", "mal"], ["وقت", "tempo", "waqt"], ["طفل", "criança", "tifl"], ["امرأة", "mulher", "imraa"], ["رجل", "homem", "rajul"], ["مدينة", "cidade", "madina"], ["كتاب", "livro", "kitab"], ["سيارة", "carro", "sayyara"], ["لكن", "mas", "lakin"], ["جدًّا", "muito", "jiddan"]] },
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["فطور", "café da manhã", "futur"], ["طعام", "comida", "taam"], ["متجر", "loja", "matjar"], ["تذكرة", "passagem, ingresso", "tadhkira"], ["رحلة", "viagem", "rihla"], ["عطلة", "férias", "utla"], ["مطبخ", "cozinha", "matbakh"], ["سوق", "mercado", "suq"], ["يسار", "esquerda", "yasar"], ["يمين", "direita", "yamin"], ["قريب", "perto", "qarib"], ["بعيد", "longe", "baid"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["تطور", "desenvolvimento", "tatawwur"], ["شركة", "empresa", "sharika"], ["راتب", "salário", "ratib"], ["نصيحة", "conselho", "nasiha"], ["نجاح", "sucesso", "najah"], ["فشل", "fracasso", "fashal"], ["محاولة", "tentativa", "muhawala"], ["ربما", "talvez", "rubbama"], ["ما زال", "ainda", "ma zala"], ["بيئة", "ambiente", "bia"], ["ضروري", "necessário", "daruri"], ["صعب", "difícil", "saab"]] }
     ],
     units: [
       { id: "ar1", t: "Cumprimentos e frases sem verbo", sub: "Saudações, pronomes, ausência de ser, gênero", g: [
         { t: "Cumprimentos e apresentação", b: "السلام عليكم é o cumprimento mais comum; responde-se وعليكم السلام.", ex: [["السلام عليكم! كيف حالك؟", "Olá! Como vai você?", "As-salamu alaykum! Kayfa haluk?"], ["اسمي آنا.", "Meu nome é Ana.", "Ismi Ana."]] },
-        { t: "Sem verbo ser no presente", b: "Basta pôr lado a lado. أنا (eu), أنتَ (você, homem), أنتِ (você, mulher), هو (ele), هي (ela), نحن (nós).", ex: [["أنا طالب.", "Sou estudante (homem).", "Ana talib."], ["هو معلم.", "Ele é professor.", "Huwa muallim."]] },
+        { t: "Sem verbo ser no presente", b: "Basta pôr lado a lado. أنا (eu), أنتَ (você, homem), أنتِ (você, mulher), هو (ele), هي (ela), نحن (nós). No plural: أنتم (vocês), هم (eles), هنّ (elas); há ainda formas de dual.", ex: [["أنا طالب.", "Sou estudante (homem).", "Ana talib."], ["هو معلم.", "Ele é professor.", "Huwa muallim."]] },
         { t: "Gênero", b: "O feminino costuma terminar em ة. Os demonstrativos concordam: هذا (este), هذه (esta).", ex: [["أنا طالبة.", "Sou estudante (mulher).", "Ana taliba."], ["هذا كتاب. هذه سيارة.", "Isto é um livro. Isto é um carro.", "Hadha kitab. Hadhihi sayyara."]] }
       ], q: [
         m("Sou estudante (homem): أنا （　）.", ["طالب", "طالبة", "طلاب", "الطالبة"]),
@@ -30,7 +30,7 @@
       ] },
       { id: "ar2", t: "Artigo, posse e lugar", sub: "ال, sufixos de posse, construção de posse, في، على، من، إلى", g: [
         { t: "Artigo definido", b: "ال vai preso ao início da palavra. Não existe artigo indefinido.", ex: [["كتاب، الكتاب", "um livro, o livro", "kitab, al-kitab"]] },
-        { t: "Posse", b: "Sufixos: ـي (meu), ـكَ (teu), ـه (dele), ـها (dela). Entre dois nomes, basta pôr o dono depois. Ter se diz com عند.", ex: [["كتابي", "meu livro", "kitabi"], ["بيت المعلم", "a casa do professor", "bayt al-muallim"], ["عندي سيارة.", "Tenho um carro.", "Indi sayyara."]] },
+        { t: "Posse", b: "Sufixos: ـي (meu), ـكَ (teu), ـه (dele), ـها (dela). Entre dois nomes, basta pôr o dono depois, e o primeiro fica sem ال: بيت المعلم (a casa do professor). Ter se diz com عند.", ex: [["كتابي", "meu livro", "kitabi"], ["بيت المعلم", "a casa do professor", "bayt al-muallim"], ["عندي سيارة.", "Tenho um carro.", "Indi sayyara."]] },
         { t: "Lugar", b: "في (em), على (sobre), من (de), إلى (para).", ex: [["أنا في البيت.", "Estou em casa.", "Ana fi al-bayt."], ["الكتاب على الطاولة.", "O livro está sobre a mesa.", "Al-kitab ala at-tawila."]] }
       ], q: [
         m("O livro:", ["الكتاب", "كتاب", "كتابي", "كتابه"]),
@@ -44,7 +44,7 @@
         o("A casa do professor.", ["بيت", "المعلم"])
       ] },
       { id: "ar3", t: "Presente e perguntas", sub: "Conjugação por prefixo, لا, palavras interrogativas, gostar", g: [
-        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-arabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
+        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos). No feminino e no plural entram também sufixos: تدرسين (você, mulher), يدرسون (eles).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-arabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
         { t: "Negação e perguntas", b: "لا nega o presente. هل abre a pergunta de sim ou não. من (quem), ماذا (o quê), أين (onde), متى (quando), لماذا (por quê).", ex: [["لا أفهم.", "Não entendo.", "La afham."], ["أين تسكن؟", "Onde você mora?", "Ayna taskun?"]] },
         { t: "Gostar", b: "أحب: eu gosto de, eu amo.", ex: [["أحب الشاي.", "Gosto de chá.", "Uhibb ash-shay."]] }
       ], q: [
@@ -60,20 +60,20 @@
       ] },
       { id: "ar4", t: "A2: passado e futuro", sub: "Passado por sufixo, لم, سـ e سوف", g: [
         { t: "Passado", b: "A pessoa aparece no sufixo: درستُ (estudei), درستَ (você estudou), درسَ (ele estudou), درسَتْ (ela estudou), درسنا (estudamos).", ex: [["درست العربية.", "Estudei árabe.", "Darastu al-arabiyya."], ["ذهبت إلى المدرسة.", "Fui à escola.", "Dhahabtu ila al-madrasa."]] },
-        { t: "Negar o passado", b: "لم seguido do verbo na forma do presente.", ex: [["لم أذهب.", "Não fui.", "Lam adhhab."]] },
-        { t: "Futuro", b: "سـ preso ao verbo, ou سوف antes dele.", ex: [["سأذهب غدا.", "Irei amanhã.", "Sa-adhhab ghadan."]] }
+        { t: "Negar o passado", b: "لم seguido do verbo na forma do presente, no modo jussivo, que na escrita sem vogais quase sempre fica igual.", ex: [["لم أذهب.", "Não fui.", "Lam adhhab."]] },
+        { t: "Futuro", b: "سـ preso ao verbo, ou سوف antes dele.", ex: [["سأذهب غدًا.", "Irei amanhã.", "Sa-adhhab ghadan."]] }
       ], q: [
         m("Estudamos (passado):", ["درسنا", "ندرس", "درست", "يدرس"]),
         m("Fui à escola: （　） إلى المدرسة.", ["ذهبت", "أذهب", "سأذهب", "يذهب"]),
         m("Não fui: （　） أذهب.", ["لم", "لا", "هل", "سوف"]),
-        m("Irei amanhã: （　） غدا.", ["سأذهب", "ذهبت", "لم أذهب", "يذهب"]),
+        m("Irei amanhã: （　） غدًا.", ["سأذهب", "ذهبت", "لم أذهب", "يذهب"]),
         m("A palavra que, antes do verbo, indica futuro:", ["سوف", "لم", "هل", "في"]),
-        m("Ontem:", ["أمس", "غدا", "اليوم", "الآن"]),
-        o("Irei amanhã.", ["سأذهب", "غدا"]),
+        m("Ontem:", ["أمس", "غدًا", "اليوم", "الآن"]),
+        o("Irei amanhã.", ["سأذهب", "غدًا"]),
         o("Fui à escola.", ["ذهبت", "إلى", "المدرسة"])
       ] },
       { id: "ar5", t: "B1: querer, dever, poder e condição", sub: "أن, يجب, أستطيع, لن, إذا, conectores", g: [
-        { t: "Querer, dever e poder", b: "O segundo verbo vem depois de أن: أريد أن (quero), يجب أن (é preciso), أستطيع أن (consigo).", ex: [["أريد أن أذهب.", "Quero ir.", "Urid an adhhab."], ["يجب أن أذهب.", "Preciso ir.", "Yajib an adhhab."]] },
+        { t: "Querer, dever e poder", b: "O segundo verbo vem depois de أن: أريد أن (quero), يجب أن (é preciso), أستطيع أن (consigo). Depois de أن, o verbo vai para o subjuntivo.", ex: [["أريد أن أذهب.", "Quero ir.", "Urid an adhhab."], ["يجب أن أذهب.", "Preciso ir.", "Yajib an adhhab."]] },
         { t: "Negar o futuro", b: "لن antes do verbo.", ex: [["لن أذهب.", "Não irei.", "Lan adhhab."]] },
         { t: "Condição e conectores", b: "إذا (se), لأن (porque), لكن (mas), لذلك (por isso).", ex: [["إذا أمطرت، لن أذهب.", "Se chover, não irei.", "Idha amtarat, lan adhhab."]] }
       ], q: [

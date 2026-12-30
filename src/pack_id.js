@@ -18,7 +18,7 @@
     units: [
       { id: "id1", t: "Cumprimentos e frases sem verbo", sub: "Saudações por hora do dia, ausência de ser, pronomes", g: [
         { t: "Cumprimentos", b: "Selamat pagi (manhã), siang (meio do dia), sore (tarde), malam (noite).", ex: [["Selamat pagi! Apa kabar?", "Bom dia! Como vai?"], ["Baik, terima kasih.", "Bem, obrigado."]] },
-        { t: "Sem verbo ser", b: "Basta pôr lado a lado. Não há artigo, gênero nem conjugação. ini (isto), itu (aquilo).", ex: [["Saya mahasiswa.", "Sou estudante universitário."], ["Ini buku.", "Isto é um livro."]] },
+        { t: "Sem verbo ser", b: "Basta pôr lado a lado. Não há artigo, gênero nem conjugação. ini (isto), itu (aquilo). Na escrita formal, adalah pode ligar dois nomes: Ini adalah buku.", ex: [["Saya mahasiswa.", "Sou estudante universitário."], ["Ini buku.", "Isto é um livro."]] },
         { t: "Pronomes", b: "saya (eu, formal), aku (eu, íntimo), Anda (o senhor), kamu (você), dia (ele, ela), kami (nós, sem você), kita (nós, com você), mereka (eles).", ex: [["Nama saya Ana.", "Meu nome é Ana."]] }
       ], q: [
         m("Bom dia (de manhã):", ["Selamat pagi", "Selamat malam", "Selamat sore", "Selamat siang"]),
@@ -31,7 +31,7 @@
         o("Meu nome é Ana.", ["Nama", "saya", "Ana"])
       ] },
       { id: "id2", t: "Negação, posse e lugar", sub: "tidak e bukan, ada e punya, ordem das palavras, di, ke, dari", g: [
-        { t: "Duas negações", b: "tidak nega verbos e adjetivos; bukan nega substantivos.", ex: [["Saya tidak tahu.", "Não sei."], ["Saya bukan guru.", "Não sou professor."]] },
+        { t: "Duas negações", b: "tidak nega verbos e adjetivos; bukan nega substantivos e também corrige: bukan X, melainkan Y (não X, e sim Y).", ex: [["Saya tidak tahu.", "Não sei."], ["Saya bukan guru.", "Não sou professor."]] },
         { t: "Posse e adjetivo", b: "O dono e o adjetivo vêm depois do substantivo. punya é ter; ada é haver.", ex: [["rumah saya", "minha casa"], ["rumah besar", "casa grande"], ["Saya punya mobil.", "Tenho um carro."]] },
         { t: "Lugar", b: "di (em), ke (para), dari (de).", ex: [["Saya di rumah.", "Estou em casa."], ["Saya pergi ke sekolah.", "Vou à escola."]] }
       ], q: [
@@ -46,7 +46,7 @@
         o("Vou à escola.", ["Saya", "pergi", "ke", "sekolah"])
       ] },
       { id: "id3", t: "Verbos e perguntas", sub: "Prefixo me-, palavras interrogativas, gostar", g: [
-        { t: "Verbos", b: "O verbo não muda com a pessoa. Muitos verbos ativos levam me-: membaca (ler), menulis (escrever).", ex: [["Saya berbicara bahasa Indonesia.", "Falo indonésio."], ["Dia membaca buku.", "Ele lê um livro."]] },
+        { t: "Verbos", b: "O verbo não muda com a pessoa. Muitos verbos ativos levam me-, que muda conforme o início da raiz: baca, membaca (ler); tulis, menulis (escrever); kirim, mengirim (enviar).", ex: [["Saya berbicara bahasa Indonesia.", "Falo indonésio."], ["Dia membaca buku.", "Ele lê um livro."]] },
         { t: "Perguntas", b: "apa (o quê), siapa (quem), di mana (onde), kapan (quando), mengapa (por quê), bagaimana (como).", ex: [["Anda tinggal di mana?", "Onde o senhor mora?"], ["Siapa nama Anda?", "Qual é o seu nome?"]] },
         { t: "Gostar e entender", b: "suka (gostar), mengerti (entender).", ex: [["Saya suka teh.", "Gosto de chá."], ["Saya tidak mengerti.", "Não entendo."]] }
       ], q: [
@@ -77,7 +77,7 @@
       { id: "id5", t: "B1: poder, dever, condição e passiva", sub: "bisa, harus, kalau, di-, yang", g: [
         { t: "Poder, dever e querer", b: "bisa (poder), harus (ter de), mau ou ingin (querer).", ex: [["Saya bisa datang.", "Posso vir."], ["Saya harus pergi.", "Tenho de ir."]] },
         { t: "Condição e conectores", b: "kalau (se), karena (porque), tetapi (mas), jadi (por isso).", ex: [["Kalau hujan, saya tidak pergi.", "Se chover, não vou."]] },
-        { t: "Passiva e oração relativa", b: "di- forma a passiva, muito usada. yang liga a oração relativa.", ex: [["Buku itu dibaca oleh Ana.", "Aquele livro é lido por Ana."], ["orang yang tinggal di sini", "a pessoa que mora aqui"]] }
+        { t: "Passiva e oração relativa", b: "di- forma a passiva, muito usada. Com eu ou você como agente, não se usa di-: buku itu saya baca (esse livro, eu li). yang liga a oração relativa.", ex: [["Buku itu dibaca oleh Ana.", "Aquele livro é lido por Ana."], ["orang yang tinggal di sini", "a pessoa que mora aqui"]] }
       ], q: [
         m("Posso vir: Saya （　） datang.", ["bisa", "harus", "kalau", "karena"]),
         m("Tenho de ir: Saya （　） pergi.", ["harus", "bisa", "mau", "sudah"]),

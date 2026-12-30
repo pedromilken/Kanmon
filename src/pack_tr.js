@@ -18,7 +18,7 @@
     units: [
       { id: "tr1", t: "Cumprimentos e o verbo ser como sufixo", sub: "Saudações, sufixos de pessoa, plural", g: [
         { t: "Cumprimentos e apresentação", b: "Merhaba serve a qualquer hora. Nasılsınız? é formal; Nasılsın? é entre amigos.", ex: [["Merhaba! Nasılsınız?", "Olá! Como vai o senhor?"], ["Benim adım Ana.", "Meu nome é Ana."]] },
-        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz.", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
+        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz. O y só entra depois de vogal; depois de consoante, vai só -im: öğretmenim (sou professor).", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
         { t: "Plural", b: "-ler depois de e, i, ö, ü; -lar depois de a, ı, o, u. Não há gênero nem artigo definido.", ex: [["evler, kitaplar", "casas, livros"]] }
       ], q: [
         m("Eu sou estudante: Ben （　）.", ["öğrenciyim", "öğrencisin", "öğrenci", "öğrenciyiz"]),
@@ -32,7 +32,7 @@
       ] },
       { id: "tr2", t: "Lugar, posse e negação", sub: "-de e -da, var e yok, sufixos de posse, değil, mi", g: [
         { t: "Lugar", b: "-de ou -da (e -te, -ta depois de consoante surda) indica onde.", ex: [["Ben evdeyim.", "Estou em casa."], ["Kitap masada.", "O livro está na mesa."]] },
-        { t: "Posse, ter e não ter", b: "A posse é um sufixo: evim (minha casa), evin (tua casa), evi (casa dele). Ter se diz com var; não ter, com yok.", ex: [["Arabam var.", "Tenho carro."], ["Param yok.", "Não tenho dinheiro."]] },
+        { t: "Posse, ter e não ter", b: "A posse é um sufixo: evim (minha casa), evin (tua casa), evi (casa dele). Esses sufixos seguem a harmonia: kitabım (meu livro), okulum (minha escola). Ter se diz com var; não ter, com yok.", ex: [["Arabam var.", "Tenho carro."], ["Param yok.", "Não tenho dinheiro."]] },
         { t: "Negação e pergunta", b: "değil nega nomes e adjetivos. A partícula mi faz a pergunta de sim ou não e segue a harmonia: mi, mı, mu, mü.", ex: [["Öğrenci değilim.", "Não sou estudante."], ["Öğrenci misin?", "Você é estudante?"]] }
       ], q: [
         m("Estou em casa: Ben （　）.", ["evdeyim", "evim", "evler", "eve"]),
@@ -47,7 +47,7 @@
       ] },
       { id: "tr3", t: "Presente e casos", sub: "-iyor, negação, acusativo, dativo, perguntas", g: [
         { t: "Presente com -iyor", b: "geliyorum (venho), geliyorsun, geliyor, geliyoruz. O verbo fica no fim da frase. A negação entra antes: gelmiyorum.", ex: [["Türkçe konuşuyorum.", "Falo turco."], ["Anlamıyorum.", "Não entendo."]] },
-        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan).", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
+        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan). As vogais seguem a harmonia (-ı, -u, -ü; -a; -dan), e p, ç, t, k finais se abrandam antes de vogal: kitap, kitabı.", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
         { t: "Perguntas", b: "kim (quem), ne (o quê), nerede (onde), ne zaman (quando), neden (por quê).", ex: [["Nerede oturuyorsunuz?", "Onde o senhor mora?"], ["Çayı seviyorum.", "Gosto de chá."]] }
       ], q: [
         m("Falo turco: Türkçe （　）.", ["konuşuyorum", "konuşuyorsun", "konuşuyor", "konuşmak"]),
@@ -61,7 +61,7 @@
         o("Gosto de chá.", ["Çayı", "seviyorum"])
       ] },
       { id: "tr4", t: "A2: passado e futuro", sub: "-di, -ecek, -miş", g: [
-        { t: "Passado visto", b: "-di, com harmonia: geldim (vim), gittin (você foi), okudu (ele leu).", ex: [["Dün okula gittim.", "Ontem fui à escola."]] },
+        { t: "Passado visto", b: "-di, com harmonia, e -ti depois de consoante surda: geldim (vim), gittin (você foi), okudu (ele leu).", ex: [["Dün okula gittim.", "Ontem fui à escola."]] },
         { t: "Futuro", b: "-ecek ou -acak: geleceğim (virei), gidecek (ele irá).", ex: [["Yarın geleceğim.", "Virei amanhã."]] },
         { t: "Passado ouvido", b: "-miş indica o que a pessoa não presenciou: soube por outros ou deduziu.", ex: [["Ali gelmiş.", "Parece que Ali veio."]] }
       ], q: [
@@ -75,7 +75,7 @@
         o("Virei amanhã.", ["Yarın", "geleceğim"])
       ] },
       { id: "tr5", t: "B1: poder, dever e condição", sub: "-ebil, -meli, -se, conectores", g: [
-        { t: "Poder", b: "-ebil ou -abil, mais o presente amplo: gelebilirim (posso vir).", ex: [["Yarın gelebilirim.", "Posso vir amanhã."]] },
+        { t: "Poder", b: "-ebil ou -abil, mais o presente amplo: gelebilirim (posso vir). A negação tem forma própria, -eme ou -ama: gelemem (não posso vir).", ex: [["Yarın gelebilirim.", "Posso vir amanhã."]] },
         { t: "Dever", b: "-meli ou -malı: gitmeliyim (devo ir). Também se usa lazım: Gitmem lazım.", ex: [["Şimdi gitmeliyim.", "Preciso ir agora."]] },
         { t: "Condição e conectores", b: "-se ou -sa marca o se. çünkü (porque), ama (mas), bu yüzden (por isso).", ex: [["Yağmur yağarsa gitmeyeceğim.", "Se chover, não irei."]] }
       ], q: [

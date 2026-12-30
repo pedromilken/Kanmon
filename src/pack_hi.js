@@ -37,9 +37,9 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Meu nome é Ana.", ["मेरा", "नाम", "अना", "है"])
       ] },
       { id: "hi2", t: "Gênero, plural e posposições", sub: "Masculino e feminino, plural, में, पर, का", g: [
-        { t: "Gênero e plural", b: "Masculino em -ा faz plural em -े: लड़का, लड़के. Feminino em -ी faz plural em -ियाँ: लड़की, लड़कियाँ. O adjetivo concorda.", ex: [["अच्छा लड़का, अच्छी लड़की", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
+        { t: "Gênero e plural", b: "Masculino em -ा faz plural em -े: लड़का, लड़के. Feminino em -ी faz plural em -ियाँ: लड़की, लड़कियाँ. O adjetivo concorda. Alguns masculinos em -ा não mudam: पिता (pai), राजा (rei).", ex: [["अच्छा लड़का, अच्छी लड़की", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
         { t: "Posposições", b: "Vêm depois do substantivo: में (em), पर (sobre), से (de, com), को (a, para).", ex: [["किताब मेज़ पर है।", "O livro está sobre a mesa.", "Kitab mez par hai."], ["मैं शहर में रहता हूँ।", "Moro na cidade.", "Main shahar men rahta hun."]] },
-        { t: "Posse com का, की, के", b: "Concorda com a coisa possuída: का (masculino), की (feminino), के (plural).", ex: [["राम का घर", "a casa de Ram", "Ram ka ghar"], ["राम की बहन", "a irmã de Ram", "Ram ki bahan"]] }
+        { t: "Posse com का, की, के", b: "Concorda com a coisa possuída: का (masculino), की (feminino), के (plural, ou masculino seguido de posposição: राम के घर में).", ex: [["राम का घर", "a casa de Ram", "Ram ka ghar"], ["राम की बहन", "a irmã de Ram", "Ram ki bahan"]] }
       ], q: [
         m("Meninos:", ["लड़के", "लड़का", "लड़की", "लड़कियाँ"]),
         m("Meninas:", ["लड़कियाँ", "लड़की", "लड़के", "लड़का"]),
@@ -67,7 +67,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi4", t: "A2: agora, passado e futuro", sub: "रहा है, passado com ने, futuro", g: [
         { t: "Ação em curso", b: "Radical + रहा, रही ou रहे, mais होना.", ex: [["मैं पढ़ रहा हूँ।", "Estou lendo (homem).", "Main parh raha hun."]] },
-        { t: "Passado e a partícula ने", b: "Com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto. Com intransitivo, concorda com o sujeito.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
+        { t: "Passado e a partícula ने", b: "Com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto; se o objeto leva को, o verbo fica no masculino singular. Com intransitivo, concorda com o sujeito.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
         { t: "Futuro", b: "मैं जाऊँगा (homem), जाऊँगी (mulher); वह जाएगा, जाएगी.", ex: [["मैं कल जाऊँगा।", "Irei amanhã.", "Main kal jaunga."]] }
       ], q: [
         m("Estou lendo (homem): मैं पढ़ （　） हूँ।", ["रहा", "रही", "रहे", "रहता"]),

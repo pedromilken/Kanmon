@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 25a903864b, commit 27b7878.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 607f26dcbb, commit 333715e.
 
 ## Resumo
 
@@ -9,9 +9,9 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 25a903864b, commit 27b
 - Linhas de revisão: 4990
 - Testes: 431 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
-- Auditoria por modelos: 2 idiomas com resposta, 28 linhas apontadas, 4 por dois ou mais modelos
+- Auditoria por modelos: 12 idiomas com resposta, 143 linhas apontadas, 5 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 26
+- Correções registradas: 74
 
 ## Estado por idioma
 
@@ -25,17 +25,17 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 25a903864b, commit 27b
 | Espanhol | CEFR A1 até C1 | 7 | 370 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Francês | CEFR A1 até C1 | 7 | 364 | 215 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Alemão | CEFR A1 até C1 | 7 | 369 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
+| Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
+| Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
 | Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, deepseek, gemini, grok, qwen | 9 | 0 | auditado por modelos |
-| Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Indonésio | CEFR A1 até B1 | 5 | 254 | 159 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Vietnamita | CEFR A1 até B1 | 5 | 251 | 157 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Árabe | CEFR A1 até B1 | 5 | 329 | 170 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | deepseek, gemini | 7 | 0 | auditado por modelos |
+| Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | deepseek, gemini | 6 | 0 | auditado por modelos |
+| Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
+| Indonésio | CEFR A1 até B1 | 5 | 254 | 159 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
+| Vietnamita | CEFR A1 até B1 | 5 | 251 | 157 | 0 | 0 | gemini | 5 | 0 | auditado por modelos |
+| Árabe | CEFR A1 até B1 | 5 | 329 | 170 | 0 | 0 | gemini | 9 | 0 | auditado por modelos |
+| Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | chatgpt, deepseek, gemini | 56 | 0 | auditado por modelos |
 | Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | deepseek, gemini | 19 | 0 | auditado por modelos |
 
 ## Erros da auditoria automática
@@ -54,3 +54,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
 | 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
 | 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |
+| 2026-12-30 | 607f26dcbb | 20 | 145 | 8573 | 431 | 0 | 0 | 143 | 0 | 74 |

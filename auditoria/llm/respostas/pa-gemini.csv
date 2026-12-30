@@ -1,0 +1,8 @@
+"id","veredito","correcao","tambem_serve","comentario"
+"pa1.g1","duvida","","","Na conjugação de 'ਹੋਣਾ', 'ਉਹ ਹੈ' (ele/ela é) e 'ਉਹ ਹਨ' (eles são) estão corretos, mas o punjabi também usa 'ਉਹ ਨੇ' muito frequentemente na fala cotidiana em lugar de 'ਹਨ'."
+"pa2.g0","duvida","","","A regra vale para substantivos masculinos em '-ਾ' e femininos em '-ੀ', mas omite o caso oblíquo (quando há posposição depois, como 'ਮੁੰਡੇ -> ਮੁੰਡਿਆਂ ਨੇ' ou 'ਕੁੜੀ -> ਕੁੜੀਆਂ ਨੇ')."
+"pa3.g1","duvida","","","A explicação diz que 'ਨਹੀਂ' vem antes do verbo, o que está certo, mas em frases negativas no presente habitual o auxiliar 'ਹਾਂ/ਹੈ/ਹੋ' costuma ser omitido (como em 'ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ')."
+"pa4.g1","duvida","","","No passado transitivo, o sujeito em punjabi geralmente leva a posposição 'ਨੇ' em 3ª pessoa (ex.: 'ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ'), embora com 'ਮੈਂ' e 'ਤੁਸੀਂ' o 'ਨੇ' não seja usado — detalhe importante para não confundir com o hindi/urdu."
+"deck.voc-B1.ਸਫਲਤਾ","erro","ਸਫ਼ਲਤਾ","saphalta","No punjabi padrão (gurmukhi), a palavra costuma ser escrita com nukta ('ਸਫ਼ਲਤਾ') e pronunciada com som de 'f' ('safalta'), não 'ph'."
+"deck.voc-B1.ਅਸਫਲਤਾ","erro","ਅਸਫ਼ਲਤਾ","asaphalta","Mesmo caso de 'deck.voc-B1.ਸਫਲਤਾ': a forma com nukta 'ਅਸਫ਼ਲਤਾ' reflete a pronúncia padrão 'asafalta'."
+"RESUMO","","","","172 linhas lidas, 6 apontadas, último id lido: cult.pa-c5"

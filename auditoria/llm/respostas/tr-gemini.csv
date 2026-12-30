@@ -1,0 +1,8 @@
+"id","veredito","correcao","tambem_serve","comentario"
+"tr1.g1","duvida","","","No sufixo de 1ª pessoa ('-yim') e 1ª plural ('-yiz'), o 'y' é consoante de ligação usada só quando a palavra termina em vogal; após consoante, usa-se apenas '-im'/'-iz' (com harmonia vocálica)."
+"tr2.g1","duvida","","","Em 'evim', 'evin', 'evi', os sufixos possessivos também seguem harmonia vocálica de 4 vias (-im/-ım/-um/-üm) e consoante de ligação quando a palavra termina em vogal."
+"tr3.g1","duvida","","","A regra de '-i', '-e', '-den' está certa, mas omite as variantes harmônicas ('-ı/-u/-ü', '-a', '-dan/-ten/-tan') e a mutação consonantal ('kitap -> kitabı')."
+"tr4.g0","duvida","","","O sufixo de passado '-di' também muda para '-dı/-du/-dü' e para '-ti/-tı/-tu/-tü' após consoante surda (como em 'gittim')."
+"tr5.g0","duvida","","","O sufixo '-ebil/-abil' também tem uma forma negativa própria e muito diferente ('-eme/-ama', ex.: 'gelemem' = não posso vir)."
+"tr5.g1","duvida","","","Além de 'Gitmem lazım', na fala cotidiana usa-se muito 'lazım' ou 'gerekiyor' ('Gitmem gerekiyor')."
+"RESUMO","","","","152 linhas lidas, 6 apontadas, último id lido: cult.tr-c5"

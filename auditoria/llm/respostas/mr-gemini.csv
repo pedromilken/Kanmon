@@ -1,0 +1,8 @@
+"id","veredito","correcao","tambem_serve","comentario"
+"mr1.g1","duvida","","","No marati falado e em muitos registros neutros, 'मी' e 'तुम्ही' estão certos, mas a explicação omite o plural feminino/neutro de 'ते' (ते/त्या/ती) na 3ª pessoa."
+"mr2.g0","duvida","","","O sufixo '-त' exige antes a forma oblíqua do substantivo (como 'घर -> घरात' e 'टेबल -> टेबलावर'), regra importante para não gerar formas como '*घरत' ou '*टेबलवर'."
+"mr2.g1","duvida","","","Além de 'चा, ची, चे' (singular), no plural e no oblíquo a partícula muda para 'चे, च्या, ची'."
+"mr3.g1","duvida","","","Na negação do presente, o verbo fica em '-त' + 'नाही' apenas para a maioria dos casos; na 1ª pessoa do plural ou em frases com ênfase, o registro falado costuma seguir essa regra, mas 'नाही' também concorda em número/pessoa em alguns contextos ('नाहीस', 'नाहीत')."
+"mr4.g1","duvida","","","No passado transitivo ('मी पुस्तक वाचले'), a concordância é com o objeto apenas quando o objeto não leva a posposição '-ला'; se levar, o verbo fica no neutro singular."
+"deck.voc-A2.न्याहारी","estilo","","","'न्याहारी' é correto e tradicional, mas na fala cotidiana em Maharashtra (especialmente em Pune e Mumbai) usa-se muito mais 'नाश्ता'."
+"RESUMO","","","","178 linhas lidas, 6 apontadas, último id lido: cult.mr-c5"

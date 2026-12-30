@@ -8,7 +8,7 @@
     alphaIntro: "O vietnamita usa o alfabeto latino com sinais: uns mudam a vogal (ă, â, ê, ô, ơ, ư), outros marcam o tom. São seis tons no norte, e a mesma sílaba muda de sentido conforme o tom. As palavras não se flexionam: tempo, plural e pessoa se indicam com palavras à parte.",
     alpha: [
       ["tons", "Os seis tons", "A sílaba ma tem seis sentidos, um para cada tom. O sinal fica sobre ou sob a vogal.", [["ma", "tom plano, sem sinal", "fantasma", "ma"], ["má", "tom que sobe", "mãe, no sul; bochecha", "má"], ["mà", "tom que desce", "mas; que", "mà"], ["mả", "tom que desce e volta a subir", "túmulo", "mả"], ["mã", "tom que sobe com quebra na voz", "código", "mã"], ["mạ", "tom baixo e curto, cortado", "muda de arroz", "mạ"]]],
-      ["son1", "Letras que enganam", "A pronúncia descrita é a do norte, de Hanói.", [["đ", "d do português", "đi: ir", "đi"], ["d", "z, no norte", "da: pele", "da"], ["x", "s", "xa: longe", "xa"], ["ph", "f", "phở: sopa de macarrão de arroz", "phở"], ["nh", "nh do português", "nhà: casa", "nhà"], ["ng", "nasal único, pode começar a palavra", "ngủ: dormir", "ngủ"], ["ư", "u com os lábios abertos", "tư: quatro, em números compostos", "tư"], ["ơ", "o com os lábios abertos", "mơ: sonhar", "mơ"]]]
+      ["son1", "Letras que enganam", "A pronúncia descrita é a do norte, de Hanói.", [["đ", "d do português", "đi: ir", "đi"], ["d", "z, no norte; i, no sul", "da: pele", "da"], ["x", "s", "xa: longe", "xa"], ["ph", "f", "phở: sopa de macarrão de arroz", "phở"], ["nh", "nh do português", "nhà: casa", "nhà"], ["ng", "nasal único, pode começar a palavra", "ngủ: dormir", "ngủ"], ["ư", "u com os lábios abertos", "tư: quatro, em números compostos", "tư"], ["ơ", "o com os lábios abertos", "mơ: sonhar", "mơ"]]]
     ],
     decks: [
       { id: "voc", t: "Primeiras palavras", word: true, c: [["xin chào", "olá"], ["cảm ơn", "obrigado"], ["vâng", "sim"], ["không", "não"], ["nhà", "casa"], ["nước", "água"], ["bánh mì", "pão"], ["bạn bè", "amigos"], ["công việc", "trabalho"], ["trường học", "escola"], ["hôm nay", "hoje"], ["ngày mai", "amanhã"], ["hôm qua", "ontem"], ["đường phố", "rua"], ["tiền", "dinheiro"], ["thời gian", "tempo"], ["trẻ em", "criança"], ["phụ nữ", "mulher"], ["đàn ông", "homem"], ["thành phố", "cidade"], ["sách", "livro"], ["xe hơi", "carro"], ["nhưng", "mas"], ["rất", "muito"]] },
@@ -19,7 +19,7 @@
       { id: "vi1", t: "Cumprimentos e là", sub: "Saudações, verbo ser com nomes, pronomes de parentesco", g: [
         { t: "Cumprimentos", b: "Xin chào serve a qualquer hora. Para perguntar como vai, usa-se khỏe không?", ex: [["Xin chào! Bạn khỏe không?", "Olá! Você está bem?"], ["Tôi khỏe, cảm ơn.", "Estou bem, obrigado."]] },
         { t: "là liga dois nomes", b: "là faz o papel de ser entre substantivos. Com adjetivo não se usa: Tôi khỏe.", ex: [["Tôi là sinh viên.", "Sou estudante."], ["Đây là sách.", "Isto é um livro."]] },
-        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade).", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
+        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade). Entre conhecidos, esses mesmos pronomes servem também para dizer eu.", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
       ], q: [
         m("Sou estudante: Tôi （　） sinh viên.", ["là", "có", "ở", "không"]),
         m("Eu me chamo Ana: Tôi （　） là Ana.", ["tên", "là", "khỏe", "bạn"]),
@@ -33,7 +33,7 @@
       { id: "vi2", t: "Negação, posse e classificadores", sub: "không, có, của, ordem das palavras, cái, con, quyển", g: [
         { t: "Negação", b: "không vem antes do verbo ou do adjetivo. Com substantivo, usa-se không phải là.", ex: [["Tôi không biết.", "Não sei."], ["Tôi không phải là giáo viên.", "Não sou professor."]] },
         { t: "Ter, posse e adjetivo", b: "có é ter. của marca o dono. O adjetivo vem depois do substantivo.", ex: [["Tôi có xe hơi.", "Tenho carro."], ["sách của tôi", "meu livro"], ["nhà lớn", "casa grande"]] },
-        { t: "Classificadores e lugar", b: "Para contar, entra um classificador: cái (coisas), con (animais), quyển (livros). ở indica onde.", ex: [["một quyển sách", "um livro"], ["Tôi ở nhà.", "Estou em casa."]] }
+        { t: "Classificadores e lugar", b: "Para contar, entra um classificador: cái (coisas), con (animais), quyển (livros), người (pessoas), chiếc (veículos e peças avulsas). ở indica onde.", ex: [["một quyển sách", "um livro"], ["Tôi ở nhà.", "Estou em casa."]] }
       ], q: [
         m("Não sei: Tôi （　） biết.", ["không", "là", "có", "của"]),
         m("Não sou professor: Tôi （　） giáo viên.", ["không phải là", "không", "có", "của"]),
@@ -61,7 +61,7 @@
         o("Não entendo.", ["Tôi", "không", "hiểu"])
       ] },
       { id: "vi4", t: "A2: marcas de tempo", sub: "đã, đang, sẽ, chưa, rồi", g: [
-        { t: "Passado e já", b: "đã antes do verbo indica passado; rồi no fim indica já.", ex: [["Tôi đã ăn rồi.", "Já comi."]] },
+        { t: "Passado e já", b: "đã antes do verbo indica passado; rồi no fim indica já. Na conversa, muitas vezes basta rồi: Tôi ăn rồi (já comi).", ex: [["Tôi đã ăn rồi.", "Já comi."]] },
         { t: "Ainda não", b: "chưa antes do verbo.", ex: [["Tôi chưa ăn.", "Ainda não comi."]] },
         { t: "Agora e depois", b: "đang: ação em curso. sẽ: futuro.", ex: [["Tôi đang đọc sách.", "Estou lendo um livro."], ["Ngày mai tôi sẽ đi.", "Amanhã eu irei."]] }
       ], q: [
@@ -77,7 +77,7 @@
       { id: "vi5", t: "B1: poder, dever e condição", sub: "có thể, phải, muốn, nên, nếu … thì", g: [
         { t: "Poder e querer", b: "có thể (poder), muốn (querer).", ex: [["Tôi có thể đến.", "Posso vir."], ["Tôi muốn đi.", "Quero ir."]] },
         { t: "Dever", b: "phải (ter de), nên (deveria).", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
-        { t: "Condição e conectores", b: "nếu (se) … thì (então). vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
+        { t: "Condição e conectores", b: "nếu (se) … thì (então); na fala, um dos dois pode cair. vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
       ], q: [
         m("Posso vir: Tôi （　） đến.", ["có thể", "phải", "nếu", "vì"]),
         m("Tenho de ir: Tôi （　） đi.", ["phải", "có thể", "muốn", "thì"]),

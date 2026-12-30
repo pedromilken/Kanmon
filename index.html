@@ -268,7 +268,7 @@ nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);
 /* Kanmon - configuração do site.
    collect: endereço do coletor de progresso (aplicativo da web do Apps Script criado com tools/coletor_de_progresso.gs).
    Vazio: nada é enviado e a opção de compartilhar não aparece como ativa. */
-const CONFIG = { collect: "", version: "25a903864b" };
+const CONFIG = { collect: "", version: "607f26dcbb" };
 
 /* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
@@ -2043,7 +2043,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
     alphaIntro: "O russo usa o alfabeto cirílico, com 33 letras. Algumas são iguais às latinas (А, К, М, О, Т), outras enganam: В soa v, Н soa n, Р soa r, С soa s, У soa u, Х soa como o rr de carro. O o sem acento tônico soa a. Os sinais ъ e ь não têm som próprio: o segundo abranda a consoante anterior.",
     decks: [
       { id: "cyr", t: "Alfabeto cirílico", c: [["А", "a", "vogal"], ["Б", "b", "consoante"], ["В", "v", "consoante"], ["Г", "g", "consoante"], ["Д", "d", "consoante"], ["Е", "ye", "vogal"], ["Ё", "yo", "vogal"], ["Ж", "zh", "consoante: j de janela"], ["З", "z", "consoante"], ["И", "i", "vogal"], ["Й", "j", "consoante: i breve"], ["К", "k", "consoante"], ["Л", "l", "consoante"], ["М", "m", "consoante"], ["Н", "n", "consoante"], ["О", "o", "vogal"], ["П", "p", "consoante"], ["Р", "r", "consoante: r vibrante"], ["С", "s", "consoante"], ["Т", "t", "consoante"], ["У", "u", "vogal"], ["Ф", "f", "consoante"], ["Х", "kh", "consoante: rr de carro"], ["Ц", "ts", "consoante"], ["Ч", "ch", "consoante: tch"], ["Ш", "sh", "consoante: x de xícara"], ["Щ", "shch", "consoante: x longo e brando"], ["Ы", "y", "vogal: i feito no fundo da boca"], ["Э", "e", "vogal: é aberto"], ["Ю", "yu", "vogal"], ["Я", "ya", "vogal"]] },
-      { id: "voc", t: "Primeiras palavras", word: true, c: [["привет", "olá", "privet"], ["спасибо", "obrigado", "spasibo"], ["пожалуйста", "por favor; de nada", "pozhaluysta"], ["да", "sim", "da"], ["нет", "não", "net"], ["дом", "casa", "dom"], ["вода", "água", "voda"], ["хлеб", "pão", "khleb"], ["друг", "amigo", "drug"], ["работа", "trabalho", "rabota"], ["школа", "escola", "shkola"], ["сегодня", "hoje", "sevodnya"], ["завтра", "amanhã", "zavtra"], ["вчера", "ontem", "vchera"], ["улица", "rua", "ulitsa"], ["деньги", "dinheiro", "dengi"], ["время", "tempo", "vremya"], ["ребёнок", "criança", "rebyonok"], ["женщина", "mulher", "zhenshchina"], ["мужчина", "homem", "muzhchina"], ["город", "cidade", "gorod"], ["книга", "livro", "kniga"], ["машина", "carro", "mashina"], ["но", "mas", "no"]] },
+      { id: "voc", t: "Primeiras palavras", word: true, c: [["привет", "olá", "privet"], ["спасибо", "obrigado", "spasibo"], ["пожалуйста", "por favor; de nada", "pozhaluysta"], ["да", "sim", "da"], ["нет", "não", "net"], ["дом", "casa", "dom"], ["вода", "água", "voda"], ["хлеб", "pão", "khleb"], ["друг", "amigo", "drug"], ["работа", "trabalho", "rabota"], ["школа", "escola", "shkola"], ["сегодня", "hoje (o г soa v)", "sevodnya"], ["завтра", "amanhã", "zavtra"], ["вчера", "ontem", "vchera"], ["улица", "rua", "ulitsa"], ["деньги", "dinheiro", "dengi"], ["время", "tempo", "vremya"], ["ребёнок", "criança", "rebyonok"], ["женщина", "mulher", "zhenshchina"], ["мужчина", "homem", "muzhchina"], ["город", "cidade", "gorod"], ["книга", "livro", "kniga"], ["машина", "carro", "mashina"], ["но", "mas", "no"]] },
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["завтрак", "café da manhã", "zavtrak"], ["ужин", "jantar", "uzhin"], ["магазин", "loja", "magazin"], ["билет", "passagem, ingresso", "bilet"], ["поездка", "viagem", "poyezdka"], ["отпуск", "férias", "otpusk"], ["кухня", "cozinha", "kukhnya"], ["квартира", "apartamento", "kvartira"], ["слева", "à esquerda", "sleva"], ["справа", "à direita", "sprava"], ["близко", "perto", "blizko"], ["далеко", "longe", "daleko"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["развитие", "desenvolvimento", "razvitiye"], ["компания", "empresa", "kompaniya"], ["зарплата", "salário", "zarplata"], ["инструмент", "ferramenta", "instrument"], ["совет", "conselho", "sovet"], ["успех", "sucesso", "uspekh"], ["неудача", "fracasso", "neudacha"], ["экономить", "economizar", "ekonomit"], ["добиться", "conseguir, alcançar", "dobitsya"], ["может быть", "talvez", "mozhet byt"], ["ещё", "ainda", "yeshcho"], ["кроме того", "além disso", "krome togo"]] },
       { id: "voc-B2", t: "Vocabulário B2", word: true, lv: 3, c: [["вызов", "desafio", "vyzov"], ["срок", "prazo", "srok"], ["область", "área, campo", "oblast"], ["условие", "condição", "usloviye"], ["устойчивый", "sustentável, estável", "ustoychivyy"], ["использовать", "usar", "ispolzovat"], ["подчеркнуть", "destacar", "podcherknut"], ["отклонить", "rejeitar", "otklonit"], ["необходимый", "necessário", "neobkhodimyy"], ["тем не менее", "não obstante", "tem ne meneye"], ["едва", "mal, quase não", "yedva"], ["часто", "com frequência", "chasto"]] },
@@ -2053,7 +2053,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
       { id: "ru1", t: "Cumprimentos e frases sem verbo", sub: "Saudações, ausência de ser e de artigos, gênero", g: [
         { t: "Cumprimentos e apresentação", b: "Здравствуйте é formal; Привет é entre amigos.", ex: [["Здравствуйте! Как дела?", "Olá! Como vai?", "Zdravstvuyte! Kak dela?"], ["Меня зовут Ана.", "Eu me chamo Ana.", "Menya zovut Ana."]] },
         { t: "Sem verbo ser e sem artigos", b: "No presente, o verbo ser não aparece, e não existem artigos. Это apresenta algo: isto é.", ex: [["Я студент.", "Sou estudante.", "Ya student."], ["Это книга.", "Isto é um livro.", "Eto kniga."]] },
-        { t: "Gênero pelo final da palavra", b: "Consoante no fim: masculino. -а ou -я: feminino. -о ou -е: neutro. O possessivo concorda: мой, моя, моё.", ex: [["мой дом, моя книга, моё окно", "minha casa, meu livro, minha janela", "moy dom, moya kniga, moyo okno"]] }
+        { t: "Gênero pelo final da palavra", b: "Consoante no fim: masculino. -а ou -я: feminino. -о ou -е: neutro. O possessivo concorda: мой, моя, моё. Há exceções: папа (pai) e дядя (tio) são masculinos, e as palavras em -ь podem ser masculinas ou femininas.", ex: [["мой дом, моя книга, моё окно", "minha casa, meu livro, minha janela", "moy dom, moya kniga, moyo okno"]] }
       ], q: [
         m("Eu sou estudante: Я （　）.", ["студент", "есть студент", "быть студент", "студента"]),
         m("Isto é um livro: （　） книга.", ["Это", "Этот", "Эти", "Есть"]),
@@ -2080,8 +2080,8 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
         o("Tenho um carro.", ["У", "меня", "есть", "машина"])
       ] },
       { id: "ru3", t: "Primeiros casos", sub: "Prepositivo de lugar, acusativo, verbos de movimento", g: [
-        { t: "Prepositivo: onde", b: "Depois de в (em) e на (sobre, em), o substantivo termina em -е.", ex: [["Я живу в Москве.", "Moro em Moscou.", "Ya zhivu v Moskve."], ["Я на работе.", "Estou no trabalho.", "Ya na rabote."]] },
-        { t: "Acusativo: objeto direto", b: "O feminino em -а passa a -у; o masculino inanimado não muda.", ex: [["Я читаю книгу.", "Leio um livro.", "Ya chitayu knigu."]] },
+        { t: "Prepositivo: onde", b: "Depois de в (em) e на (sobre, em), o substantivo termina em -е; as palavras em -ия e -ие terminam em -ии: в России (na Rússia).", ex: [["Я живу в Москве.", "Moro em Moscou.", "Ya zhivu v Moskve."], ["Я на работе.", "Estou no trabalho.", "Ya na rabote."]] },
+        { t: "Acusativo: objeto direto", b: "O feminino em -а passa a -у; o masculino inanimado não muda; o de pessoas e animais fica como o genitivo: я вижу брата (vejo o irmão).", ex: [["Я читаю книгу.", "Leio um livro.", "Ya chitayu knigu."]] },
         { t: "Ir", b: "идти: ir a pé. ехать: ir de transporte. Com в + acusativo, indicam o destino.", ex: [["Я иду в школу.", "Vou à escola.", "Ya idu v shkolu."]] }
       ], q: [
         m("Moro em Moscou: Я живу в （　）.", ["Москве", "Москва", "Москву", "Москвы"]),
@@ -2124,7 +2124,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
       ] },
       { id: "ru6", t: "B2: hipótese e orações", sub: "бы, particípios, который, conectores", g: [
         { t: "Hipótese com бы", b: "если бы + passado, … бы + passado.", ex: [["Если бы я знал, я бы пришёл.", "Se eu soubesse, teria vindo.", "Yesli by ya znal, ya by prishyol."]] },
-        { t: "который e particípios", b: "который concorda com o substantivo. O particípio em -ющий equivale a que + verbo; o gerúndio em -в, a tendo feito.", ex: [["человек, который живёт здесь", "o homem que mora aqui", "chelovek, kotoryy zhivyot zdes"], ["читающий студент", "o estudante que lê", "chitayushchiy student"]] },
+        { t: "который e particípios", b: "который concorda com o substantivo. O particípio em -ющий equivale a que + verbo; o gerúndio em -в, a tendo feito; o gerúndio em -я (читая), a fazendo.", ex: [["человек, который живёт здесь", "o homem que mora aqui", "chelovek, kotoryy zhivyot zdes"], ["читающий студент", "o estudante que lê", "chitayushchiy student"]] },
         { t: "Conectores", b: "хотя (embora), несмотря на (apesar de), поэтому (por isso), однако (no entanto).", ex: [["Хотя шёл дождь, мы гуляли.", "Embora chovesse, passeamos.", "Khotya shyol dozhd, my gulyali."]] }
       ], q: [
         m("Se eu soubesse, teria vindo: Если бы я знал, я （　） пришёл.", ["бы", "был", "буду", "же"]),
@@ -2214,9 +2214,9 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Meu nome é Ana.", ["मेरा", "नाम", "अना", "है"])
       ] },
       { id: "hi2", t: "Gênero, plural e posposições", sub: "Masculino e feminino, plural, में, पर, का", g: [
-        { t: "Gênero e plural", b: "Masculino em -ा faz plural em -े: लड़का, लड़के. Feminino em -ी faz plural em -ियाँ: लड़की, लड़कियाँ. O adjetivo concorda.", ex: [["अच्छा लड़का, अच्छी लड़की", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
+        { t: "Gênero e plural", b: "Masculino em -ा faz plural em -े: लड़का, लड़के. Feminino em -ी faz plural em -ियाँ: लड़की, लड़कियाँ. O adjetivo concorda. Alguns masculinos em -ा não mudam: पिता (pai), राजा (rei).", ex: [["अच्छा लड़का, अच्छी लड़की", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
         { t: "Posposições", b: "Vêm depois do substantivo: में (em), पर (sobre), से (de, com), को (a, para).", ex: [["किताब मेज़ पर है।", "O livro está sobre a mesa.", "Kitab mez par hai."], ["मैं शहर में रहता हूँ।", "Moro na cidade.", "Main shahar men rahta hun."]] },
-        { t: "Posse com का, की, के", b: "Concorda com a coisa possuída: का (masculino), की (feminino), के (plural).", ex: [["राम का घर", "a casa de Ram", "Ram ka ghar"], ["राम की बहन", "a irmã de Ram", "Ram ki bahan"]] }
+        { t: "Posse com का, की, के", b: "Concorda com a coisa possuída: का (masculino), की (feminino), के (plural, ou masculino seguido de posposição: राम के घर में).", ex: [["राम का घर", "a casa de Ram", "Ram ka ghar"], ["राम की बहन", "a irmã de Ram", "Ram ki bahan"]] }
       ], q: [
         m("Meninos:", ["लड़के", "लड़का", "लड़की", "लड़कियाँ"]),
         m("Meninas:", ["लड़कियाँ", "लड़की", "लड़के", "लड़का"]),
@@ -2244,7 +2244,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi4", t: "A2: agora, passado e futuro", sub: "रहा है, passado com ने, futuro", g: [
         { t: "Ação em curso", b: "Radical + रहा, रही ou रहे, mais होना.", ex: [["मैं पढ़ रहा हूँ।", "Estou lendo (homem).", "Main parh raha hun."]] },
-        { t: "Passado e a partícula ने", b: "Com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto. Com intransitivo, concorda com o sujeito.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
+        { t: "Passado e a partícula ने", b: "Com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto; se o objeto leva को, o verbo fica no masculino singular. Com intransitivo, concorda com o sujeito.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
         { t: "Futuro", b: "मैं जाऊँगा (homem), जाऊँगी (mulher); वह जाएगा, जाएगी.", ex: [["मैं कल जाऊँगा।", "Irei amanhã.", "Main kal jaunga."]] }
       ], q: [
         m("Estou lendo (homem): मैं पढ़ （　） हूँ।", ["रहा", "रही", "रहे", "रहता"]),
@@ -2353,7 +2353,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Meu nome é Ana.", ["میرا", "نام", "انا", "ہے"])
       ] },
       { id: "ur2", t: "Gênero, plural e posposições", sub: "Masculino e feminino, plural, میں، پر، کا", g: [
-        { t: "Gênero e plural", b: "Masculino em ا faz plural em ے: لڑکا، لڑکے. Feminino em ی faz plural em یاں: لڑکی، لڑکیاں. O adjetivo concorda.", ex: [["اچھا لڑکا، اچھی لڑکی", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
+        { t: "Gênero e plural", b: "Masculino em ا faz plural em ے: لڑکا، لڑکے. Feminino em ی faz plural em یاں: لڑکی، لڑکیاں. O adjetivo concorda. Nem todo masculino muda: آدمی (homem) e بھائی (irmão) ficam iguais no plural.", ex: [["اچھا لڑکا، اچھی لڑکی", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
         { t: "Posposições", b: "Vêm depois do substantivo: میں (em), پر (sobre), سے (de, com), کو (a, para).", ex: [["کتاب میز پر ہے۔", "O livro está sobre a mesa.", "Kitab mez par hai."]] },
         { t: "Posse com کا، کی، کے", b: "Concorda com a coisa possuída.", ex: [["علی کا گھر", "a casa de Ali", "Ali ka ghar"], ["علی کی بہن", "a irmã de Ali", "Ali ki bahan"]] }
       ], q: [
@@ -2369,7 +2369,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "ur3", t: "Presente habitual e perguntas", sub: "تا e تی, نہیں, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + تا (homem), تی (mulher) ou تے (plural e respeito), mais ہونا.", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
-        { t: "Perguntas e negação", b: "کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo.", ex: [["آپ کہاں رہتے ہیں؟", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["میں نہیں سمجھتا۔", "Não entendo.", "Main nahin samajhta."]] },
+        { t: "Perguntas e negação", b: "کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo, e o auxiliar costuma cair: میں نہیں سمجھتا.", ex: [["آپ کہاں رہتے ہیں؟", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["میں نہیں سمجھتا۔", "Não entendo.", "Main nahin samajhta."]] },
         { t: "Gostar", b: "Quem gosta vai na forma مجھے.", ex: [["مجھے چائے پسند ہے۔", "Gosto de chá.", "Mujhe chae pasand hai."]] }
       ], q: [
         m("Falo urdu (homem): میں اردو （　） ہوں۔", ["بولتا", "بولتی", "بولتے", "بولنا"]),
@@ -2383,7 +2383,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "ur4", t: "A2: agora, passado e futuro", sub: "رہا ہے, passado com نے, futuro", g: [
         { t: "Ação em curso", b: "Radical + رہا، رہی ou رہے, mais ہونا.", ex: [["میں پڑھ رہا ہوں۔", "Estou lendo (homem).", "Main parh raha hun."]] },
-        { t: "Passado e a partícula نے", b: "Com verbo transitivo, o sujeito leva نے e o verbo concorda com o objeto.", ex: [["میں نے کتاب پڑھی۔", "Li o livro.", "Main ne kitab parhi."], ["میں گیا۔ میں گئی۔", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
+        { t: "Passado e a partícula نے", b: "Com verbo transitivo, o sujeito leva نے e o verbo concorda com o objeto; se o objeto leva کو, o verbo fica no masculino singular.", ex: [["میں نے کتاب پڑھی۔", "Li o livro.", "Main ne kitab parhi."], ["میں گیا۔ میں گئی۔", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
         { t: "Futuro", b: "میں جاؤں گا (homem), جاؤں گی (mulher); وہ جائے گا، جائے گی.", ex: [["میں کل جاؤں گا۔", "Irei amanhã.", "Main kal jaunga."]] }
       ], q: [
         m("Estou lendo (homem): میں پڑھ （　） ہوں۔", ["رہا", "رہی", "رہے", "رہتا"]),
@@ -2543,7 +2543,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
     decks: [
       { id: "deva", t: "Devanágari", c: DEVANAGARI.concat([["ळ", "ḷa", "consoante retroflexa: l com a língua para trás"]]) },
       { id: "voc", t: "Primeiras palavras", word: true, c: [["नमस्कार", "olá", "namaskar"], ["धन्यवाद", "obrigado", "dhanyavad"], ["हो", "sim", "ho"], ["नाही", "não", "nahi"], ["घर", "casa", "ghar"], ["पाणी", "água", "pani"], ["भाकरी", "pão", "bhakri"], ["मित्र", "amigo", "mitra"], ["काम", "trabalho", "kam"], ["शाळा", "escola", "shala"], ["आज", "hoje", "aj"], ["उद्या", "amanhã", "udya"], ["काल", "ontem", "kal"], ["रस्ता", "rua", "rasta"], ["पैसा", "dinheiro", "paisa"], ["वेळ", "tempo", "vel"], ["मूल", "criança", "mul"], ["स्त्री", "mulher", "stri"], ["पुरुष", "homem", "purush"], ["शहर", "cidade", "shahar"], ["पुस्तक", "livro", "pustak"], ["गाडी", "carro", "gadi"], ["पण", "mas", "pan"], ["खूप", "muito", "khup"]] },
-      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["न्याहारी", "café da manhã", "nyahari"], ["जेवण", "refeição", "jevan"], ["दुकान", "loja", "dukan"], ["तिकीट", "passagem", "tikit"], ["प्रवास", "viagem", "pravas"], ["सुट्टी", "folga, férias", "sutti"], ["स्वयंपाकघर", "cozinha", "svayampakghar"], ["बाजार", "mercado", "bajar"], ["डावीकडे", "à esquerda", "davikade"], ["उजवीकडे", "à direita", "ujvikade"], ["जवळ", "perto", "javal"], ["लांब", "longe", "lamb"]] },
+      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["नाश्ता", "café da manhã", "nashta"], ["जेवण", "refeição", "jevan"], ["दुकान", "loja", "dukan"], ["तिकीट", "passagem", "tikit"], ["प्रवास", "viagem", "pravas"], ["सुट्टी", "folga, férias", "sutti"], ["स्वयंपाकघर", "cozinha", "svayampakghar"], ["बाजार", "mercado", "bajar"], ["डावीकडे", "à esquerda", "davikade"], ["उजवीकडे", "à direita", "ujvikade"], ["जवळ", "perto", "javal"], ["लांब", "longe", "lamb"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["विकास", "desenvolvimento", "vikas"], ["कंपनी", "empresa", "kampani"], ["पगार", "salário", "pagar"], ["सल्ला", "conselho", "salla"], ["यश", "sucesso", "yash"], ["अपयश", "fracasso", "apayash"], ["प्रयत्न", "tentativa, esforço", "prayatna"], ["कदाचित", "talvez", "kadachit"], ["अजून", "ainda", "ajun"], ["वातावरण", "ambiente", "vatavaran"], ["आवश्यक", "necessário", "avashyak"], ["कठीण", "difícil", "kathin"]] }
     ],
     units: [
@@ -2562,8 +2562,8 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Meu nome é Ana.", ["माझे", "नाव", "अना", "आहे"])
       ] },
       { id: "mr2", t: "Lugar e posse", sub: "Posposições presas à palavra, चा, ची, चे", g: [
-        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para).", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak teblavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
-        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro).", ex: [["रामचा भाऊ", "o irmão de Ram", "Ramcha bhau"], ["रामची बहीण", "a irmã de Ram", "Ramchi bahin"], ["रामचे घर", "a casa de Ram", "Ramche ghar"]] },
+        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para). Antes dela, a palavra pode mudar de forma: घर, घरात; टेबल, टेबलावर.", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak teblavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
+        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro). Se o possuído está no plural ou leva posposição, a forma muda (por exemplo, च्या).", ex: [["रामचा भाऊ", "o irmão de Ram", "Ramcha bhau"], ["रामची बहीण", "a irmã de Ram", "Ramchi bahin"], ["रामचे घर", "a casa de Ram", "Ramche ghar"]] },
         { t: "Plural", b: "मुलगा, मुलगे (meninos); मुलगी, मुली (meninas).", ex: [["दोन मुली", "duas meninas", "don muli"]] }
       ], q: [
         m("Em casa: （　）", ["घरात", "घरावर", "घरचा", "घरला"]),
@@ -2591,7 +2591,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "mr4", t: "A2: agora, passado e futuro", sub: "Contínuo, passado com concordância e futuro", g: [
         { t: "Ação em curso", b: "Verbo em -त + आहे.", ex: [["मी वाचत आहे.", "Estou lendo.", "Mi vachat ahe."]] },
-        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, concorda com o objeto.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
+        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, concorda com o objeto; se o objeto leva -ला, o verbo fica no neutro singular.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
         { t: "Futuro", b: "मी जाईन, तो जाईल.", ex: [["मी उद्या जाईन.", "Irei amanhã.", "Mi udya jain."]] }
       ], q: [
         m("Estou lendo: मी वाचत （　）.", ["आहे", "आहात", "होते", "जाईन"]),
@@ -2682,7 +2682,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "pa3", t: "Presente habitual e perguntas", sub: "-ਦਾ e -ਦੀ, ਨਹੀਂ, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais ਹੋਣਾ.", ex: [["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।", "Falo punjabi (homem).", "Main Panjabi bolda han."], ["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।", "Falo punjabi (mulher).", "Main Panjabi boldi han."]] },
-        { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
+        { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo, e o auxiliar costuma cair: ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
         { t: "Gostar", b: "Quem gosta vai na forma ਮੈਨੂੰ.", ex: [["ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।", "Gosto de chá.", "Mainu chah pasand hai."]] }
       ], q: [
         m("Falo punjabi (homem): ਮੈਂ ਪੰਜਾਬੀ （　） ਹਾਂ।", ["ਬੋਲਦਾ", "ਬੋਲਦੀ", "ਬੋਲਦੇ", "ਬੋਲਣਾ"]),
@@ -2696,7 +2696,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "pa4", t: "A2: agora, passado e futuro", sub: "ਰਿਹਾ ਹੈ, passado e futuro", g: [
         { t: "Ação em curso", b: "Radical + ਰਿਹਾ, ਰਹੀ ou ਰਹੇ, mais ਹੋਣਾ.", ex: [["ਮੈਂ ਪੜ੍ਹ ਰਿਹਾ ਹਾਂ।", "Estou lendo (homem).", "Main parh riha han."]] },
-        { t: "Passado", b: "Com verbo transitivo, o verbo concorda com o objeto: ਕਿਤਾਬ é feminino, daí ਪੜ੍ਹੀ. Com intransitivo, concorda com o sujeito.", ex: [["ਮੈਂ ਕਿਤਾਬ ਪੜ੍ਹੀ।", "Li o livro.", "Main kitab parhi."], ["ਮੈਂ ਗਿਆ। ਮੈਂ ਗਈ।", "Fui (homem). Fui (mulher).", "Main gia. Main gai."]] },
+        { t: "Passado", b: "Com verbo transitivo, o verbo concorda com o objeto: ਕਿਤਾਬ é feminino, daí ਪੜ੍ਹੀ. Com intransitivo, concorda com o sujeito. Na terceira pessoa, o sujeito do transitivo leva ਨੇ: ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ (ele leu o livro); com ਮੈਂ, não.", ex: [["ਮੈਂ ਕਿਤਾਬ ਪੜ੍ਹੀ।", "Li o livro.", "Main kitab parhi."], ["ਮੈਂ ਗਿਆ। ਮੈਂ ਗਈ।", "Fui (homem). Fui (mulher).", "Main gia. Main gai."]] },
         { t: "Futuro", b: "ਮੈਂ ਜਾਵਾਂਗਾ (homem), ਜਾਵਾਂਗੀ (mulher); ਉਹ ਜਾਵੇਗਾ, ਜਾਵੇਗੀ.", ex: [["ਮੈਂ ਕੱਲ੍ਹ ਜਾਵਾਂਗਾ।", "Irei amanhã.", "Main kallh javanga."]] }
       ], q: [
         m("Estou lendo (homem): ਮੈਂ ਪੜ੍ਹ （　） ਹਾਂ।", ["ਰਿਹਾ", "ਰਹੀ", "ਰਹੇ", "ਰਹਿੰਦਾ"]),
@@ -2761,7 +2761,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
     units: [
       { id: "tr1", t: "Cumprimentos e o verbo ser como sufixo", sub: "Saudações, sufixos de pessoa, plural", g: [
         { t: "Cumprimentos e apresentação", b: "Merhaba serve a qualquer hora. Nasılsınız? é formal; Nasılsın? é entre amigos.", ex: [["Merhaba! Nasılsınız?", "Olá! Como vai o senhor?"], ["Benim adım Ana.", "Meu nome é Ana."]] },
-        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz.", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
+        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz. O y só entra depois de vogal; depois de consoante, vai só -im: öğretmenim (sou professor).", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
         { t: "Plural", b: "-ler depois de e, i, ö, ü; -lar depois de a, ı, o, u. Não há gênero nem artigo definido.", ex: [["evler, kitaplar", "casas, livros"]] }
       ], q: [
         m("Eu sou estudante: Ben （　）.", ["öğrenciyim", "öğrencisin", "öğrenci", "öğrenciyiz"]),
@@ -2775,7 +2775,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "tr2", t: "Lugar, posse e negação", sub: "-de e -da, var e yok, sufixos de posse, değil, mi", g: [
         { t: "Lugar", b: "-de ou -da (e -te, -ta depois de consoante surda) indica onde.", ex: [["Ben evdeyim.", "Estou em casa."], ["Kitap masada.", "O livro está na mesa."]] },
-        { t: "Posse, ter e não ter", b: "A posse é um sufixo: evim (minha casa), evin (tua casa), evi (casa dele). Ter se diz com var; não ter, com yok.", ex: [["Arabam var.", "Tenho carro."], ["Param yok.", "Não tenho dinheiro."]] },
+        { t: "Posse, ter e não ter", b: "A posse é um sufixo: evim (minha casa), evin (tua casa), evi (casa dele). Esses sufixos seguem a harmonia: kitabım (meu livro), okulum (minha escola). Ter se diz com var; não ter, com yok.", ex: [["Arabam var.", "Tenho carro."], ["Param yok.", "Não tenho dinheiro."]] },
         { t: "Negação e pergunta", b: "değil nega nomes e adjetivos. A partícula mi faz a pergunta de sim ou não e segue a harmonia: mi, mı, mu, mü.", ex: [["Öğrenci değilim.", "Não sou estudante."], ["Öğrenci misin?", "Você é estudante?"]] }
       ], q: [
         m("Estou em casa: Ben （　）.", ["evdeyim", "evim", "evler", "eve"]),
@@ -2790,7 +2790,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "tr3", t: "Presente e casos", sub: "-iyor, negação, acusativo, dativo, perguntas", g: [
         { t: "Presente com -iyor", b: "geliyorum (venho), geliyorsun, geliyor, geliyoruz. O verbo fica no fim da frase. A negação entra antes: gelmiyorum.", ex: [["Türkçe konuşuyorum.", "Falo turco."], ["Anlamıyorum.", "Não entendo."]] },
-        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan).", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
+        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan). As vogais seguem a harmonia (-ı, -u, -ü; -a; -dan), e p, ç, t, k finais se abrandam antes de vogal: kitap, kitabı.", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
         { t: "Perguntas", b: "kim (quem), ne (o quê), nerede (onde), ne zaman (quando), neden (por quê).", ex: [["Nerede oturuyorsunuz?", "Onde o senhor mora?"], ["Çayı seviyorum.", "Gosto de chá."]] }
       ], q: [
         m("Falo turco: Türkçe （　）.", ["konuşuyorum", "konuşuyorsun", "konuşuyor", "konuşmak"]),
@@ -2804,7 +2804,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Gosto de chá.", ["Çayı", "seviyorum"])
       ] },
       { id: "tr4", t: "A2: passado e futuro", sub: "-di, -ecek, -miş", g: [
-        { t: "Passado visto", b: "-di, com harmonia: geldim (vim), gittin (você foi), okudu (ele leu).", ex: [["Dün okula gittim.", "Ontem fui à escola."]] },
+        { t: "Passado visto", b: "-di, com harmonia, e -ti depois de consoante surda: geldim (vim), gittin (você foi), okudu (ele leu).", ex: [["Dün okula gittim.", "Ontem fui à escola."]] },
         { t: "Futuro", b: "-ecek ou -acak: geleceğim (virei), gidecek (ele irá).", ex: [["Yarın geleceğim.", "Virei amanhã."]] },
         { t: "Passado ouvido", b: "-miş indica o que a pessoa não presenciou: soube por outros ou deduziu.", ex: [["Ali gelmiş.", "Parece que Ali veio."]] }
       ], q: [
@@ -2818,7 +2818,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Virei amanhã.", ["Yarın", "geleceğim"])
       ] },
       { id: "tr5", t: "B1: poder, dever e condição", sub: "-ebil, -meli, -se, conectores", g: [
-        { t: "Poder", b: "-ebil ou -abil, mais o presente amplo: gelebilirim (posso vir).", ex: [["Yarın gelebilirim.", "Posso vir amanhã."]] },
+        { t: "Poder", b: "-ebil ou -abil, mais o presente amplo: gelebilirim (posso vir). A negação tem forma própria, -eme ou -ama: gelemem (não posso vir).", ex: [["Yarın gelebilirim.", "Posso vir amanhã."]] },
         { t: "Dever", b: "-meli ou -malı: gitmeliyim (devo ir). Também se usa lazım: Gitmem lazım.", ex: [["Şimdi gitmeliyim.", "Preciso ir agora."]] },
         { t: "Condição e conectores", b: "-se ou -sa marca o se. çünkü (porque), ama (mas), bu yüzden (por isso).", ex: [["Yağmur yağarsa gitmeyeceğim.", "Se chover, não irei."]] }
       ], q: [
@@ -2870,7 +2870,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
     units: [
       { id: "id1", t: "Cumprimentos e frases sem verbo", sub: "Saudações por hora do dia, ausência de ser, pronomes", g: [
         { t: "Cumprimentos", b: "Selamat pagi (manhã), siang (meio do dia), sore (tarde), malam (noite).", ex: [["Selamat pagi! Apa kabar?", "Bom dia! Como vai?"], ["Baik, terima kasih.", "Bem, obrigado."]] },
-        { t: "Sem verbo ser", b: "Basta pôr lado a lado. Não há artigo, gênero nem conjugação. ini (isto), itu (aquilo).", ex: [["Saya mahasiswa.", "Sou estudante universitário."], ["Ini buku.", "Isto é um livro."]] },
+        { t: "Sem verbo ser", b: "Basta pôr lado a lado. Não há artigo, gênero nem conjugação. ini (isto), itu (aquilo). Na escrita formal, adalah pode ligar dois nomes: Ini adalah buku.", ex: [["Saya mahasiswa.", "Sou estudante universitário."], ["Ini buku.", "Isto é um livro."]] },
         { t: "Pronomes", b: "saya (eu, formal), aku (eu, íntimo), Anda (o senhor), kamu (você), dia (ele, ela), kami (nós, sem você), kita (nós, com você), mereka (eles).", ex: [["Nama saya Ana.", "Meu nome é Ana."]] }
       ], q: [
         m("Bom dia (de manhã):", ["Selamat pagi", "Selamat malam", "Selamat sore", "Selamat siang"]),
@@ -2883,7 +2883,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Meu nome é Ana.", ["Nama", "saya", "Ana"])
       ] },
       { id: "id2", t: "Negação, posse e lugar", sub: "tidak e bukan, ada e punya, ordem das palavras, di, ke, dari", g: [
-        { t: "Duas negações", b: "tidak nega verbos e adjetivos; bukan nega substantivos.", ex: [["Saya tidak tahu.", "Não sei."], ["Saya bukan guru.", "Não sou professor."]] },
+        { t: "Duas negações", b: "tidak nega verbos e adjetivos; bukan nega substantivos e também corrige: bukan X, melainkan Y (não X, e sim Y).", ex: [["Saya tidak tahu.", "Não sei."], ["Saya bukan guru.", "Não sou professor."]] },
         { t: "Posse e adjetivo", b: "O dono e o adjetivo vêm depois do substantivo. punya é ter; ada é haver.", ex: [["rumah saya", "minha casa"], ["rumah besar", "casa grande"], ["Saya punya mobil.", "Tenho um carro."]] },
         { t: "Lugar", b: "di (em), ke (para), dari (de).", ex: [["Saya di rumah.", "Estou em casa."], ["Saya pergi ke sekolah.", "Vou à escola."]] }
       ], q: [
@@ -2898,7 +2898,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Vou à escola.", ["Saya", "pergi", "ke", "sekolah"])
       ] },
       { id: "id3", t: "Verbos e perguntas", sub: "Prefixo me-, palavras interrogativas, gostar", g: [
-        { t: "Verbos", b: "O verbo não muda com a pessoa. Muitos verbos ativos levam me-: membaca (ler), menulis (escrever).", ex: [["Saya berbicara bahasa Indonesia.", "Falo indonésio."], ["Dia membaca buku.", "Ele lê um livro."]] },
+        { t: "Verbos", b: "O verbo não muda com a pessoa. Muitos verbos ativos levam me-, que muda conforme o início da raiz: baca, membaca (ler); tulis, menulis (escrever); kirim, mengirim (enviar).", ex: [["Saya berbicara bahasa Indonesia.", "Falo indonésio."], ["Dia membaca buku.", "Ele lê um livro."]] },
         { t: "Perguntas", b: "apa (o quê), siapa (quem), di mana (onde), kapan (quando), mengapa (por quê), bagaimana (como).", ex: [["Anda tinggal di mana?", "Onde o senhor mora?"], ["Siapa nama Anda?", "Qual é o seu nome?"]] },
         { t: "Gostar e entender", b: "suka (gostar), mengerti (entender).", ex: [["Saya suka teh.", "Gosto de chá."], ["Saya tidak mengerti.", "Não entendo."]] }
       ], q: [
@@ -2929,7 +2929,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "id5", t: "B1: poder, dever, condição e passiva", sub: "bisa, harus, kalau, di-, yang", g: [
         { t: "Poder, dever e querer", b: "bisa (poder), harus (ter de), mau ou ingin (querer).", ex: [["Saya bisa datang.", "Posso vir."], ["Saya harus pergi.", "Tenho de ir."]] },
         { t: "Condição e conectores", b: "kalau (se), karena (porque), tetapi (mas), jadi (por isso).", ex: [["Kalau hujan, saya tidak pergi.", "Se chover, não vou."]] },
-        { t: "Passiva e oração relativa", b: "di- forma a passiva, muito usada. yang liga a oração relativa.", ex: [["Buku itu dibaca oleh Ana.", "Aquele livro é lido por Ana."], ["orang yang tinggal di sini", "a pessoa que mora aqui"]] }
+        { t: "Passiva e oração relativa", b: "di- forma a passiva, muito usada. Com eu ou você como agente, não se usa di-: buku itu saya baca (esse livro, eu li). yang liga a oração relativa.", ex: [["Buku itu dibaca oleh Ana.", "Aquele livro é lido por Ana."], ["orang yang tinggal di sini", "a pessoa que mora aqui"]] }
       ], q: [
         m("Posso vir: Saya （　） datang.", ["bisa", "harus", "kalau", "karena"]),
         m("Tenho de ir: Saya （　） pergi.", ["harus", "bisa", "mau", "sudah"]),
@@ -2970,7 +2970,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
     alphaIntro: "O vietnamita usa o alfabeto latino com sinais: uns mudam a vogal (ă, â, ê, ô, ơ, ư), outros marcam o tom. São seis tons no norte, e a mesma sílaba muda de sentido conforme o tom. As palavras não se flexionam: tempo, plural e pessoa se indicam com palavras à parte.",
     alpha: [
       ["tons", "Os seis tons", "A sílaba ma tem seis sentidos, um para cada tom. O sinal fica sobre ou sob a vogal.", [["ma", "tom plano, sem sinal", "fantasma", "ma"], ["má", "tom que sobe", "mãe, no sul; bochecha", "má"], ["mà", "tom que desce", "mas; que", "mà"], ["mả", "tom que desce e volta a subir", "túmulo", "mả"], ["mã", "tom que sobe com quebra na voz", "código", "mã"], ["mạ", "tom baixo e curto, cortado", "muda de arroz", "mạ"]]],
-      ["son1", "Letras que enganam", "A pronúncia descrita é a do norte, de Hanói.", [["đ", "d do português", "đi: ir", "đi"], ["d", "z, no norte", "da: pele", "da"], ["x", "s", "xa: longe", "xa"], ["ph", "f", "phở: sopa de macarrão de arroz", "phở"], ["nh", "nh do português", "nhà: casa", "nhà"], ["ng", "nasal único, pode começar a palavra", "ngủ: dormir", "ngủ"], ["ư", "u com os lábios abertos", "tư: quatro, em números compostos", "tư"], ["ơ", "o com os lábios abertos", "mơ: sonhar", "mơ"]]]
+      ["son1", "Letras que enganam", "A pronúncia descrita é a do norte, de Hanói.", [["đ", "d do português", "đi: ir", "đi"], ["d", "z, no norte; i, no sul", "da: pele", "da"], ["x", "s", "xa: longe", "xa"], ["ph", "f", "phở: sopa de macarrão de arroz", "phở"], ["nh", "nh do português", "nhà: casa", "nhà"], ["ng", "nasal único, pode começar a palavra", "ngủ: dormir", "ngủ"], ["ư", "u com os lábios abertos", "tư: quatro, em números compostos", "tư"], ["ơ", "o com os lábios abertos", "mơ: sonhar", "mơ"]]]
     ],
     decks: [
       { id: "voc", t: "Primeiras palavras", word: true, c: [["xin chào", "olá"], ["cảm ơn", "obrigado"], ["vâng", "sim"], ["không", "não"], ["nhà", "casa"], ["nước", "água"], ["bánh mì", "pão"], ["bạn bè", "amigos"], ["công việc", "trabalho"], ["trường học", "escola"], ["hôm nay", "hoje"], ["ngày mai", "amanhã"], ["hôm qua", "ontem"], ["đường phố", "rua"], ["tiền", "dinheiro"], ["thời gian", "tempo"], ["trẻ em", "criança"], ["phụ nữ", "mulher"], ["đàn ông", "homem"], ["thành phố", "cidade"], ["sách", "livro"], ["xe hơi", "carro"], ["nhưng", "mas"], ["rất", "muito"]] },
@@ -2981,7 +2981,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "vi1", t: "Cumprimentos e là", sub: "Saudações, verbo ser com nomes, pronomes de parentesco", g: [
         { t: "Cumprimentos", b: "Xin chào serve a qualquer hora. Para perguntar como vai, usa-se khỏe không?", ex: [["Xin chào! Bạn khỏe không?", "Olá! Você está bem?"], ["Tôi khỏe, cảm ơn.", "Estou bem, obrigado."]] },
         { t: "là liga dois nomes", b: "là faz o papel de ser entre substantivos. Com adjetivo não se usa: Tôi khỏe.", ex: [["Tôi là sinh viên.", "Sou estudante."], ["Đây là sách.", "Isto é um livro."]] },
-        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade).", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
+        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade). Entre conhecidos, esses mesmos pronomes servem também para dizer eu.", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
       ], q: [
         m("Sou estudante: Tôi （　） sinh viên.", ["là", "có", "ở", "không"]),
         m("Eu me chamo Ana: Tôi （　） là Ana.", ["tên", "là", "khỏe", "bạn"]),
@@ -2995,7 +2995,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "vi2", t: "Negação, posse e classificadores", sub: "không, có, của, ordem das palavras, cái, con, quyển", g: [
         { t: "Negação", b: "không vem antes do verbo ou do adjetivo. Com substantivo, usa-se không phải là.", ex: [["Tôi không biết.", "Não sei."], ["Tôi không phải là giáo viên.", "Não sou professor."]] },
         { t: "Ter, posse e adjetivo", b: "có é ter. của marca o dono. O adjetivo vem depois do substantivo.", ex: [["Tôi có xe hơi.", "Tenho carro."], ["sách của tôi", "meu livro"], ["nhà lớn", "casa grande"]] },
-        { t: "Classificadores e lugar", b: "Para contar, entra um classificador: cái (coisas), con (animais), quyển (livros). ở indica onde.", ex: [["một quyển sách", "um livro"], ["Tôi ở nhà.", "Estou em casa."]] }
+        { t: "Classificadores e lugar", b: "Para contar, entra um classificador: cái (coisas), con (animais), quyển (livros), người (pessoas), chiếc (veículos e peças avulsas). ở indica onde.", ex: [["một quyển sách", "um livro"], ["Tôi ở nhà.", "Estou em casa."]] }
       ], q: [
         m("Não sei: Tôi （　） biết.", ["không", "là", "có", "của"]),
         m("Não sou professor: Tôi （　） giáo viên.", ["không phải là", "không", "có", "của"]),
@@ -3023,7 +3023,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Não entendo.", ["Tôi", "không", "hiểu"])
       ] },
       { id: "vi4", t: "A2: marcas de tempo", sub: "đã, đang, sẽ, chưa, rồi", g: [
-        { t: "Passado e já", b: "đã antes do verbo indica passado; rồi no fim indica já.", ex: [["Tôi đã ăn rồi.", "Já comi."]] },
+        { t: "Passado e já", b: "đã antes do verbo indica passado; rồi no fim indica já. Na conversa, muitas vezes basta rồi: Tôi ăn rồi (já comi).", ex: [["Tôi đã ăn rồi.", "Já comi."]] },
         { t: "Ainda não", b: "chưa antes do verbo.", ex: [["Tôi chưa ăn.", "Ainda não comi."]] },
         { t: "Agora e depois", b: "đang: ação em curso. sẽ: futuro.", ex: [["Tôi đang đọc sách.", "Estou lendo um livro."], ["Ngày mai tôi sẽ đi.", "Amanhã eu irei."]] }
       ], q: [
@@ -3039,7 +3039,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "vi5", t: "B1: poder, dever e condição", sub: "có thể, phải, muốn, nên, nếu … thì", g: [
         { t: "Poder e querer", b: "có thể (poder), muốn (querer).", ex: [["Tôi có thể đến.", "Posso vir."], ["Tôi muốn đi.", "Quero ir."]] },
         { t: "Dever", b: "phải (ter de), nên (deveria).", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
-        { t: "Condição e conectores", b: "nếu (se) … thì (então). vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
+        { t: "Condição e conectores", b: "nếu (se) … thì (então); na fala, um dos dois pode cair. vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
       ], q: [
         m("Posso vir: Tôi （　） đến.", ["có thể", "phải", "nếu", "vì"]),
         m("Tenho de ir: Tôi （　） đi.", ["phải", "có thể", "muốn", "thì"]),
@@ -3079,14 +3079,14 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
     alphaIntro: "O árabe se escreve da direita para a esquerda, com 28 letras, todas consoantes ou vogais longas. As letras se ligam e mudam de forma conforme a posição na palavra, e as vogais curtas em geral não são escritas. Aqui você aprende a forma isolada e o nome de cada letra. O conteúdo é de árabe padrão, o da escrita e dos noticiários; a fala do dia a dia muda de país para país.",
     decks: [
       { id: "abj", t: "Alfabeto árabe", c: [["ا", "alif", "vogal: a longo; apoio da hamza"], ["ب", "ba", "consoante: b"], ["ت", "ta", "consoante: t"], ["ث", "tha", "consoante: th do inglês think"], ["ج", "jim", "consoante: j"], ["ح", "ḥa", "consoante: h forte, do fundo da garganta"], ["خ", "kha", "consoante: rr de carro"], ["د", "dal", "consoante: d"], ["ذ", "dhal", "consoante: th do inglês this"], ["ر", "ra", "consoante: r vibrante"], ["ز", "zay", "consoante: z"], ["س", "sin", "consoante: s"], ["ش", "shin", "consoante: x de xícara"], ["ص", "ṣad", "consoante: s enfático"], ["ض", "ḍad", "consoante: d enfático"], ["ط", "ṭa", "consoante: t enfático"], ["ظ", "ẓa", "consoante: z enfático"], ["ع", "ayn", "consoante: aperto no fundo da garganta"], ["غ", "ghayn", "consoante: r gutural"], ["ف", "fa", "consoante: f"], ["ق", "qaf", "consoante: k feito no fundo da garganta"], ["ك", "kaf", "consoante: k"], ["ل", "lam", "consoante: l"], ["م", "mim", "consoante: m"], ["ن", "nun", "consoante: n"], ["ه", "ha", "consoante: h suave"], ["و", "waw", "consoante: w; também u longo"], ["ي", "ya", "consoante: y; também i longo"]] },
-      { id: "voc", t: "Primeiras palavras", word: true, c: [["مرحبا", "olá", "marhaba"], ["شكرا", "obrigado", "shukran"], ["نعم", "sim", "naam"], ["لا", "não", "la"], ["بيت", "casa", "bayt"], ["ماء", "água", "ma"], ["خبز", "pão", "khubz"], ["صديق", "amigo", "sadiq"], ["عمل", "trabalho", "amal"], ["مدرسة", "escola", "madrasa"], ["اليوم", "hoje", "al-yawm"], ["غدا", "amanhã", "ghadan"], ["أمس", "ontem", "ams"], ["شارع", "rua", "shari"], ["مال", "dinheiro", "mal"], ["وقت", "tempo", "waqt"], ["طفل", "criança", "tifl"], ["امرأة", "mulher", "imraa"], ["رجل", "homem", "rajul"], ["مدينة", "cidade", "madina"], ["كتاب", "livro", "kitab"], ["سيارة", "carro", "sayyara"], ["لكن", "mas", "lakin"], ["جدا", "muito", "jiddan"]] },
+      { id: "voc", t: "Primeiras palavras", word: true, c: [["مرحبًا", "olá", "marhaba"], ["شكرًا", "obrigado", "shukran"], ["نعم", "sim", "naam"], ["لا", "não", "la"], ["بيت", "casa", "bayt"], ["ماء", "água", "ma"], ["خبز", "pão", "khubz"], ["صديق", "amigo", "sadiq"], ["عمل", "trabalho", "amal"], ["مدرسة", "escola", "madrasa"], ["اليوم", "hoje", "al-yawm"], ["غدًا", "amanhã", "ghadan"], ["أمس", "ontem", "ams"], ["شارع", "rua", "shari"], ["مال", "dinheiro", "mal"], ["وقت", "tempo", "waqt"], ["طفل", "criança", "tifl"], ["امرأة", "mulher", "imraa"], ["رجل", "homem", "rajul"], ["مدينة", "cidade", "madina"], ["كتاب", "livro", "kitab"], ["سيارة", "carro", "sayyara"], ["لكن", "mas", "lakin"], ["جدًّا", "muito", "jiddan"]] },
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["فطور", "café da manhã", "futur"], ["طعام", "comida", "taam"], ["متجر", "loja", "matjar"], ["تذكرة", "passagem, ingresso", "tadhkira"], ["رحلة", "viagem", "rihla"], ["عطلة", "férias", "utla"], ["مطبخ", "cozinha", "matbakh"], ["سوق", "mercado", "suq"], ["يسار", "esquerda", "yasar"], ["يمين", "direita", "yamin"], ["قريب", "perto", "qarib"], ["بعيد", "longe", "baid"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["تطور", "desenvolvimento", "tatawwur"], ["شركة", "empresa", "sharika"], ["راتب", "salário", "ratib"], ["نصيحة", "conselho", "nasiha"], ["نجاح", "sucesso", "najah"], ["فشل", "fracasso", "fashal"], ["محاولة", "tentativa", "muhawala"], ["ربما", "talvez", "rubbama"], ["ما زال", "ainda", "ma zala"], ["بيئة", "ambiente", "bia"], ["ضروري", "necessário", "daruri"], ["صعب", "difícil", "saab"]] }
     ],
     units: [
       { id: "ar1", t: "Cumprimentos e frases sem verbo", sub: "Saudações, pronomes, ausência de ser, gênero", g: [
         { t: "Cumprimentos e apresentação", b: "السلام عليكم é o cumprimento mais comum; responde-se وعليكم السلام.", ex: [["السلام عليكم! كيف حالك؟", "Olá! Como vai você?", "As-salamu alaykum! Kayfa haluk?"], ["اسمي آنا.", "Meu nome é Ana.", "Ismi Ana."]] },
-        { t: "Sem verbo ser no presente", b: "Basta pôr lado a lado. أنا (eu), أنتَ (você, homem), أنتِ (você, mulher), هو (ele), هي (ela), نحن (nós).", ex: [["أنا طالب.", "Sou estudante (homem).", "Ana talib."], ["هو معلم.", "Ele é professor.", "Huwa muallim."]] },
+        { t: "Sem verbo ser no presente", b: "Basta pôr lado a lado. أنا (eu), أنتَ (você, homem), أنتِ (você, mulher), هو (ele), هي (ela), نحن (nós). No plural: أنتم (vocês), هم (eles), هنّ (elas); há ainda formas de dual.", ex: [["أنا طالب.", "Sou estudante (homem).", "Ana talib."], ["هو معلم.", "Ele é professor.", "Huwa muallim."]] },
         { t: "Gênero", b: "O feminino costuma terminar em ة. Os demonstrativos concordam: هذا (este), هذه (esta).", ex: [["أنا طالبة.", "Sou estudante (mulher).", "Ana taliba."], ["هذا كتاب. هذه سيارة.", "Isto é um livro. Isto é um carro.", "Hadha kitab. Hadhihi sayyara."]] }
       ], q: [
         m("Sou estudante (homem): أنا （　）.", ["طالب", "طالبة", "طلاب", "الطالبة"]),
@@ -3101,7 +3101,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "ar2", t: "Artigo, posse e lugar", sub: "ال, sufixos de posse, construção de posse, في، على، من، إلى", g: [
         { t: "Artigo definido", b: "ال vai preso ao início da palavra. Não existe artigo indefinido.", ex: [["كتاب، الكتاب", "um livro, o livro", "kitab, al-kitab"]] },
-        { t: "Posse", b: "Sufixos: ـي (meu), ـكَ (teu), ـه (dele), ـها (dela). Entre dois nomes, basta pôr o dono depois. Ter se diz com عند.", ex: [["كتابي", "meu livro", "kitabi"], ["بيت المعلم", "a casa do professor", "bayt al-muallim"], ["عندي سيارة.", "Tenho um carro.", "Indi sayyara."]] },
+        { t: "Posse", b: "Sufixos: ـي (meu), ـكَ (teu), ـه (dele), ـها (dela). Entre dois nomes, basta pôr o dono depois, e o primeiro fica sem ال: بيت المعلم (a casa do professor). Ter se diz com عند.", ex: [["كتابي", "meu livro", "kitabi"], ["بيت المعلم", "a casa do professor", "bayt al-muallim"], ["عندي سيارة.", "Tenho um carro.", "Indi sayyara."]] },
         { t: "Lugar", b: "في (em), على (sobre), من (de), إلى (para).", ex: [["أنا في البيت.", "Estou em casa.", "Ana fi al-bayt."], ["الكتاب على الطاولة.", "O livro está sobre a mesa.", "Al-kitab ala at-tawila."]] }
       ], q: [
         m("O livro:", ["الكتاب", "كتاب", "كتابي", "كتابه"]),
@@ -3115,7 +3115,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("A casa do professor.", ["بيت", "المعلم"])
       ] },
       { id: "ar3", t: "Presente e perguntas", sub: "Conjugação por prefixo, لا, palavras interrogativas, gostar", g: [
-        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-arabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
+        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos). No feminino e no plural entram também sufixos: تدرسين (você, mulher), يدرسون (eles).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-arabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
         { t: "Negação e perguntas", b: "لا nega o presente. هل abre a pergunta de sim ou não. من (quem), ماذا (o quê), أين (onde), متى (quando), لماذا (por quê).", ex: [["لا أفهم.", "Não entendo.", "La afham."], ["أين تسكن؟", "Onde você mora?", "Ayna taskun?"]] },
         { t: "Gostar", b: "أحب: eu gosto de, eu amo.", ex: [["أحب الشاي.", "Gosto de chá.", "Uhibb ash-shay."]] }
       ], q: [
@@ -3131,20 +3131,20 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "ar4", t: "A2: passado e futuro", sub: "Passado por sufixo, لم, سـ e سوف", g: [
         { t: "Passado", b: "A pessoa aparece no sufixo: درستُ (estudei), درستَ (você estudou), درسَ (ele estudou), درسَتْ (ela estudou), درسنا (estudamos).", ex: [["درست العربية.", "Estudei árabe.", "Darastu al-arabiyya."], ["ذهبت إلى المدرسة.", "Fui à escola.", "Dhahabtu ila al-madrasa."]] },
-        { t: "Negar o passado", b: "لم seguido do verbo na forma do presente.", ex: [["لم أذهب.", "Não fui.", "Lam adhhab."]] },
-        { t: "Futuro", b: "سـ preso ao verbo, ou سوف antes dele.", ex: [["سأذهب غدا.", "Irei amanhã.", "Sa-adhhab ghadan."]] }
+        { t: "Negar o passado", b: "لم seguido do verbo na forma do presente, no modo jussivo, que na escrita sem vogais quase sempre fica igual.", ex: [["لم أذهب.", "Não fui.", "Lam adhhab."]] },
+        { t: "Futuro", b: "سـ preso ao verbo, ou سوف antes dele.", ex: [["سأذهب غدًا.", "Irei amanhã.", "Sa-adhhab ghadan."]] }
       ], q: [
         m("Estudamos (passado):", ["درسنا", "ندرس", "درست", "يدرس"]),
         m("Fui à escola: （　） إلى المدرسة.", ["ذهبت", "أذهب", "سأذهب", "يذهب"]),
         m("Não fui: （　） أذهب.", ["لم", "لا", "هل", "سوف"]),
-        m("Irei amanhã: （　） غدا.", ["سأذهب", "ذهبت", "لم أذهب", "يذهب"]),
+        m("Irei amanhã: （　） غدًا.", ["سأذهب", "ذهبت", "لم أذهب", "يذهب"]),
         m("A palavra que, antes do verbo, indica futuro:", ["سوف", "لم", "هل", "في"]),
-        m("Ontem:", ["أمس", "غدا", "اليوم", "الآن"]),
-        o("Irei amanhã.", ["سأذهب", "غدا"]),
+        m("Ontem:", ["أمس", "غدًا", "اليوم", "الآن"]),
+        o("Irei amanhã.", ["سأذهب", "غدًا"]),
         o("Fui à escola.", ["ذهبت", "إلى", "المدرسة"])
       ] },
       { id: "ar5", t: "B1: querer, dever, poder e condição", sub: "أن, يجب, أستطيع, لن, إذا, conectores", g: [
-        { t: "Querer, dever e poder", b: "O segundo verbo vem depois de أن: أريد أن (quero), يجب أن (é preciso), أستطيع أن (consigo).", ex: [["أريد أن أذهب.", "Quero ir.", "Urid an adhhab."], ["يجب أن أذهب.", "Preciso ir.", "Yajib an adhhab."]] },
+        { t: "Querer, dever e poder", b: "O segundo verbo vem depois de أن: أريد أن (quero), يجب أن (é preciso), أستطيع أن (consigo). Depois de أن, o verbo vai para o subjuntivo.", ex: [["أريد أن أذهب.", "Quero ir.", "Urid an adhhab."], ["يجب أن أذهب.", "Preciso ir.", "Yajib an adhhab."]] },
         { t: "Negar o futuro", b: "لن antes do verbo.", ex: [["لن أذهب.", "Não irei.", "Lan adhhab."]] },
         { t: "Condição e conectores", b: "إذا (se), لأن (porque), لكن (mas), لذلك (por isso).", ex: [["إذا أمطرت، لن أذهب.", "Se chover, não irei.", "Idha amtarat, lan adhhab."]] }
       ], q: [
@@ -3183,18 +3183,18 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
   DATA.ta = {
     name: "Tâmil", native: "தமிழ்", tts: "ta-IN", goal: "CEFR B1", gate: "வாசல்", group: "ot", sub: "dravídica", re: "[\\u0B80-\\u0BFF]",
     menu: { alfabeto: "Escrita tâmil", trilha: "Trilha A1 a B1", escrita: "Escrita tâmil" },
-    alphaIntro: "O tâmil tem escrita própria, da esquerda para a direita, com 12 vogais e 18 consoantes. Cada consoante já traz a vogal a, e um ponto em cima (்) tira essa vogal. Diferente do hindi, não há letras separadas para sons com sopro, e a mesma letra க pode soar k ou g conforme a posição. O conteúdo segue o tâmil formal, o da escrita; a fala do dia a dia encurta muitas formas.",
+    alphaIntro: "O tâmil tem escrita própria, da esquerda para a direita, com 12 vogais e 18 consoantes. Cada consoante já traz a vogal a, e um ponto em cima (்) tira essa vogal. Diferente do hindi, não há letras separadas para sons com sopro, e a mesma letra க pode soar k ou g conforme a posição. O conteúdo segue o tâmil formal, o da escrita; a fala do dia a dia encurta muitas formas. Na leitura em letras latinas, vogal dobrada é vogal longa (aa, ii, uu, ee, oo) e ponto embaixo marca consoante retroflexa (ṭ, ḍ, ṇ, ḷ). Como a escrita não separa k de g, t de d nem p de b, a leitura segue a pronúncia: som surdo no começo da palavra e quando a letra vem dobrada, sonoro entre vogais e depois de nasal; ச soa s, e ch quando dobrada.",
     decks: [
       { id: "tam", t: "Escrita tâmil", c: [["அ", "a", "vogal"], ["ஆ", "aa", "vogal"], ["இ", "i", "vogal"], ["ஈ", "ii", "vogal"], ["உ", "u", "vogal"], ["ஊ", "uu", "vogal"], ["எ", "e", "vogal"], ["ஏ", "ee", "vogal"], ["ஐ", "ai", "vogal"], ["ஒ", "o", "vogal"], ["ஓ", "oo", "vogal"], ["ஔ", "au", "vogal"], ["க", "ka", "consoante"], ["ங", "nga", "consoante"], ["ச", "cha", "consoante"], ["ஞ", "nya", "consoante"], ["ட", "ṭa", "consoante retroflexa"], ["ண", "ṇa", "consoante retroflexa"], ["த", "ta", "consoante"], ["ந", "na", "consoante"], ["ப", "pa", "consoante"], ["ம", "ma", "consoante"], ["ய", "ya", "consoante"], ["ர", "ra", "consoante"], ["ல", "la", "consoante"], ["வ", "va", "consoante"], ["ழ", "zha", "consoante retroflexa: som próprio do tâmil, entre r e l"], ["ள", "ḷa", "consoante retroflexa"], ["ற", "ṟa", "consoante: r forte"], ["ன", "ṉa", "consoante: n do fim de palavra"]] },
       { id: "voc", t: "Primeiras palavras", word: true, c: [["வணக்கம்", "olá", "vanakkam"], ["நன்றி", "obrigado", "nandri"], ["ஆம்", "sim", "am"], ["இல்லை", "não", "illai"], ["வீடு", "casa", "vidu"], ["தண்ணீர்", "água", "tannir"], ["ரொட்டி", "pão", "rotti"], ["நண்பன்", "amigo", "nanban"], ["வேலை", "trabalho", "velai"], ["பள்ளி", "escola", "palli"], ["இன்று", "hoje", "indru"], ["நாளை", "amanhã", "nalai"], ["நேற்று", "ontem", "netru"], ["தெரு", "rua", "teru"], ["பணம்", "dinheiro", "panam"], ["நேரம்", "tempo", "neram"], ["குழந்தை", "criança", "kuzhandai"], ["பெண்", "mulher", "pen"], ["ஆண்", "homem", "an"], ["நகரம்", "cidade", "nagaram"], ["புத்தகம்", "livro", "puttagam"], ["வண்டி", "carro, veículo", "vandi"], ["ஆனால்", "mas", "anal"], ["மிகவும்", "muito", "migavum"]] },
-      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["காலை உணவு", "café da manhã", "kalai unavu"], ["உணவு", "comida", "unavu"], ["கடை", "loja", "kadai"], ["சீட்டு", "passagem, bilhete", "chittu"], ["பயணம்", "viagem", "payanam"], ["விடுமுறை", "férias, feriado", "vidumurai"], ["சமையலறை", "cozinha", "samaiyalarai"], ["சந்தை", "mercado", "sandai"], ["இடது", "esquerda", "idadu"], ["வலது", "direita", "valadu"], ["அருகில்", "perto", "arugil"], ["தூரம்", "longe, distância", "turam"]] },
-      { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["வளர்ச்சி", "desenvolvimento", "valarchi"], ["நிறுவனம்", "empresa", "niruvanam"], ["சம்பளம்", "salário", "sambalam"], ["அறிவுரை", "conselho", "arivurai"], ["வெற்றி", "sucesso, vitória", "vetri"], ["தோல்வி", "fracasso, derrota", "tolvi"], ["முயற்சி", "tentativa, esforço", "muyarchi"], ["ஒருவேளை", "talvez", "oruvelai"], ["இன்னும்", "ainda", "innum"], ["சூழல்", "ambiente", "suzhal"], ["அவசியம்", "necessário", "avasiyam"], ["கடினம்", "difícil", "kadinam"]] }
+      { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["காலை உணவு", "café da manhã", "kalai unavu"], ["உணவு", "comida", "unavu"], ["கடை", "loja", "kadai"], ["பயணச்சீட்டு", "passagem (de viagem)", "chittu"], ["பயணம்", "viagem", "payanam"], ["விடுமுறை", "férias, feriado", "vidumurai"], ["சமையலறை", "cozinha", "samaiyalarai"], ["சந்தை", "mercado", "sandai"], ["இடது", "esquerda", "idadu"], ["வலது", "direita", "valadu"], ["அருகில்", "perto", "arugil"], ["தூரம்", "longe, distância", "turam"]] },
+      { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["வளர்ச்சி", "desenvolvimento", "valarchi"], ["நிறுவனம்", "empresa", "niruvanam"], ["சம்பளம்", "salário", "sambalam"], ["அறிவுரை", "conselho", "arivurai"], ["வெற்றி", "sucesso, vitória", "vetri"], ["தோல்வி", "fracasso, derrota", "tolvi"], ["முயற்சி", "tentativa, esforço", "muyarchi"], ["ஒருவேளை", "talvez", "oruvelai"], ["இன்னும்", "ainda", "innum"], ["சூழல்", "ambiente", "suzhal"], ["அவசியம்", "necessidade; necessário", "avasiyam"], ["கடினம்", "dificuldade; difícil", "kadinam"]] }
     ],
     units: [
       { id: "ta1", t: "Cumprimentos e frases sem verbo", sub: "Saudações, pronomes, ausência de ser, இல்லை", g: [
         { t: "Cumprimentos e apresentação", b: "வணக்கம் vale para chegar e para sair.", ex: [["வணக்கம்! நீங்கள் எப்படி இருக்கிறீர்கள்?", "Olá! Como vai o senhor?", "Vanakkam! Ningal eppadi irukkirirgal?"], ["என் பெயர் அனா.", "Meu nome é Ana.", "En peyar Ana."]] },
         { t: "Sem verbo ser", b: "Basta pôr lado a lado. A negação é இல்லை, no fim.", ex: [["நான் மாணவன்.", "Sou estudante (homem).", "Nan manavan."], ["நான் மாணவி.", "Sou estudante (mulher).", "Nan manavi."], ["இது புத்தகம் இல்லை.", "Isto não é um livro.", "Idu puttagam illai."]] },
-        { t: "Pronomes", b: "நான் (eu), நீ (você, íntimo), நீங்கள் (o senhor; vocês), அவன் (ele), அவள் (ela), அவர் (ele ou ela, com respeito), நாங்கள் (nós). இது (isto), அது (aquilo).", ex: [["அது வீடு.", "Aquilo é uma casa.", "Adu vidu."]] }
+        { t: "Pronomes", b: "நான் (eu), நீ (você, íntimo), நீங்கள் (o senhor; vocês), அவன் (ele), அவள் (ela), அவர் (ele ou ela, com respeito), நாங்கள் (nós, sem quem ouve), நாம் (nós, com quem ouve). இது (isto), அது (aquilo).", ex: [["அது வீடு.", "Aquilo é uma casa.", "Adu vidu."]] }
       ], q: [
         m("Sou estudante (homem): நான் （　）.", ["மாணவன்", "மாணவி", "புத்தகம்", "வீடு"]),
         m("Sou estudante (mulher): நான் （　）.", ["மாணவி", "மாணவன்", "பெயர்", "ஆண்"]),
@@ -3208,8 +3208,8 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "ta2", t: "Casos, posse e plural", sub: "Lugar em -இல், posse, dativo, ter, plural -கள்", g: [
         { t: "Lugar", b: "O sufixo -இல் indica onde. மேல் depois do nome quer dizer em cima de.", ex: [["நான் வீட்டில் இருக்கிறேன்.", "Estou em casa.", "Nan vittil irukkiren."], ["புத்தகம் மேசை மேல் இருக்கிறது.", "O livro está em cima da mesa.", "Puttagam mesai mel irukkiradu."]] },
-        { t: "Posse e ter", b: "என் (meu), உங்கள் (seu). Para ter algo consigo, usa-se -இடம் com இருக்கிறது.", ex: [["என் வீடு", "minha casa", "en vidu"], ["என்னிடம் புத்தகம் இருக்கிறது.", "Tenho um livro.", "Ennidam puttagam irukkiradu."]] },
-        { t: "Plural e dativo", b: "O plural leva -கள். O dativo, -க்கு, marca para quem: எனக்கு (a mim).", ex: [["புத்தகங்கள்", "livros", "puttagangal"], ["எனக்கு", "a mim, para mim", "enakku"]] }
+        { t: "Posse e ter", b: "என் (meu), உங்கள் (seu). Para ter algo consigo, usa-se -இடம் com இருக்கிறது; para parentes, usa-se o dativo (எனக்கு), visto a seguir.", ex: [["என் வீடு", "minha casa", "en vidu"], ["என்னிடம் புத்தகம் இருக்கிறது.", "Tenho um livro.", "Ennidam puttagam irukkiradu."]] },
+        { t: "Plural e dativo", b: "O plural leva -கள்; o -ம் final vira -ங்: புத்தகம், புத்தகங்கள். O dativo, -க்கு, marca para quem: எனக்கு (a mim).", ex: [["புத்தகங்கள்", "livros", "puttagangal"], ["எனக்கு", "a mim, para mim", "enakku"]] }
       ], q: [
         m("Estou em casa: நான் （　） இருக்கிறேன்.", ["வீட்டில்", "வீடு", "வீடுகள்", "வீட்டுக்கு"]),
         m("Minha casa: （　） வீடு", ["என்", "நான்", "எனக்கு", "என்னிடம்"]),
@@ -3252,7 +3252,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "ta5", t: "B1: poder, dever e condição", sub: "முடியும், வேண்டும், -ஆல், conectores", g: [
         { t: "Poder", b: "Quem pode leva -ஆல்: என்னால் … முடியும்.", ex: [["என்னால் வர முடியும்.", "Posso vir.", "Ennal vara mudiyum."]] },
         { t: "Dever e querer", b: "O infinitivo mais வேண்டும்.", ex: [["நான் போக வேண்டும்.", "Preciso ir.", "Nan poga vendum."]] },
-        { t: "Condição e conectores", b: "O verbo em -ஆல் marca o se. ஆனால் (mas), ஏனென்றால் (porque).", ex: [["மழை பெய்தால், நான் வர மாட்டேன்.", "Se chover, não virei.", "Mazhai peydal, nan vara matten."]] }
+        { t: "Condição e conectores", b: "-ஆல் preso à forma do passado marca o se: பெய்தது (choveu), பெய்தால் (se chover). ஆனால் (mas), ஏனென்றால் (porque).", ex: [["மழை பெய்தால், நான் வர மாட்டேன்.", "Se chover, não virei.", "Mazhai peydal, nan vara matten."]] }
       ], q: [
         m("Posso vir: என்னால் வர （　）.", ["முடியும்", "வேண்டும்", "இல்லை", "மாட்டேன்"]),
         m("Preciso ir: நான் போக （　）.", ["வேண்டும்", "முடியும்", "பிடிக்கும்", "இல்லை"]),
@@ -3273,13 +3273,44 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       { id: "B1", t: "CEFR B1", spec: "Modalidade e condição. Os níveis B2 e C1 entram depois da revisão.", can: "Dizer o que pode e precisa fazer.", u: ["ta5"] }
     ],
     culture: [
-      { id: "ta-c1", lv: 0, cat: "lingua", t: "Uma língua clássica viva", b: "O tâmil é a mais antiga das línguas dravídicas com literatura contínua, com textos de cerca de dois mil anos, e foi a primeira a receber da Índia o título de língua clássica, em 2004. É oficial no estado de Tamil Nadu, no Sri Lanka e em Singapura." },
+      { id: "ta-c1", lv: 0, cat: "lingua", t: "Uma língua clássica viva", b: "O tâmil tem a literatura mais antiga entre as línguas dravídicas, com textos de cerca de dois mil anos, e foi a primeira a receber da Índia o título de língua clássica, em 2004. É oficial no estado de Tamil Nadu, no Sri Lanka e em Singapura." },
       { id: "ta-c2", lv: 0, cat: "lingua", t: "Escrito e falado", b: "O tâmil dos livros e dos discursos é bem diferente do tâmil da conversa, que encurta terminações e muda sons. Quem aprende pelo formal é entendido por todos, mas precisa de tempo para acompanhar a fala rápida." },
       { id: "ta-c3", lv: 0, cat: "regioes", t: "Da Índia à diáspora", b: "Além de Tamil Nadu e do norte e leste do Sri Lanka, há comunidades antigas na Malásia, em Singapura, nas ilhas Maurício e na África do Sul. Chennai, Madurai e Jaffna têm sotaques e vocabulário próprios." },
       { id: "ta-c4", lv: 0, cat: "folclore", t: "Pongal e o Tirukkural", b: "O Pongal, em meados de janeiro, é a festa da colheita: cozinha-se arroz novo com leite até transbordar, sinal de fartura. O Tirukkural, de Tiruvalluvar, reúne 1.330 dísticos sobre virtude, governo e amor e é citado no dia a dia." },
       { id: "ta-c5", lv: 0, cat: "historia", t: "Reinos do sul e comércio marítimo", b: "Os reinos Chera, Chola e Pandya dominaram o sul da Índia. No século XI, os Chola levaram expedições navais até o Sudeste Asiático e ergueram o grande templo de Thanjavur. O estado de Madras passou a se chamar Tamil Nadu em 1969." }
     ]
   };
+  /* Leitura em letras latinas gerada da escrita, por regra: vogal longa dobrada, retroflexas com ponto embaixo,
+     oclusivas sonoras entre vogais e depois de nasal, ற்ற = tr, ன்ற = ndr. */
+  const V = { "அ": "a", "ஆ": "aa", "இ": "i", "ஈ": "ii", "உ": "u", "ஊ": "uu", "எ": "e", "ஏ": "ee", "ஐ": "ai", "ஒ": "o", "ஓ": "oo", "ஔ": "au" },
+    M = { "ா": "aa", "ி": "i", "ீ": "ii", "ு": "u", "ூ": "uu", "ெ": "e", "ே": "ee", "ை": "ai", "ொ": "o", "ோ": "oo", "ௌ": "au" },
+    C = { "ங": "ng", "ஞ": "ny", "ண": "ṇ", "ந": "n", "ம": "m", "ன": "n", "ய": "y", "ர": "r", "ல": "l", "வ": "v", "ழ": "zh", "ள": "ḷ", "ற": "r", "ஜ": "j", "ஷ": "ṣh", "ஸ": "s", "ஹ": "h", "ஶ": "sh" },
+    S = { "க": ["k", "g"], "ச": ["s", "s"], "ட": ["ṭ", "ḍ"], "த": ["t", "d"], "ப": ["p", "b"] }, NAS = "ஙஞணநமன",
+    NAMES = { anaa: "Anaa", "peḍroo": "Peṭroo", tamizh: "Tamizh", pireesililirundu: "Pireesililirundu" };
+  function word(t) { const a = [...t], k = []; /* k: [letra, vogal ou null] */
+    for (let i = 0; i < a.length; i++) { const ch = a[i], nx = a[i + 1];
+      if (V[ch]) k.push([null, V[ch]]);
+      else if (C[ch] || S[ch]) { if (nx === "்") { k.push([ch, null]); i++; } else if (M[nx]) { k.push([ch, M[nx]]); i++; } else k.push([ch, "a"]); }
+      else k.push([null, ch]); }
+    let out = "";
+    for (let i = 0; i < k.length; i++) { const [c, v] = k[i], p = k[i - 1], n = k[i + 1]; let x = "";
+      if (!c) { out += v; continue; }
+      const gem = (p && p[0] === c && p[1] === null) || (v === null && n && n[0] === c);
+      if (c === "ற") x = gem ? (v === null ? "t" : "r") : p && p[0] === "ன" && p[1] === null ? "dr" : "r";
+      else if (c === "ச") x = gem ? "ch" : p && p[0] === "ஞ" && p[1] === null ? "j" : p && p[1] === null && "டற".includes(p[0]) ? "ch" : "s";
+      else if (S[c]) { const afterNasal = p && p[1] === null && NAS.includes(p[0]), afterStop = p && p[1] === null && (S[p[0]] || p[0] === "ற");
+        x = S[c][!p || gem || afterStop || (v === null && n && (S[n[0]] || n[0] === "ற")) ? 0 : (afterNasal || p[1] !== null || p[1] === null) ? 1 : 0]; }
+      else if (c === "ங" && v === null && n && n[0] === "க") x = "n";
+      else if (c === "ஞ" && v === null && n && n[0] === "ச") x = "n";
+      else x = C[c];
+      out += x + (v || ""); }
+    return out; }
+  function rom(t, sentence) { let out = t.replace(/[\u0B80-\u0BFF]+/g, word).replace(/[a-zṭḍṇḷṣ]+/g, w => NAMES[w] || w);
+    return sentence ? out.replace(/(^|[.!?] )([a-zṭḍṇḷṣ])/g, (x, p, c) => p + c.toUpperCase()) : out; }
+  const D = DATA.ta;
+  D.decks.filter(d => d.word).forEach(d => d.c.forEach(c => { c[2] = rom(c[0]); }));
+  D.units.forEach(u => u.g.forEach(g => g.ex.forEach(e => { e[2] = rom(e[0], /[.!?]$/.test(e[0])); })));
+  D.dialogs.forEach(d => d.l.forEach(x => { x[3] = rom(x[1], true); }));
 })();
 
 /* Kanmon - pacote de télugo (dravídica). Escada: CEFR A1 a B1 nesta primeira versão.
