@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6093750394, commit eafe736.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 447f87daec, commit b74203b.
 
 ## Resumo
 
@@ -9,9 +9,9 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6093750394, commit eaf
 - Linhas de revisão: 4990
 - Testes: 431 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
-- Auditoria por modelos: 2 idiomas com resposta, 27 linhas apontadas, 1 por dois ou mais modelos
+- Auditoria por modelos: 2 idiomas com resposta, 28 linhas apontadas, 4 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 23
+- Correções registradas: 25
 
 ## Estado por idioma
 
@@ -36,7 +36,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6093750394, commit eaf
 | Vietnamita | CEFR A1 até B1 | 5 | 251 | 157 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Árabe | CEFR A1 até B1 | 5 | 329 | 170 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | gemini | 18 | 0 | auditado por modelos |
+| Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | deepseek, gemini | 19 | 0 | auditado por modelos |
 
 ## Erros da auditoria automática
 
@@ -52,3 +52,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
+| 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |

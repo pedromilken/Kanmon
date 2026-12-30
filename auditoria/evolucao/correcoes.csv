@@ -22,3 +22,5 @@
 "2026-12-30","te","deck.voc-B1.అవసరం","modelo","gemini","necessário","necessidade; necessário","A palavra é substantivo"
 "2026-12-30","te","deck.voc-B1.కష్టం","modelo","gemini","difícil","dificuldade; difícil","A palavra é substantivo"
 "2026-12-30","te","alphaIntro","modelo","gemini","sem aviso","Aviso de que a leitura das palavras não marca duração de vogal nem retroflexas","Quatro apontamentos sobre a mesma convenção; decisão final fica com o especialista"
+"2026-12-30","te","te2.g1","modelo","deepseek","Ter: dativo com ఉంది","Acrescentado: com mais de uma coisa, ఉన్నాయి","O verbo concorda com a coisa possuída"
+"2026-12-30","te","te4.g1","modelo","deepseek","A ação em curso leva -తున్నాను","-తున్నా- mais a terminação da pessoa; exemplo చదువుతున్నాడు","A forma anterior valia só para eu"

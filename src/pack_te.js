@@ -30,7 +30,7 @@
       ] },
       { id: "te2", t: "Lugar, posse e plural", sub: "-లో, posse, dativo, ter e não ter, plural -లు", g: [
         { t: "Lugar", b: "O sufixo -లో indica em ou dentro de. మీద depois do nome quer dizer em cima de.", ex: [["నేను ఇంట్లో ఉన్నాను.", "Estou em casa.", "Nenu intlo unnanu."], ["పుస్తకం బల్ల మీద ఉంది.", "O livro está em cima da mesa.", "Pustakam balla mida undi."]] },
-        { t: "Posse, ter e não ter", b: "నా (meu), మీ (seu), antes do substantivo; sozinho, é meu se diz నాది. Ter: quem tem vai no dativo, com ఉంది; não ter, com లేదు.", ex: [["నా ఇల్లు", "minha casa", "na illu"], ["నాకు ఒక పుస్తకం ఉంది.", "Tenho um livro.", "Naku oka pustakam undi."], ["నాకు డబ్బు లేదు.", "Não tenho dinheiro.", "Naku dabbu ledu."]] },
+        { t: "Posse, ter e não ter", b: "నా (meu), మీ (seu), antes do substantivo; sozinho, é meu se diz నాది. Ter: quem tem vai no dativo, com ఉంది; com mais de uma coisa, ఉన్నాయి (నాకు పుస్తకాలు ఉన్నాయి, tenho livros). Não ter: లేదు.", ex: [["నా ఇల్లు", "minha casa", "na illu"], ["నాకు ఒక పుస్తకం ఉంది.", "Tenho um livro.", "Naku oka pustakam undi."], ["నాకు డబ్బు లేదు.", "Não tenho dinheiro.", "Naku dabbu ledu."]] },
         { t: "Plural", b: "O plural leva -లు. Palavras em -ం trocam o final por -ాలు: పుస్తకం, పుస్తకాలు. Algumas mudam mais: ఇల్లు, ఇళ్ళు (casas).", ex: [["పుస్తకాలు", "livros", "pustakalu"]] }
       ], q: [
         m("Estou em casa: నేను （　） ఉన్నాను.", ["ఇంట్లో", "ఇల్లు", "ఇళ్ళు", "ఇంటికి"]),
@@ -59,7 +59,7 @@
       ] },
       { id: "te4", t: "A2: passado, futuro e ação em curso", sub: "Passado, futuro, contínuo e negação do passado", g: [
         { t: "Passado", b: "నేను వెళ్ళాను (fui), నేను చదివాను (li).", ex: [["నేను నిన్న బడికి వెళ్ళాను.", "Ontem fui à escola.", "Nenu ninna badiki vellanu."]] },
-        { t: "Futuro e ação em curso", b: "వెళ్తాను serve para o hábito e para o futuro. A ação em curso leva -తున్నాను: చదువుతున్నాను (estou lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
+        { t: "Futuro e ação em curso", b: "వెళ్తాను serve para o hábito e para o futuro. A ação em curso leva -తున్నా- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
         { t: "Negar o passado", b: "A forma do verbo em -a mais లేదు, igual para todas as pessoas: వెళ్ళ + లేదు.", ex: [["నేను వెళ్ళలేదు.", "Não fui.", "Nenu vellaledu."]] }
       ], q: [
         m("Fui: నేను （　）.", ["వెళ్ళాను", "వెళ్తాను", "వెళ్ళలేదు", "చదివాను"]),
