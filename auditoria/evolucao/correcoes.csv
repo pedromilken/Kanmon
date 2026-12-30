@@ -24,3 +24,4 @@
 "2026-12-30","te","alphaIntro","modelo","gemini","sem aviso","Aviso de que a leitura das palavras não marca duração de vogal nem retroflexas","Quatro apontamentos sobre a mesma convenção; decisão final fica com o especialista"
 "2026-12-30","te","te2.g1","modelo","deepseek","Ter: dativo com ఉంది","Acrescentado: com mais de uma coisa, ఉన్నాయి","O verbo concorda com a coisa possuída"
 "2026-12-30","te","te4.g1","modelo","deepseek","A ação em curso leva -తున్నాను","-తున్నా- mais a terminação da pessoa; exemplo చదువుతున్నాడు","A forma anterior valia só para eu"
+"2026-12-30","te","todas as leituras de palavras, exemplos e diálogos","modelo","gemini | chatgpt","leituras digitadas à mão, sem marcar vogal longa nem retroflexa (miru, nillu, kudi)","leituras geradas da escrita por regra, no padrão da tabela do alfabeto (miiru, niiḷḷu, kuḍi)","Dois modelos apontaram a inconsistência; o padrão adotado ainda precisa do aval do especialista"

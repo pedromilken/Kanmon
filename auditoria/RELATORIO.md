@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 447f87daec, commit b74203b.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 25a903864b, commit 27b7878.
 
 ## Resumo
 
@@ -11,7 +11,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 447f87daec, commit b74
 - Auditoria automática: 0 erros e 0 avisos
 - Auditoria por modelos: 2 idiomas com resposta, 28 linhas apontadas, 4 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 25
+- Correções registradas: 26
 
 ## Estado por idioma
 
@@ -53,3 +53,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
 | 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
+| 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |

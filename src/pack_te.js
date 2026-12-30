@@ -5,7 +5,7 @@
   DATA.te = {
     name: "Télugo", native: "తెలుగు", tts: "te-IN", goal: "CEFR B1", gate: "ద్వారం", group: "ot", sub: "dravídica", re: "[\\u0C00-\\u0C7F]",
     menu: { alfabeto: "Escrita télugo", trilha: "Trilha A1 a B1", escrita: "Escrita télugo" },
-    alphaIntro: "O télugo tem escrita própria, de letras arredondadas, da esquerda para a direita. Cada consoante já traz a vogal a; as outras vogais viram sinais presos à consoante. Há pares de consoantes com e sem sopro, usados sobretudo em palavras vindas do sânscrito. Quase toda palavra termina em vogal. Na leitura em letras latinas das palavras e frases, a duração da vogal e as consoantes retroflexas não são marcadas; confira sempre pela escrita.",
+    alphaIntro: "O télugo tem escrita própria, de letras arredondadas, da esquerda para a direita. Cada consoante já traz a vogal a; as outras vogais viram sinais presos à consoante. Há pares de consoantes com e sem sopro, usados sobretudo em palavras vindas do sânscrito. Quase toda palavra termina em vogal. Na leitura em letras latinas, vogal dobrada é vogal longa (aa, ii, uu, ee, oo) e ponto embaixo marca consoante retroflexa (ṭ, ḍ, ṇ, ḷ), como na tabela do alfabeto.",
     decks: [
       { id: "tel", t: "Escrita télugo", c: [["అ", "a", "vogal"], ["ఆ", "aa", "vogal"], ["ఇ", "i", "vogal"], ["ఈ", "ii", "vogal"], ["ఉ", "u", "vogal"], ["ఊ", "uu", "vogal"], ["ఎ", "e", "vogal"], ["ఏ", "ee", "vogal"], ["ఐ", "ai", "vogal"], ["ఒ", "o", "vogal"], ["ఓ", "oo", "vogal"], ["ఔ", "au", "vogal"], ["క", "ka", "consoante"], ["ఖ", "kha", "aspirada"], ["గ", "ga", "consoante"], ["ఘ", "gha", "aspirada"], ["చ", "cha", "consoante"], ["జ", "ja", "consoante"], ["ట", "ṭa", "consoante retroflexa"], ["డ", "ḍa", "consoante retroflexa"], ["ణ", "ṇa", "consoante retroflexa"], ["త", "ta", "consoante"], ["థ", "tha", "aspirada"], ["ద", "da", "consoante"], ["ధ", "dha", "aspirada"], ["న", "na", "consoante"], ["ప", "pa", "consoante"], ["ఫ", "pha", "aspirada"], ["బ", "ba", "consoante"], ["భ", "bha", "aspirada"], ["మ", "ma", "consoante"], ["య", "ya", "consoante"], ["ర", "ra", "consoante"], ["ల", "la", "consoante"], ["వ", "va", "consoante"], ["శ", "sha", "consoante"], ["స", "sa", "consoante"], ["హ", "ha", "consoante"], ["ళ", "ḷa", "consoante retroflexa"]] },
       { id: "voc", t: "Primeiras palavras", word: true, c: [["నమస్కారం", "olá", "namaskaram"], ["ధన్యవాదాలు", "obrigado", "dhanyavadalu"], ["అవును", "sim", "avunu"], ["కాదు", "não", "kadu"], ["ఇల్లు", "casa", "illu"], ["నీళ్ళు", "água", "nillu"], ["రొట్టె", "pão", "rotte"], ["స్నేహితుడు", "amigo", "snehitudu"], ["పని", "trabalho", "pani"], ["బడి", "escola", "badi"], ["ఈరోజు", "hoje", "iroju"], ["రేపు", "amanhã", "repu"], ["నిన్న", "ontem", "ninna"], ["వీధి", "rua", "vidhi"], ["డబ్బు", "dinheiro", "dabbu"], ["సమయం", "tempo", "samayam"], ["బిడ్డ", "criança", "bidda"], ["స్త్రీ", "mulher", "stri"], ["పురుషుడు", "homem", "purushudu"], ["నగరం", "cidade", "nagaram"], ["పుస్తకం", "livro", "pustakam"], ["కారు", "carro", "karu"], ["కానీ", "mas", "kani"], ["చాలా", "muito", "chala"]] },
@@ -102,4 +102,24 @@
       { id: "te-c5", lv: 0, cat: "historia", t: "Dos Satavahana a Vijayanagara", b: "A dinastia Satavahana governou a região por volta do início da era cristã. No século XVI, o rei Krishnadevaraya, de Vijayanagara, foi patrono e autor de literatura em télugo. Andhra, criado em 1953, foi o primeiro estado indiano formado com base na língua." }
     ]
   };
+
+  /* Leitura em letras latinas gerada da própria escrita, para que nunca divirja dela.
+     Padrão: o mesmo da tabela do alfabeto. Vogal longa dobrada (aa, ii, uu, ee, oo); ponto embaixo nas retroflexas (ṭ, ḍ, ṇ, ḷ, ṣh). */
+  const V = { "అ": "a", "ఆ": "aa", "ఇ": "i", "ఈ": "ii", "ఉ": "u", "ఊ": "uu", "ఋ": "ru", "ఎ": "e", "ఏ": "ee", "ఐ": "ai", "ఒ": "o", "ఓ": "oo", "ఔ": "au" },
+    M = { "ా": "aa", "ి": "i", "ీ": "ii", "ు": "u", "ూ": "uu", "ృ": "ru", "ె": "e", "ే": "ee", "ై": "ai", "ొ": "o", "ో": "oo", "ౌ": "au" },
+    C = { "క": "k", "ఖ": "kh", "గ": "g", "ఘ": "gh", "ఙ": "ng", "చ": "ch", "ఛ": "chh", "జ": "j", "ఝ": "jh", "ఞ": "ny", "ట": "ṭ", "ఠ": "ṭh", "డ": "ḍ", "ఢ": "ḍh", "ణ": "ṇ", "త": "t", "థ": "th", "ద": "d", "ధ": "dh", "న": "n", "ప": "p", "ఫ": "ph", "బ": "b", "భ": "bh", "మ": "m", "య": "y", "ర": "r", "ఱ": "r", "ల": "l", "ళ": "ḷ", "వ": "v", "శ": "sh", "ష": "ṣh", "స": "s", "హ": "h" },
+    NAMES = { anaa: "Anaa", "peḍroo": "Peḍroo", telugu: "Telugu", brejil: "Brejil" };
+  function rom(t, sentence) { const a = [...t]; let out = "";
+    for (let i = 0; i < a.length; i++) { const ch = a[i], nx = a[i + 1];
+      if (C[ch]) { out += C[ch]; if (nx === "్") i++; else if (M[nx]) { out += M[nx]; i++; } else out += "a"; }
+      else if (V[ch]) out += V[ch];
+      else if (ch === "ం") out += !nx || !C[nx] || "పఫబభమ".includes(nx) ? "m" : "n";
+      else if (ch === "ః") out += "h";
+      else out += ch; }
+    out = out.replace(/[a-zṭḍṇḷṣ]+/g, w => NAMES[w] || w);
+    return sentence ? out.replace(/(^|[.!?] )([a-zṭḍṇḷṣ])/g, (x, p, c) => p + c.toUpperCase()) : out; }
+  const D = DATA.te;
+  D.decks.filter(d => d.word).forEach(d => d.c.forEach(c => { c[2] = rom(c[0]); }));
+  D.units.forEach(u => u.g.forEach(g => g.ex.forEach(e => { e[2] = rom(e[0], /[.!?]$/.test(e[0])); })));
+  D.dialogs.forEach(d => d.l.forEach(x => { x[3] = rom(x[1], true); }));
 })();
