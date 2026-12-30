@@ -78,8 +78,9 @@ const ALPHA = (() => {
     return out;
   }
   /* pacotes novos: lições declaradas em DATA[l].alpha como [id, título, nota, cartões] e baralhos de sinais em blocos de 5 */
+  const even = cs => { if (cs.length > 1 && cs[cs.length - 1].length < 2) cs[cs.length - 2] = cs[cs.length - 2].concat(cs.pop()); return cs; };
   function generic(l) { const D = DATA[l], out = (D.alpha || []).map(([id, t, note, cards]) => ({ id: l + "-" + id, grp: l + "-son", sec: (D.menu && D.menu.alfabeto) || "Alfabeto", t, note, cards, say: 3 }));
-    D.decks.filter(d => !d.word).forEach(dk => chunk(dk.c, 5).forEach((cs, i) => out.push({ id: dk.id + i, grp: dk.id, sec: dk.t, t: cs.map(c => c[0]).join(" "), cards: cs, deck: dk.id, ideo: !ENGINE.alphaDeck(dk) }))); return out; }
+    D.decks.filter(d => !d.word).forEach(dk => even(chunk(dk.c, 5)).forEach((cs, i) => out.push({ id: dk.id + i, grp: dk.id, sec: dk.t, t: cs.map(c => c[0]).join(" "), cards: cs, deck: dk.id, ideo: !ENGINE.alphaDeck(dk) }))); return out; }
   const BUILD = { ja, zh, ko, fil };
   const INTRO = {
     ja: "O japonês usa três escritas ao mesmo tempo. O hiragana (46 sinais) escreve terminações e palavras nativas; o katakana (46) escreve palavras estrangeiras; os kanji carregam o sentido. Comece pelo hiragana: cada sinal é uma sílaba inteira. Vogais longas dobram a duração, e o っ pequeno dobra a consoante seguinte.",

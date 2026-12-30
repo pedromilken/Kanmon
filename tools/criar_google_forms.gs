@@ -306,7 +306,17 @@ var F = {
     "Japonês",
     "Mandarim",
     "Coreano",
-    "Tagalo"
+    "Tagalo",
+    "Inglês",
+    "Espanhol",
+    "Francês",
+    "Alemão",
+    "Russo",
+    "Hindi",
+    "Urdu",
+    "Bengali",
+    "Marati",
+    "Punjabi"
    ],
    "note": "As traduções da ferramenta estão em português. Se você não lê português, avalie o texto no idioma e ignore as perguntas sobre tradução.",
    "sw": "English"
@@ -350,7 +360,17 @@ var F = {
     "Japanese",
     "Mandarin",
     "Korean",
-    "Tagalog"
+    "Tagalog",
+    "English",
+    "Spanish",
+    "French",
+    "German",
+    "Russian",
+    "Hindi",
+    "Urdu",
+    "Bengali",
+    "Marathi",
+    "Punjabi"
    ],
    "note": "Translations in the tool are in Portuguese. If you do not read Portuguese, rate the text in the language and skip the questions about translation.",
    "sw": "Português"

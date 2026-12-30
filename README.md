@@ -216,6 +216,20 @@ Totais com os oito idiomas: 73 portões, 694 questões autorais e 5.139 exercíc
 
 Para acrescentar um idioma: copie um pacote, troque o conteúdo, inclua o arquivo na lista `order` de `build.py` (e nas listas de `tests.js` e `tools/review.js`) e defina a cor `--<código>` em `src/style.css`.
 
+## Indo-europeias: russo e línguas indo-áricas
+
+Seis pacotes entraram depois dos quatro primeiros: russo (cirílico, A1 a C1), hindi (devanágari, A1 a C1), urdu (escrita da direita para a esquerda), bengali, marati e punjabi em gurmukhi (os quatro últimos de A1 a B1). Cada um traz lições da escrita, vocabulário por nível, diálogo e notas de língua, regiões, folclore, religião e história. O conteúdo foi escrito sem falante nativo e precisa de revisão antes de ser divulgado a alunos.
+
+## Auditoria por outros modelos
+
+Antes da revisão por especialistas, o conteúdo pode passar por outros modelos de linguagem (Gemini, GPT, DeepSeek, Qwen):
+
+1. `node tools/auditoria_llm.js` gera um arquivo por idioma em `auditoria/`, com as instruções e as linhas da planilha de revisão.
+2. Envie o arquivo ao modelo e salve a resposta em `auditoria/respostas/<idioma>-<modelo>.csv` (por exemplo, `hi-gemini.csv`).
+3. `node tools/juntar_auditoria.js hi` grava `review/kanmon-revisao-hi-auditada.csv`, com as linhas apontadas no topo, ordenadas pelo número de modelos que concordam.
+
+A auditoria por modelo é triagem: indica ao especialista por onde começar e não altera o conteúdo.
+
 ## Aplicativo instalável (PWA)
 
 O site funciona como aplicativo: `manifest.webmanifest`, os ícones em `icons/` e o service worker `sw.js` (gerado por `build.py`, com uma versão a cada build) guardam a ferramenta no aparelho, que passa a abrir pelo ícone, em tela cheia e sem internet. No Android e no computador, o navegador oferece a instalação, e há um botão em Mais > Ajustes; no iPhone, é pelo menu Compartilhar do Safari, em Adicionar à Tela de Início. Sem conexão, o tutor de IA não funciona e o áudio depende das vozes instaladas no aparelho.

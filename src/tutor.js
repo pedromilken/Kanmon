@@ -37,7 +37,7 @@ const TUTOR = (() => {
      e isso pesa mais em línguas de escrita não latina; por isso a forma é conferida por regra, e não pelo próprio modelo. */
   const SCRIPT = { ja: s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7af]/.test(s), zh: s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(s), ko: s => /[\uac00-\ud7af]/.test(s) && !/[\u3040-\u30ff]/.test(s), fil: s => /[A-Za-z]/.test(s) && !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(s) };
   function parseItems(text, tl) {
-    const form = SCRIPT[tl] || (DATA[tl] && DATA[tl].latin ? SCRIPT.fil : (() => true));
+    const form = SCRIPT[tl] || (DATA[tl] && DATA[tl].latin ? SCRIPT.fil : DATA[tl] && DATA[tl].re ? (s => new RegExp(DATA[tl].re).test(s)) : (() => true));
     const m = String(text).match(/\[[\s\S]*\]/); if (!m) return [];
     let arr; try { arr = JSON.parse(m[0]); } catch (e) { return []; }
     return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && new Set(x.o.map(String)).size === 4 && x.q.length < 300 && /[（(]\s*[)）]/.test(x.q.replace(/\u3000/g, " ")) && form(x.q) && x.o.every(o => form(String(o))))

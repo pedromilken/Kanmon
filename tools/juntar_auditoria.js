@@ -1,0 +1,28 @@
+/* Junta as respostas dos modelos à planilha de revisão de um idioma.
+   Uso: node tools/juntar_auditoria.js hi
+   Lê review/kanmon-revisao-hi.csv e todos os arquivos auditoria/respostas/hi-*.csv (o trecho depois do hífen é o nome do modelo).
+   Grava review/kanmon-revisao-hi-auditada.csv, com as colunas "modelos_que_apontaram" e "auditoria" e as linhas apontadas no topo,
+   ordenadas pelo número de modelos que concordam. Nada no conteúdo é alterado: a decisão é do especialista. */
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), l = process.argv[2];
+if (!l) { console.log("Informe o idioma, por exemplo: node tools/juntar_auditoria.js hi"); process.exit(1); }
+function parse(txt) { txt = txt.replace(/^\ufeff/, ""); const m = txt.match(/```(?:csv)?\s*\n([\s\S]*?)```/); if (m) txt = m[1]; const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < txt.length; i++) { const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(cur); cur = ""; } else if (ch === "\n") { row.push(cur.replace(/\r$/, "")); rows.push(row); row = []; cur = ""; } else cur += ch; }
+  if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter(r => r.some(x => x.trim())); }
+const cell = s => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+const base = parse(fs.readFileSync(path.join(root, "review", `kanmon-revisao-${l}.csv`), "utf8")), H = base.shift(), ids = new Set(base.map(r => r[0]));
+const rdir = path.join(root, "auditoria", "respostas"), files = fs.existsSync(rdir) ? fs.readdirSync(rdir).filter(f => f.startsWith(l + "-") && f.endsWith(".csv")) : [];
+if (!files.length) { console.log(`Nenhuma resposta em auditoria/respostas/${l}-*.csv`); process.exit(1); }
+const notes = {}; let unknown = 0;
+for (const f of files) { const model = f.slice(l.length + 1, -4), rows = parse(fs.readFileSync(path.join(rdir, f), "utf8")), h = rows.shift().map(x => x.trim().toLowerCase()), ix = k => h.indexOf(k); let n = 0;
+  for (const r of rows) { const id = (r[ix("id")] || "").trim(); if (!id || id === "RESUMO") continue; if (!ids.has(id)) { unknown++; continue; }
+    const g = k => ix(k) >= 0 ? (r[ix(k)] || "").trim() : ""; (notes[id] = notes[id] || []).push({ model, v: g("veredito"), c: g("correcao"), a: g("tambem_serve"), m: g("comentario") }); n++; }
+  console.log(model + ":", n, "linhas apontadas"); }
+const W = { erro: 3, duvida: 2, estilo: 1 }, score = id => (notes[id] || []).length * 10 + Math.max(0, ...(notes[id] || []).map(x => W[x.v] || 0));
+const out = base.map((r, i) => ({ r, i })).sort((a, b) => score(b.r[0]) - score(a.r[0]) || a.i - b.i).map(({ r }) => { const ns = notes[r[0]] || [];
+  return r.concat([ns.map(x => x.model).join(" | "), ns.map(x => `${x.model} [${x.v || "?"}]${x.c ? " correção: " + x.c : ""}${x.a ? " também serve: " + x.a : ""}${x.m ? " (" + x.m + ")" : ""}`).join(" || ")]); });
+const file = path.join(root, "review", `kanmon-revisao-${l}-auditada.csv`);
+fs.writeFileSync(file, "\ufeff" + [H.concat(["modelos_que_apontaram", "auditoria"]), ...out].map(r => r.map(cell).join(",")).join("\n") + "\n");
+const flagged = Object.keys(notes).length, agree = Object.values(notes).filter(x => new Set(x.map(y => y.model)).size > 1).length;
+console.log(`${flagged} de ${base.length} linhas apontadas; ${agree} por mais de um modelo${unknown ? "; " + unknown + " identificadores desconhecidos ignorados" : ""}.\n-> ${path.relative(root, file)}`);
