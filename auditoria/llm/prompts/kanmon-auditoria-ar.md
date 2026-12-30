@@ -217,7 +217,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "deck.voc-B1.فشل","B1","Vocabulário B1","palavra","فشل","fashal","fracasso","","","","","","",""
 "deck.voc-B1.محاولة","B1","Vocabulário B1","palavra","محاولة","muḥaawala","tentativa","","","","","","",""
 "deck.voc-B1.ربما","B1","Vocabulário B1","palavra","ربما","rubbamaa","talvez","","","","","","",""
-"deck.voc-B1.ما زال","B1","Vocabulário B1","palavra","ما زال","maa zaala","ainda","","","","","","",""
+"deck.voc-B1.ما زال","B1","Vocabulário B1","palavra","ما زال","maa zaala","ainda estar, continuar (verbo; conjuga-se)","","","","","","",""
 "deck.voc-B1.بيئة","B1","Vocabulário B1","palavra","بيئة","biiʾa","ambiente","","","","","","",""
 "deck.voc-B1.ضروري","B1","Vocabulário B1","palavra","ضروري","ḍaruurii","necessário","","","","","","",""
 "deck.voc-B1.صعب","B1","Vocabulário B1","palavra","صعب","ṣaʿb","difícil","","","","","","",""

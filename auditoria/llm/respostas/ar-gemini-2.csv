@@ -1,0 +1,6 @@
+"id","veredito","correcao","tambem_serve","comentario"
+"dlg0.5","erro","نعم، قليلًا.","","O texto 'قليلا' está sem o tanwin (fathatan), enquanto o restante da planilha ('غدًا', 'مرحبًا', 'شكرًا', 'جدًّا') marca o tanwin no alif final."
+"deck.voc.مرحبًا","erro","مرحبًا","marhaban","O texto em árabe traz o tanwin ('مرحبًا'), mas a leitura 'marhaba' omite o '-n' final, diferentemente do padrão usado em 'شكرًا' ('shukran'), 'غدًا' ('ghadan') e 'جدًّا' ('jiddan')."
+"deck.voc-B1.صعب","erro","صعب","sa'b","A transcrição 'saab' sugere duas vogais ou vogal longa ('aa'), mas 'صعب' tem apenas uma vogal curta seguida de 'ع' ('saʿb')."
+"deck.voc-B1.ما زال","duvida","","","'ما زال' é um verbo auxiliar defectivo que significa 'ainda ser/estar' e se conjuga (ex.: 'ما زلتُ', 'ما زالتْ'); como advérbio isolado para 'ainda' (ex.: 'até agora'), costuma-se usar também 'لا يزال' ou 'حتى الآن'."
+"RESUMO","","","","170 linhas lidas, 4 apontadas, último id lido: cult.ar-c5"
