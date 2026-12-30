@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit cb8d907.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit 9caa670.
 
 ## Resumo
 
@@ -28,7 +28,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit cb8
 | Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt | gemini | grok | 9 | 0 | auditado por modelos |
+| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, gemini, grok | 9 | 0 | auditado por modelos |
 | Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
