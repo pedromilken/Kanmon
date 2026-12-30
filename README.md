@@ -225,7 +225,7 @@ Seis pacotes entraram depois dos quatro primeiros: russo (cirílico, A1 a C1), h
 Antes da revisão por especialistas, o conteúdo pode passar por outros modelos de linguagem (Gemini, GPT, DeepSeek, Qwen):
 
 1. `node tools/auditoria_llm.js` gera um arquivo por idioma em `auditoria/`, com as instruções e as linhas da planilha de revisão.
-2. Envie o arquivo ao modelo e salve a resposta em `auditoria/respostas/<idioma>-<modelo>.csv` (por exemplo, `hi-gemini.csv`).
+2. Envie um arquivo por conversa, nunca vários de uma vez, e salve a resposta em `auditoria/respostas/<idioma>-<modelo>.csv` (por exemplo, `hi-gemini.csv`). Idiomas longos saem em partes; salve como `ja-gemini-1.csv`, `ja-gemini-2.csv` e assim por diante.
 3. `node tools/juntar_auditoria.js hi` grava `review/kanmon-revisao-hi-auditada.csv`, com as linhas apontadas no topo, ordenadas pelo número de modelos que concordam.
 
 A auditoria por modelo é triagem: indica ao especialista por onde começar e não altera o conteúdo.

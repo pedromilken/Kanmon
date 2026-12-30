@@ -15,8 +15,8 @@ const base = parse(fs.readFileSync(path.join(root, "review", `kanmon-revisao-${l
 const rdir = path.join(root, "auditoria", "respostas"), files = fs.existsSync(rdir) ? fs.readdirSync(rdir).filter(f => f.startsWith(l + "-") && f.endsWith(".csv")) : [];
 if (!files.length) { console.log(`Nenhuma resposta em auditoria/respostas/${l}-*.csv`); process.exit(1); }
 const notes = {}; let unknown = 0;
-for (const f of files) { const model = f.slice(l.length + 1, -4), rows = parse(fs.readFileSync(path.join(rdir, f), "utf8")), h = rows.shift().map(x => x.trim().toLowerCase()), ix = k => h.indexOf(k); let n = 0;
-  for (const r of rows) { const id = (r[ix("id")] || "").trim(); if (!id || id === "RESUMO") continue; if (!ids.has(id)) { unknown++; continue; }
+for (const f of files) { const model = f.slice(l.length + 1, -4).replace(/-\d+$/, ""), rows = parse(fs.readFileSync(path.join(rdir, f), "utf8")), h = rows.shift().map(x => x.trim().toLowerCase()), ix = k => h.indexOf(k); let n = 0;
+  for (const r of rows) { const id = (r[ix("id")] || "").trim(); if (!id || id === "RESUMO") continue; if (/campo .*vazio/i.test(r.join(" "))) continue; if (!ids.has(id)) { unknown++; continue; }
     const g = k => ix(k) >= 0 ? (r[ix(k)] || "").trim() : ""; (notes[id] = notes[id] || []).push({ model, v: g("veredito"), c: g("correcao"), a: g("tambem_serve"), m: g("comentario") }); n++; }
   console.log(model + ":", n, "linhas apontadas"); }
 const W = { erro: 3, duvida: 2, estilo: 1 }, score = id => (notes[id] || []).length * 10 + Math.max(0, ...(notes[id] || []).map(x => W[x.v] || 0));

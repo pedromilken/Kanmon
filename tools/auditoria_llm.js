@@ -2,13 +2,14 @@
    Uso: node tools/auditoria_llm.js            (todos os idiomas)
         node tools/auditoria_llm.js hi ur      (só os citados)
    Cada arquivo traz as instruções e as linhas da planilha de revisão do idioma. Envie o arquivo ao modelo, salve a resposta
-   como auditoria/respostas/<idioma>-<modelo>.csv e junte tudo com: node tools/juntar_auditoria.js <idioma>
+   como auditoria/respostas/<idioma>-<modelo>.csv (idiomas longos saem em partes: <idioma>-<modelo>-1.csv, -2.csv ...) e junte tudo com: node tools/juntar_auditoria.js <idioma>
    A auditoria por modelo é triagem: ordena o trabalho do especialista, não o substitui. */
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), dir = path.join(root, "auditoria");
 const NAMES = { ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo", en: "inglês", es: "espanhol", fr: "francês", de: "alemão", ru: "russo", hi: "hindi", ur: "urdu", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)" };
 const want = process.argv.slice(2), files = fs.readdirSync(path.join(root, "review")).filter(f => /^kanmon-revisao-[a-z]+\.csv$/.test(f));
 fs.mkdirSync(path.join(dir, "respostas"), { recursive: true });
-const prompt = (l, n) => `# Auditoria do conteúdo de ${NAMES[l] || l} do Kanmon
+const MAX = 250;
+const prompt = (l, n, part) => `# Auditoria do conteúdo de ${NAMES[l] || l} do Kanmon${part}
 
 Você vai auditar o material de uma ferramenta de ensino de ${NAMES[l] || l} para falantes de português do Brasil. Aja como professor nativo do idioma, com leitura fluente de português.
 
@@ -40,6 +41,9 @@ Uma planilha CSV com ${n} linhas. As colunas que importam:
 - Não reescreva linhas corretas e não proponha mudanças só de gosto.
 - Não invente linhas nem identificadores.
 - Variedades regionais aceitas não são erro; se a forma é regional, diga de onde.
+- Campo vazio não é problema. As colunas `ok`, `correcao`, `comentario`, `veredito`, `tambem_serve` e `revisor` vêm vazias de propósito, e `leitura`, `portugues` e `contexto` ficam vazias quando não se aplicam (por exemplo, em sinais da escrita). Nunca aponte uma linha por ter campo vazio.
+- A auditoria é de língua e de fatos, não de formato da planilha. Leia o texto de cada linha.
+- Audite só as linhas desta planilha. Não use nem cite linhas de outros arquivos ou de outras conversas.
 
 ## Formato da resposta
 
@@ -54,12 +58,14 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 - \`correcao\`: o texto corrigido, no idioma. Vazio se não houver.
 - \`tambem_serve\`: em perguntas, a opção errada que também seria aceita. Vazio se não houver.
 - \`comentario\`: uma frase em português com o motivo.
-- Na última linha, escreva \`"RESUMO","","","","N linhas lidas, M apontadas"\`.
+- Na última linha, escreva \`"RESUMO","","","","N linhas lidas, M apontadas, último id lido: X"\`. N deve ser ${n}.
 
 ## Planilha
 
 \`\`\`csv
 `;
 for (const f of files) { const l = f.match(/revisao-([a-z]+)\.csv/)[1]; if (want.length && !want.includes(l)) continue;
-  const csv = fs.readFileSync(path.join(root, "review", f), "utf8").replace(/^\ufeff/, "").trim(), n = csv.split("\n").length - 1;
-  fs.writeFileSync(path.join(dir, `kanmon-auditoria-${l}.md`), prompt(l, n) + csv + "\n```\n"); console.log(l, n, "linhas -> auditoria/kanmon-auditoria-" + l + ".md"); }
+  fs.readdirSync(dir).filter(x => new RegExp(`^kanmon-auditoria-${l}(-\\d+)?\\.md$`).test(x)).forEach(x => fs.unlinkSync(path.join(dir, x)));
+  const lines = fs.readFileSync(path.join(root, "review", f), "utf8").replace(/^\ufeff/, "").trim().split("\n"), head = lines.shift(), k = Math.ceil(lines.length / MAX), size = Math.ceil(lines.length / k);
+  for (let p = 0; p < k; p++) { const part = lines.slice(p * size, (p + 1) * size), name = `kanmon-auditoria-${l}${k > 1 ? "-" + (p + 1) : ""}.md`;
+    fs.writeFileSync(path.join(dir, name), prompt(l, part.length, k > 1 ? ` (parte ${p + 1} de ${k})` : "") + head + "\n" + part.join("\n") + "\n```\n"); console.log(l, part.length, "linhas -> auditoria/" + name); } }
