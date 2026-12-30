@@ -228,6 +228,8 @@ Antes da revisão por especialistas, o conteúdo pode passar por outros modelos 
 2. Envie um arquivo por conversa, nunca vários de uma vez, e salve a resposta em `auditoria/respostas/<idioma>-<modelo>.csv` (por exemplo, `hi-gemini.csv`). Idiomas longos saem em partes; salve como `ja-gemini-1.csv`, `ja-gemini-2.csv` e assim por diante.
 3. `node tools/juntar_auditoria.js hi` grava `review/kanmon-revisao-hi-auditada.csv`, com as linhas apontadas no topo, ordenadas pelo número de modelos que concordam.
 
+Para modelos que não aceitam vários anexos, `node tools/auditoria_unico.js` gera `auditoria/kanmon-auditoria-completo.md`, com todos os idiomas em seções; peça uma seção por mensagem ("Audite a seção bn").
+
 A auditoria por modelo é triagem: indica ao especialista por onde começar e não altera o conteúdo.
 
 ## Aplicativo instalável (PWA)
