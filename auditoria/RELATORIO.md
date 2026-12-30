@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit 9caa670.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit dda833d.
 
 ## Resumo
 
@@ -28,7 +28,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit 9ca
 | Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, gemini, grok | 9 | 0 | auditado por modelos |
+| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, deepseek, gemini, grok | 9 | 0 | auditado por modelos |
 | Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
@@ -49,4 +49,5 @@ Os avisos estão em `automatica/problemas.csv`.
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-30 | 6c519f9ee9 | 20 | 145 | 8575 | 431 | 0 | 0 | 0 | 0 | 2 |
+| 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
