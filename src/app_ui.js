@@ -31,7 +31,7 @@ function vInicio() {
       <p class="small muted">${wk && wk[i] ? "Foco da semana: " + esc(wk[i]) : esc(DATA[x].levels[li].can)}</p><ul class="goals">${goals}</ul>
       <div class="row"><button class="btn pri" data-session="${x}">Sessão guiada</button>${S.placed[x] ? "" : `<button class="btn" data-place="${x}">Nivelamento</button>`}<span class="pill ${due ? "warn" : "ok"}">${due} ${due === 1 ? "cartão vence" : "cartões vencem"}</span></div></section>`; });
   const adv = adviceHtml(l), openT = S.tasks.filter(t => !t.done).slice(0, 3);
-  return `${startHtml(l)}
+  return `${shareAskHtml()}${PWA.prompt && !standalone() ? `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="install">Instalar o Kanmon no aparelho</button></div>` : ""}${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
   <div class="grid">${cards[LANGS.indexOf(l)]}</div><h3 class="sec">Outros idiomas</h3><div class="grid g3">${cards.filter((c, i) => i !== LANGS.indexOf(l)).join("")}</div>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
@@ -271,6 +271,8 @@ function vAjustes() {
     <label>Modelo<input type="text" id="llm-model" value="${esc(c.model)}" placeholder="${esc(P.model || "nome do modelo")}" autocomplete="off"></label>
     <label>Chave<input type="password" id="llm-key" value="${esc(c.key)}" autocomplete="off" placeholder="cole a sua chave"></label>
     <label>URL (só para o provedor OpenAI-compatível)<input type="text" id="llm-url" value="${esc(c.url)}" placeholder="https://..." autocomplete="off"></label><div class="row"><button class="btn pri">Salvar</button><span class="pill ${TUTOR.ready() ? "ok" : ""}">${TUTOR.ready() ? "tutor disponível" : "tutor desligado"}</span></div></form>
+  <h3 class="sec">Aplicativo</h3>${installHtml()}
+  <h3 class="sec">Compartilhar o progresso</h3>${shareHtml()}
   <h3 class="sec">Estudo</h3><div class="row"><label class="inl">Modelo piloto <select id="pilot">${KT.PILOTS.map(k => `<option value="${k}" ${k === S.pilot ? "selected" : ""}>${k.toUpperCase()}</option>`).join("")}</select></label><button class="chip" data-act="free" aria-pressed="${S.free}">Modo livre: abrir todos os portões</button><button class="chip" data-act="conf" aria-pressed="${S.conf}">Perguntar a confiança</button><button class="chip" data-act="reading" aria-pressed="${S.reading}">Mostrar leitura em letras latinas</button></div>
   <h3 class="sec">Resultado preliminar do Wikawise</h3><p class="small muted">Cole a exportação JSON do Wikawise (Relatório, Exportar). O domínio por nível do HSK define a sua entrada em mandarim e aparece no Painel.</p>
   <textarea id="wika-text" placeholder="Cole aqui o JSON exportado do Wikawise" aria-label="Exportação do Wikawise"></textarea><div class="row"><button class="btn" data-act="wika">Importar</button>${S.base ? `<span class="pill ok">importado: ${S.base.n} respostas</span>` : ""}</div>
@@ -349,6 +351,12 @@ document.addEventListener("click", e => {
   if (d.speak !== undefined) return listen(TL().dialogs[ui.dlg].l[+d.speak][1], l, $("#sr" + d.speak));
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
+    case "install": return void installNow();
+    case "shareyes": { const sh = shareState(); sh.on = true; sh.asked = true; shareId(); save(); render(); return void shareSend(true); }
+    case "shareno": shareState().asked = true; save(); return render();
+    case "sharenow": return void shareSend(true);
+    case "sharereset": { const sh = shareState(); sh.uid = ""; shareId(); save(); toast("Novo identificador criado. Os envios anteriores não ficam mais ligados a você."); return render(); }
+    case "sharesee": { const pre = $("#share-see"), p = sharePayload(3); pre.hidden = !pre.hidden; pre.textContent = "Exemplo com as 3 primeiras respostas pendentes:\n" + JSON.stringify(p, null, 1); return; }
     case "alback": ui.al = null; return render();
     case "alstart": case "alreview": { const rev = d.act === "alreview", L = rev ? null : ALPHA.lessons(l).find(x => x.id === ui.al.id), its = rev ? ALPHA.review(l, alphaMap(l), caps, 15) : ALPHA.items(l, L, caps), t = rev ? "Revisão geral" : L.sec + ": " + L.t;
       leaveFlows(); runQueue("alpha", "Alfabetização: " + t, its, r => { if (L && r.n) alphaMap(l)[L.id] = Math.max(alphaMap(l)[L.id] || 0, +(r.ok / r.n).toFixed(2)); save(); ui.alres = r.n ? { l, t, ok: r.ok, n: r.n, rev } : null; ui.al = null; view = "alfabeto"; location.hash = "alfabeto"; }); return go("pratica"); }
@@ -388,6 +396,7 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "share-on") { const sh = shareState(); sh.on = e.target.checked; sh.asked = true; if (sh.on) shareId(); save(); render(); if (sh.on) shareSend(true); return; }
   if (e.target.id === "pilot") { S.pilot = e.target.value; save(); render(); }
   if (e.target.id === "tutor-scene") { ui.scene = +e.target.value; ui.chat = []; render(); }
 });

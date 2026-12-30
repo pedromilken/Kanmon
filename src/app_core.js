@@ -14,7 +14,7 @@ const pct = x => Math.round(100 * x);
 const SR = typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 const caps = { voice: typeof speechSynthesis !== "undefined", sr: !!SR };
 
-const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
+const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, share: { on: false, uid: "", ts: 0, n: 0, last: 0, asked: false }, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
 let S = blank();
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -77,6 +77,7 @@ function record(it, ok, o = {}) {
   day(it.tl).q++;
   S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank", sid, pos });
   if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
+  if (S.share && S.share.on && S.log.length % 15 === 0) setTimeout(() => shareSend(false), 500);
   save(); return { xp, was, now: t.L };
 }
 

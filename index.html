@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kanmon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c4361d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanmon">
 <meta name="description" content="Kanmon: estudo diário de japonês, mandarim, coreano e tagalo, do básico ao avançado, pelos níveis do JLPT, do HSK 3.0, do TOPIK e do CEFR, com rastreamento do conhecimento, tutor de IA e learning analytics. Derivado do Wikawise.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23c4361d'/><text x='50' y='76' font-size='72' text-anchor='middle' fill='white'>關</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,8 +256,13 @@ nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);
 </div>
 <main id="app"><p class="lead">Carregando o conteúdo dos idiomas.</p></main>
 <div id="toast" role="status"></div>
-<footer>Tudo fica no seu navegador; não há servidor nem conta. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise.</footer>
+<footer>O seu progresso fica neste aparelho; nada é enviado sem o seu aceite. Ordem dos traços do japonês: KanjiVG, de Ulrich Apel, CC BY-SA 3.0. Família DevWise, IAWise, ENEMWise, Wikawise e ThaiWise.</footer>
 <script>
+/* Kanmon - configuração do site.
+   collect: endereço do coletor de progresso (aplicativo da web do Apps Script criado com tools/coletor_de_progresso.gs).
+   Vazio: nada é enviado e a opção de compartilhar não aparece como ativa. */
+const CONFIG = { collect: "", version: "fb1c3a2069" };
+
 /* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
 const DATA = {
@@ -2054,7 +2065,7 @@ const pct = x => Math.round(100 * x);
 const SR = typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 const caps = { voice: typeof speechSynthesis !== "undefined", sr: !!SR };
 
-const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
+const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, share: { on: false, uid: "", ts: 0, n: 0, last: 0, asked: false }, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
 let S = blank();
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -2117,6 +2128,7 @@ function record(it, ok, o = {}) {
   day(it.tl).q++;
   S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank", sid, pos });
   if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
+  if (S.share && S.share.on && S.log.length % 15 === 0) setTimeout(() => shareSend(false), 500);
   save(); return { xp, was, now: t.L };
 }
 
@@ -2235,6 +2247,62 @@ function startHtml(l) {
   <p class="small muted">Depois disso: <a href="#trilha">Trilha</a> mostra os portões, <a href="#arsenal">Arsenal</a> traz a teoria e a cultura, <a href="#pratica">Prática</a> tem os exercícios e os cartões.</p>`;
 }
 
+/* Kanmon - aplicativo instalável (PWA) e compartilhamento opcional do progresso.
+
+   Instalação: o service worker (sw.js) guarda a ferramenta no aparelho, e ela passa a abrir sem internet.
+   No Android e no computador, o navegador oferece a instalação; no iPhone, é pelo menu Compartilhar do Safari.
+
+   Compartilhamento: só acontece se o aluno aceitar (padrão: desligado) e se CONFIG.collect estiver preenchido.
+   Vai o registro das respostas (item, acerto, tempo, previsões dos modelos), o nivelamento e o avanço na alfabetização,
+   com um identificador aleatório. Não vão nome, e-mail, chave do tutor, conversas com o tutor nem tarefas escritas pelo aluno. */
+const PWA = { prompt: null, installed: false, sw: false };
+const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); PWA.prompt = e; if (view === "ajustes" || view === "inicio") render(); });
+  window.addEventListener("appinstalled", () => { PWA.prompt = null; PWA.installed = true; toast("Kanmon instalado."); render(); });
+  window.addEventListener("online", () => shareSend(false));
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.hot)) window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").then(() => { PWA.sw = true; }).catch(() => {}); });
+}
+function installHtml() {
+  if (standalone() || PWA.installed) return `<p class="small"><span class="pill ok">Instalado</span> Você está usando o Kanmon como aplicativo. Ele abre sem internet; o tutor de IA e o áudio de algumas vozes ainda precisam de conexão.</p>`;
+  if (PWA.prompt) return `<p class="small muted">Instale para abrir pelo ícone, em tela cheia e sem internet.</p><div class="row"><button class="btn pri" data-act="install">Instalar o Kanmon</button></div>`;
+  if (isIOS()) return `<p class="small">No iPhone e no iPad: abra esta página no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>`;
+  return `<p class="small muted">Para instalar, use o menu do navegador: <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>. ${PWA.sw ? "A ferramenta já está guardada neste aparelho e abre sem internet." : ""}</p>`;
+}
+async function installNow() { if (!PWA.prompt) return; PWA.prompt.prompt(); try { await PWA.prompt.userChoice; } catch (e) {} PWA.prompt = null; render(); }
+
+/* ---------- compartilhamento do progresso ---------- */
+const shareOn = () => !!(CONFIG.collect && S.share && S.share.on);
+function shareState() { if (!S.share) S.share = { on: false, uid: "", ts: 0, n: 0, last: 0, asked: false }; return S.share; }
+function shareId() { const sh = shareState(); if (!sh.uid) { const a = new Uint8Array(12); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256); sh.uid = Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); } return sh.uid; }
+const SHARE_FIELDS = ["ts", "item", "skill", "lv", "dim", "type", "ok", "counted", "w", "c", "d", "hint", "free", "prior", "tl", "mode", "before", "after", "preds", "rt", "conf", "src", "sid", "pos"];
+function sharePayload(max) {
+  const sh = shareState(), rows = S.log.filter(r => r.ts > sh.ts).slice(0, max || 300).map(r => SHARE_FIELDS.map(k => r[k] == null ? "" : k === "preds" ? JSON.stringify(r[k]) : r[k]));
+  return { v: 1, app: CONFIG.version, uid: shareId(), sent: Date.now(), pilot: S.pilot, ui: "pt", screen: `${screen.width}x${screen.height}`, installed: standalone() ? 1 : 0, placed: S.placed || {}, alpha: Object.fromEntries(LANGS.map(l => [l, alphaCount(l)[0]])), level: Object.fromEntries(LANGS.map(l => [l, curLevel(l)])), fields: SHARE_FIELDS, rows };
+}
+let shareBusy = false;
+async function shareSend(manual) {
+  if (!shareOn() || shareBusy || (!manual && !navigator.onLine)) return false; const sh = shareState();
+  if (!manual && Date.now() - sh.last < 60000) return false;
+  const p = sharePayload(300); if (!p.rows.length) { if (manual) toast("Não há respostas novas para enviar."); return false; }
+  shareBusy = true;
+  try { /* text/plain evita a consulta prévia do navegador; a resposta do Apps Script não é legível daqui, então o envio conta como feito quando a rede aceita */
+    await fetch(CONFIG.collect, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p), keepalive: p.rows.length < 60 });
+    sh.ts = p.rows[p.rows.length - 1][0]; sh.n += p.rows.length; sh.last = Date.now(); save(); if (manual) { toast(`${p.rows.length} respostas enviadas.`); render(); } shareBusy = false;
+    if (S.log.some(r => r.ts > sh.ts)) setTimeout(() => shareSend(manual), 1500); return true;
+  } catch (e) { shareBusy = false; if (manual) toast("Não foi possível enviar agora. As respostas ficam guardadas e seguem na próxima vez."); return false; }
+}
+function shareHtml() {
+  const sh = shareState(), pend = S.log.filter(r => r.ts > sh.ts).length;
+  if (!CONFIG.collect) return `<p class="small muted">O envio de progresso ainda não foi ativado neste site. Enquanto isso, nada sai do seu aparelho; você pode baixar o seu registro em Acompanhar > Progresso.</p>`;
+  return `<p class="small">Se você aceitar, o registro das suas respostas é enviado ao autor da ferramenta para melhorar as questões e os modelos. Vai um identificador aleatório, sem nome nem e-mail. <b>Não vão</b> a chave do tutor, as conversas com o tutor nem as suas tarefas. Você pode desligar quando quiser.</p>
+  <div class="row"><label class="inl"><input type="checkbox" id="share-on" ${sh.on ? "checked" : ""}> Compartilhar meu progresso de forma anônima</label>${sh.on ? `<button class="btn sm" data-act="sharenow">Enviar agora (${pend})</button>` : ""}<button class="btn sm" data-act="sharesee">Ver o que é enviado</button>${sh.uid ? `<button class="btn sm" data-act="sharereset">Trocar meu identificador</button>` : ""}</div>
+  <p class="small muted">${sh.on ? `Enviadas até agora: ${sh.n}. Aguardando envio: ${pend}.` : "Desligado: nada é enviado."}${sh.uid ? ` Identificador: ${esc(sh.uid.slice(0, 8))}…` : ""}</p><pre class="small" id="share-see" hidden></pre>`;
+}
+function shareAskHtml() { const sh = shareState(); if (!CONFIG.collect || sh.on || sh.asked || S.log.length < 20) return "";
+  return `<div class="card" style="margin-bottom:14px"><b>Quer ajudar a melhorar o Kanmon?</b><p class="small" style="margin:6px 0 10px">Você pode compartilhar o registro das suas respostas de forma anônima: sem nome, sem e-mail, só um identificador aleatório. Isso ajuda a calibrar as questões. Dá para desligar em Mais > Ajustes.</p><div class="row"><button class="btn pri sm" data-act="shareyes">Compartilhar</button><button class="btn sm" data-act="shareno">Agora não</button></div></div>`; }
+
 /* Kanmon - interface: telas e eventos. */
 /* menu em cinco grupos; o segundo nível mostra as telas do grupo, com o nome adaptado ao idioma em estudo */
 const MENU = [["Início", ["inicio"]], ["Aprender", ["alfabeto", "trilha", "arsenal"]], ["Treinar", ["pratica", "dialogos", "escrita", "tutor"]], ["Acompanhar", ["painel", "tarefas"]], ["Mais", ["ajustes", "sobre"]]], lastIn = {};
@@ -2268,7 +2336,7 @@ function vInicio() {
       <p class="small muted">${wk && wk[i] ? "Foco da semana: " + esc(wk[i]) : esc(DATA[x].levels[li].can)}</p><ul class="goals">${goals}</ul>
       <div class="row"><button class="btn pri" data-session="${x}">Sessão guiada</button>${S.placed[x] ? "" : `<button class="btn" data-place="${x}">Nivelamento</button>`}<span class="pill ${due ? "warn" : "ok"}">${due} ${due === 1 ? "cartão vence" : "cartões vencem"}</span></div></section>`; });
   const adv = adviceHtml(l), openT = S.tasks.filter(t => !t.done).slice(0, 3);
-  return `${startHtml(l)}
+  return `${shareAskHtml()}${PWA.prompt && !standalone() ? `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="install">Instalar o Kanmon no aparelho</button></div>` : ""}${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
   <div class="grid">${cards[LANGS.indexOf(l)]}</div><h3 class="sec">Outros idiomas</h3><div class="grid g3">${cards.filter((c, i) => i !== LANGS.indexOf(l)).join("")}</div>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
@@ -2508,6 +2576,8 @@ function vAjustes() {
     <label>Modelo<input type="text" id="llm-model" value="${esc(c.model)}" placeholder="${esc(P.model || "nome do modelo")}" autocomplete="off"></label>
     <label>Chave<input type="password" id="llm-key" value="${esc(c.key)}" autocomplete="off" placeholder="cole a sua chave"></label>
     <label>URL (só para o provedor OpenAI-compatível)<input type="text" id="llm-url" value="${esc(c.url)}" placeholder="https://..." autocomplete="off"></label><div class="row"><button class="btn pri">Salvar</button><span class="pill ${TUTOR.ready() ? "ok" : ""}">${TUTOR.ready() ? "tutor disponível" : "tutor desligado"}</span></div></form>
+  <h3 class="sec">Aplicativo</h3>${installHtml()}
+  <h3 class="sec">Compartilhar o progresso</h3>${shareHtml()}
   <h3 class="sec">Estudo</h3><div class="row"><label class="inl">Modelo piloto <select id="pilot">${KT.PILOTS.map(k => `<option value="${k}" ${k === S.pilot ? "selected" : ""}>${k.toUpperCase()}</option>`).join("")}</select></label><button class="chip" data-act="free" aria-pressed="${S.free}">Modo livre: abrir todos os portões</button><button class="chip" data-act="conf" aria-pressed="${S.conf}">Perguntar a confiança</button><button class="chip" data-act="reading" aria-pressed="${S.reading}">Mostrar leitura em letras latinas</button></div>
   <h3 class="sec">Resultado preliminar do Wikawise</h3><p class="small muted">Cole a exportação JSON do Wikawise (Relatório, Exportar). O domínio por nível do HSK define a sua entrada em mandarim e aparece no Painel.</p>
   <textarea id="wika-text" placeholder="Cole aqui o JSON exportado do Wikawise" aria-label="Exportação do Wikawise"></textarea><div class="row"><button class="btn" data-act="wika">Importar</button>${S.base ? `<span class="pill ok">importado: ${S.base.n} respostas</span>` : ""}</div>
@@ -2586,6 +2656,12 @@ document.addEventListener("click", e => {
   if (d.speak !== undefined) return listen(TL().dialogs[ui.dlg].l[+d.speak][1], l, $("#sr" + d.speak));
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
+    case "install": return void installNow();
+    case "shareyes": { const sh = shareState(); sh.on = true; sh.asked = true; shareId(); save(); render(); return void shareSend(true); }
+    case "shareno": shareState().asked = true; save(); return render();
+    case "sharenow": return void shareSend(true);
+    case "sharereset": { const sh = shareState(); sh.uid = ""; shareId(); save(); toast("Novo identificador criado. Os envios anteriores não ficam mais ligados a você."); return render(); }
+    case "sharesee": { const pre = $("#share-see"), p = sharePayload(3); pre.hidden = !pre.hidden; pre.textContent = "Exemplo com as 3 primeiras respostas pendentes:\n" + JSON.stringify(p, null, 1); return; }
     case "alback": ui.al = null; return render();
     case "alstart": case "alreview": { const rev = d.act === "alreview", L = rev ? null : ALPHA.lessons(l).find(x => x.id === ui.al.id), its = rev ? ALPHA.review(l, alphaMap(l), caps, 15) : ALPHA.items(l, L, caps), t = rev ? "Revisão geral" : L.sec + ": " + L.t;
       leaveFlows(); runQueue("alpha", "Alfabetização: " + t, its, r => { if (L && r.n) alphaMap(l)[L.id] = Math.max(alphaMap(l)[L.id] || 0, +(r.ok / r.n).toFixed(2)); save(); ui.alres = r.n ? { l, t, ok: r.ok, n: r.n, rev } : null; ui.al = null; view = "alfabeto"; location.hash = "alfabeto"; }); return go("pratica"); }
@@ -2625,6 +2701,7 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "share-on") { const sh = shareState(); sh.on = e.target.checked; sh.asked = true; if (sh.on) shareId(); save(); render(); if (sh.on) shareSend(true); return; }
   if (e.target.id === "pilot") { S.pilot = e.target.value; save(); render(); }
   if (e.target.id === "tutor-scene") { ui.scene = +e.target.value; ui.chat = []; render(); }
 });
