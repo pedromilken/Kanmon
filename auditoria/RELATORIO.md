@@ -1,17 +1,17 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 607f26dcbb, commit 333715e.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão bee8b7ee61, commit 7b89d4b.
 
 ## Resumo
 
 - Idiomas: 20
-- Portões: 145; perguntas escritas: 1229; exercícios: 8573
+- Portões: 145; perguntas escritas: 1229; exercícios: 8571
 - Linhas de revisão: 4990
 - Testes: 431 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
-- Auditoria por modelos: 12 idiomas com resposta, 143 linhas apontadas, 5 por dois ou mais modelos
+- Auditoria por modelos: 12 idiomas com resposta, 163 linhas apontadas, 6 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 74
+- Correções registradas: 82
 
 ## Estado por idioma
 
@@ -34,7 +34,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 607f26dcbb, commit 333
 | Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
 | Indonésio | CEFR A1 até B1 | 5 | 254 | 159 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
 | Vietnamita | CEFR A1 até B1 | 5 | 251 | 157 | 0 | 0 | gemini | 5 | 0 | auditado por modelos |
-| Árabe | CEFR A1 até B1 | 5 | 329 | 170 | 0 | 0 | gemini | 9 | 0 | auditado por modelos |
+| Árabe | CEFR A1 até B1 | 5 | 327 | 170 | 0 | 0 | chatgpt, deepseek, gemini | 29 | 0 | auditado por modelos |
 | Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | chatgpt, deepseek, gemini | 56 | 0 | auditado por modelos |
 | Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | deepseek, gemini | 19 | 0 | auditado por modelos |
 
@@ -55,3 +55,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
 | 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |
 | 2026-12-30 | 607f26dcbb | 20 | 145 | 8573 | 431 | 0 | 0 | 143 | 0 | 74 |
+| 2026-12-30 | bee8b7ee61 | 20 | 145 | 8571 | 431 | 0 | 0 | 163 | 0 | 82 |
