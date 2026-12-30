@@ -1,0 +1,6 @@
+"id","veredito","correcao","tambem_serve","comentario"
+"dlg0.3","estilo","আমি ব্রাজিল থেকে এসেছি। আর আপনি?","","Na tradução em português há inconsistência de tratamento: em dlg0.2 a fala A usa 'o senhor' (masculino) e em dlg0.3 a fala B responde 'a senhora' (feminino), mas em dlg0.4 a fala A volta a usar 'o senhor' para Pedro; em bengali আপনি serve para ambos."
+"deck.bng.ও","duvida","","o","A transcrição usa 'ô' (acento circunflexo do português), enquanto todo o restante da tabela de sinais usa letras latinas simples sem diacríticos vocálicos (e 'অ' aparece como 'o'); vale padronizar ou explicar o uso do circunflexo."
+"deck.voc-B1.ব্যর্থতা","duvida","","bærthota","A pronúncia padrão em bengali é mais próxima de 'bærthota' (com vogal aberta) do que 'berthota' (e fechado); vale indicar essa abertura na transcrição."
+"deck.voc-B1.সাফল্য","duvida","","shafollo","No bengali padrão falado, ফ em posição medial em সাফল্য costuma soar próximo de 'f' (fricativa bilabial/labiodental) além de 'ph' aspirado; a transcrição 'shaphollo' está coerente com o padrão ortográfico do curso, mas vale checar se é o som desejado."
+"RESUMO","","","","166 linhas lidas, 4 apontadas, último id lido: cult.bn-c5"

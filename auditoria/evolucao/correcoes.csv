@@ -82,3 +82,4 @@
 "2026-12-30","ar","cult.ar-c2, cult.ar-c3, cult.ar-c5","modelo","chatgpt","quatro grupos de dialetos; a arte visual de maior prestígio; séculos VIII a XIII","cinco grupos, com o mesopotâmico; uma das artes; sobretudo séculos VIII a X","Formulações mais contidas"
 "2026-12-30","ar","dlg0.5","interna","revisão interna","قليلا","قليلًا","Tanwin escrito, como nas demais palavras"
 "2026-12-30","ar","deck.voc-B1.ما زال","modelo","gemini","ainda","ainda estar, continuar (verbo; conjuga-se)","É verbo auxiliar, não advérbio"
+"2026-12-30","bn","alfabeto (introdução), por deck.bng.ও","modelo","gemini","circunflexo em ô sem explicação","introdução explica que ô separa ও de অ na tabela","O modelo pediu padronizar ou explicar; explicado"
