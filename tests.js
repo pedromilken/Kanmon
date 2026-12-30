@@ -2,7 +2,7 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "pack_en.js", "pack_es.js", "pack_fr.js", "pack_de.js", "pack_ru.js", "pack_hi.js", "pack_ur.js", "pack_bn.js", "pack_mr.js", "pack_pa.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "pack_en.js", "pack_es.js", "pack_fr.js", "pack_de.js", "pack_ru.js", "pack_hi.js", "pack_ur.js", "pack_bn.js", "pack_mr.js", "pack_pa.js", "pack_tr.js", "pack_id.js", "pack_vi.js", "pack_ar.js", "pack_ta.js", "pack_te.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
 const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA, REVIEW } = ctx;
 const CORE = ["ja", "zh", "ko", "fil"];
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };

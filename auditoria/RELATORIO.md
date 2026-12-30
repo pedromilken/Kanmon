@@ -1,0 +1,51 @@
+# Kanmon: relatório de auditoria
+
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6c519f9ee9, commit 39ea0d1.
+
+## Resumo
+
+- Idiomas: 20
+- Portões: 145; perguntas escritas: 1229; exercícios: 8575
+- Linhas de revisão: 4990
+- Testes: 431 aprovados, nenhum falho
+- Auditoria automática: 0 erros e 0 avisos
+- Auditoria por modelos: 0 idiomas com resposta, 0 linhas apontadas, 0 por dois ou mais modelos
+- Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
+- Correções registradas: 2
+
+## Estado por idioma
+
+| Idioma | Níveis | Portões | Exercícios | Linhas | Erros | Avisos | Modelos | Apontadas | Humanas | Etapa |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Japonês | JLPT N5 até N1 | 13 | 939 | 529 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Mandarim | HSK 1 até 7 a 9 | 14 | 774 | 542 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Coreano | TOPIK 1 até 6 | 14 | 674 | 489 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Tagalo | CEFR A1 até C1 | 12 | 584 | 408 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Inglês | CEFR A1 até C1 | 7 | 377 | 223 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Espanhol | CEFR A1 até C1 | 7 | 370 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Francês | CEFR A1 até C1 | 7 | 364 | 215 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Alemão | CEFR A1 até C1 | 7 | 369 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Bengali | CEFR A1 até B1 | 5 | 338 | 166 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Indonésio | CEFR A1 até B1 | 5 | 254 | 159 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Vietnamita | CEFR A1 até B1 | 5 | 251 | 157 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Árabe | CEFR A1 até B1 | 5 | 329 | 170 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+
+## Erros da auditoria automática
+
+Nenhum.
+
+Os avisos estão em `automatica/problemas.csv`.
+
+## Histórico
+
+| Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-30 | 6c519f9ee9 | 20 | 145 | 8575 | 431 | 0 | 0 | 0 | 0 | 2 |

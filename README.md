@@ -197,7 +197,7 @@ O formulário pede a identificação do especialista (língua materna, formaçã
 
 As perguntas ficam em `tools/build_form.py`, que gera o script.
 
-Para quem quiser conferir frase por frase, `node tools/review.js` gera uma planilha por idioma em `review/`, e `node tools/apply_review.js arquivo.csv` lista as correções pedidas.
+Para quem quiser conferir frase por frase, `node tools/review.js` gera uma planilha por idioma em `auditoria/humana/planilhas/`, e `node tools/apply_review.js arquivo.csv` lista as correções pedidas.
 
 ## Pacotes de idioma
 
@@ -216,21 +216,15 @@ Totais com os oito idiomas: 73 portões, 694 questões autorais e 5.139 exercíc
 
 Para acrescentar um idioma: copie um pacote, troque o conteúdo, inclua o arquivo na lista `order` de `build.py` (e nas listas de `tests.js` e `tools/review.js`) e defina a cor `--<código>` em `src/style.css`.
 
-## Indo-europeias: russo e línguas indo-áricas
+## Vinte idiomas
 
-Seis pacotes entraram depois dos quatro primeiros: russo (cirílico, A1 a C1), hindi (devanágari, A1 a C1), urdu (escrita da direita para a esquerda), bengali, marati e punjabi em gurmukhi (os quatro últimos de A1 a B1). Cada um traz lições da escrita, vocabulário por nível, diálogo e notas de língua, regiões, folclore, religião e história. O conteúdo foi escrito sem falante nativo e precisa de revisão antes de ser divulgado a alunos.
+Além dos quatro idiomas iniciais e dos quatro primeiros indo-europeus, a ferramenta traz russo, hindi, urdu, bengali, marati, punjabi, turco, indonésio, vietnamita, árabe padrão, tâmil e télugo. Russo e hindi vão de A1 a C1; os demais, de A1 a B1. Cada pacote tem lições da escrita ou da pronúncia, vocabulário por nível, diálogo e notas de língua, regiões, folclore, religião e história. Urdu e árabe são exibidos da direita para a esquerda.
 
-## Auditoria por outros modelos
+Esses doze pacotes foram escritos sem falante nativo e precisam de auditoria e revisão antes de serem divulgados a alunos.
 
-Antes da revisão por especialistas, o conteúdo pode passar por outros modelos de linguagem (Gemini, GPT, DeepSeek, Qwen):
+## Auditoria e evolução
 
-1. `node tools/auditoria_llm.js` gera um arquivo por idioma em `auditoria/`, com as instruções e as linhas da planilha de revisão.
-2. Envie um arquivo por conversa, nunca vários de uma vez, e salve a resposta em `auditoria/respostas/<idioma>-<modelo>.csv` (por exemplo, `hi-gemini.csv`). Idiomas longos saem em partes; salve como `ja-gemini-1.csv`, `ja-gemini-2.csv` e assim por diante.
-3. `node tools/juntar_auditoria.js hi` grava `review/kanmon-revisao-hi-auditada.csv`, com as linhas apontadas no topo, ordenadas pelo número de modelos que concordam.
-
-Para modelos que não aceitam vários anexos, `node tools/auditoria_unico.js` gera `auditoria/kanmon-auditoria-completo.md`, com todos os idiomas em seções; peça uma seção por mensagem ("Audite a seção bn").
-
-A auditoria por modelo é triagem: indica ao especialista por onde começar e não altera o conteúdo.
+Tudo fica na pasta `auditoria/`, e um comando refaz o ciclo: `node tools/auditar.js`. Ele roda as regras automáticas, gera as planilhas para especialistas e o material para outros modelos de linguagem, junta as respostas que houver e registra a evolução em `auditoria/evolucao/`. O resumo sai em `auditoria/RELATORIO.md`, e o guia completo está em `auditoria/README.md`.
 
 ## Aplicativo instalável (PWA)
 

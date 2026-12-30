@@ -316,7 +316,13 @@ var F = {
     "Urdu",
     "Bengali",
     "Marati",
-    "Punjabi"
+    "Punjabi",
+    "Turco",
+    "Indonésio",
+    "Vietnamita",
+    "Árabe",
+    "Tâmil",
+    "Télugo"
    ],
    "note": "As traduções da ferramenta estão em português. Se você não lê português, avalie o texto no idioma e ignore as perguntas sobre tradução.",
    "sw": "English"
@@ -370,7 +376,13 @@ var F = {
     "Urdu",
     "Bengali",
     "Marathi",
-    "Punjabi"
+    "Punjabi",
+    "Turkish",
+    "Indonesian",
+    "Vietnamese",
+    "Arabic",
+    "Tamil",
+    "Telugu"
    ],
    "note": "Translations in the tool are in Portuguese. If you do not read Portuguese, rate the text in the language and skip the questions about translation.",
    "sw": "Português"

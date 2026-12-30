@@ -1,10 +1,10 @@
-/* Gera auditoria/kanmon-auditoria-completo.md: um único arquivo com as instruções e todos os idiomas, uma seção por idioma.
+/* Gera auditoria/llm/prompts/kanmon-auditoria-completo.md: um único arquivo com as instruções e todos os idiomas, uma seção por idioma.
    Uso: node tools/auditoria_unico.js
    Serve para modelos que não aceitam vários anexos. O modelo audita uma seção por vez, a pedido ("Audite a seção bn").
-   Salve cada resposta como auditoria/respostas/<idioma>-<modelo>.csv e junte com tools/juntar_auditoria.js. */
+   Salve cada resposta como auditoria/llm/respostas/<idioma>-<modelo>.csv e junte com tools/juntar_auditoria.js. */
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
-const NAMES = { bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)", ur: "urdu", hi: "hindi", ru: "russo", de: "alemão", fr: "francês", es: "espanhol", en: "inglês", fil: "tagalo", ko: "coreano", ja: "japonês", zh: "mandarim" };
-const KEEP = 8, secs = Object.keys(NAMES).map(l => { const lines = fs.readFileSync(path.join(root, "review", `kanmon-revisao-${l}.csv`), "utf8").replace(/^\ufeff/, "").trim().split("\n");
+const NAMES = { te: "télugo", ta: "tâmil", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)", ur: "urdu", ar: "árabe padrão moderno", vi: "vietnamita", tr: "turco", id: "indonésio", hi: "hindi", ru: "russo", de: "alemão", fr: "francês", es: "espanhol", en: "inglês", fil: "tagalo", ko: "coreano", ja: "japonês", zh: "mandarim" };
+const KEEP = 8, secs = Object.keys(NAMES).map(l => { const lines = fs.readFileSync(path.join(root, "auditoria", "humana", "planilhas", `kanmon-revisao-${l}.csv`), "utf8").replace(/^\ufeff/, "").trim().split("\n");
   /* tira as seis colunas finais, sempre vazias */ const cut = s => { let n = 0, q = false; for (let i = 0; i < s.length; i++) { if (s[i] === '"') q = !q; else if (s[i] === "," && !q && ++n === KEEP) return s.slice(0, i); } return s; };
   return { l, n: lines.length - 1, csv: lines.map(cut).join("\n") }; });
 const total = secs.reduce((a, s) => a + s.n, 0);
@@ -66,4 +66,4 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 ${secs.map(s => `- \`${s.l}\`: ${NAMES[s.l]}, ${s.n} linhas`).join("\n")}
 
 ${secs.map(s => `---\n\n## Seção ${s.l}: ${NAMES[s.l]} (${s.n} linhas)\n\n\`\`\`csv\n${s.csv}\n\`\`\`\n`).join("\n")}`;
-fs.writeFileSync(path.join(root, "auditoria", "kanmon-auditoria-completo.md"), out); console.log("auditoria/kanmon-auditoria-completo.md:", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");
+fs.writeFileSync(path.join(root, "auditoria", "llm", "prompts", "kanmon-auditoria-completo.md"), out); console.log("auditoria/llm/prompts/kanmon-auditoria-completo.md:", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");

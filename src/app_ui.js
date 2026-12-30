@@ -314,7 +314,7 @@ function vSobre() {
 
 /* ---------- render e eventos ---------- */
 /* ---------- Idiomas: catálogo por família ---------- */
-const GROUPS = [["ea", "Leste e Sudeste Asiático", "Sino-tibetana, japônica, coreânica e austronésia"], ["ie", "Indo-europeias", "Românicas, germânicas, balto-eslava e indo-áricas"]];
+const GROUPS = [["ea", "Leste e Sudeste Asiático", "Sino-tibetana, japônica, coreânica, austronésia e austro-asiática"], ["ie", "Indo-europeias", "Românicas, germânicas, balto-eslava e indo-áricas"], ["ot", "Outras famílias", "Túrquica, afro-asiática e dravídicas"]];
 function vIdiomas() {
   const row = l => { const D = DATA[l], on = S.my.includes(l), n = S.log.filter(r => r.tl === l).length;
     return `<div class="card langrow" style="--lc:var(--${l})"><div><b lang="${l}" class="nat">${esc(D.native)}</b> <span class="muted">${esc(D.name)}</span><br><span class="small muted">${esc(D.levels[0].t)} a ${esc(D.levels[D.levels.length - 1].t)} · ${ENGINE.ORDER[l].length} portões${n ? ` · ${n} respostas suas` : ""}</span></div>

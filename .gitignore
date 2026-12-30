@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 dist/
+
+# dados de pessoas ficam fora do repositório
+auditoria/uso/*
+!auditoria/uso/.gitkeep
+auditoria/humana/formulario/*
+!auditoria/humana/formulario/.gitkeep

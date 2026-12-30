@@ -1,5 +1,5 @@
 /* Lê um CSV de revisão preenchido e mostra o que mudar, linha por linha.
-   Uso: node tools/apply_review.js review/kanmon-revisao-ja.csv
+   Uso: node tools/apply_review.js auditoria/humana/preenchidas/kanmon-revisao-ja.csv
    Não altera os arquivos de conteúdo: lista as correções pedidas, com o identificador e o texto atual,
    para que cada uma seja aplicada e conferida à mão (uma correção pode exigir mudar também as opções erradas). */
 const fs = require("fs"), file = process.argv[2];

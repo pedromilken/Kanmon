@@ -1,13 +1,13 @@
-/* Gera o material para auditoria por outros modelos de linguagem (Gemini, GPT, DeepSeek, Qwen etc.): um arquivo por idioma, em auditoria/.
+/* Gera o material para auditoria por outros modelos de linguagem (Gemini, GPT, DeepSeek, Qwen etc.): um arquivo por idioma, em auditoria/llm/prompts/.
    Uso: node tools/auditoria_llm.js            (todos os idiomas)
         node tools/auditoria_llm.js hi ur      (só os citados)
    Cada arquivo traz as instruções e as linhas da planilha de revisão do idioma. Envie o arquivo ao modelo, salve a resposta
-   como auditoria/respostas/<idioma>-<modelo>.csv (idiomas longos saem em partes: <idioma>-<modelo>-1.csv, -2.csv ...) e junte tudo com: node tools/juntar_auditoria.js <idioma>
+   como auditoria/llm/respostas/<idioma>-<modelo>.csv (idiomas longos saem em partes: <idioma>-<modelo>-1.csv, -2.csv ...) e junte tudo com: node tools/juntar_auditoria.js <idioma>
    A auditoria por modelo é triagem: ordena o trabalho do especialista, não o substitui. */
-const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), dir = path.join(root, "auditoria");
-const NAMES = { ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo", en: "inglês", es: "espanhol", fr: "francês", de: "alemão", ru: "russo", hi: "hindi", ur: "urdu", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)" };
-const want = process.argv.slice(2), files = fs.readdirSync(path.join(root, "review")).filter(f => /^kanmon-revisao-[a-z]+\.csv$/.test(f));
-fs.mkdirSync(path.join(dir, "respostas"), { recursive: true });
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, ".."), dir = path.join(root, "auditoria", "llm", "prompts"), PL = path.join(root, "auditoria", "humana", "planilhas");
+const NAMES = { tr: "turco", id: "indonésio", vi: "vietnamita", ar: "árabe padrão moderno", ta: "tâmil", te: "télugo", ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo", en: "inglês", es: "espanhol", fr: "francês", de: "alemão", ru: "russo", hi: "hindi", ur: "urdu", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)" };
+const want = process.argv.slice(2), files = fs.readdirSync(PL).filter(f => /^kanmon-revisao-[a-z]+\.csv$/.test(f));
+fs.mkdirSync(dir, { recursive: true });
 const MAX = 250;
 const prompt = (l, n, part) => `# Auditoria do conteúdo de ${NAMES[l] || l} do Kanmon${part}
 
@@ -66,6 +66,6 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 `;
 for (const f of files) { const l = f.match(/revisao-([a-z]+)\.csv/)[1]; if (want.length && !want.includes(l)) continue;
   fs.readdirSync(dir).filter(x => new RegExp(`^kanmon-auditoria-${l}(-\\d+)?\\.md$`).test(x)).forEach(x => fs.unlinkSync(path.join(dir, x)));
-  const lines = fs.readFileSync(path.join(root, "review", f), "utf8").replace(/^\ufeff/, "").trim().split("\n"), head = lines.shift(), k = Math.ceil(lines.length / MAX), size = Math.ceil(lines.length / k);
+  const lines = fs.readFileSync(path.join(PL, f), "utf8").replace(/^\ufeff/, "").trim().split("\n"), head = lines.shift(), k = Math.ceil(lines.length / MAX), size = Math.ceil(lines.length / k);
   for (let p = 0; p < k; p++) { const part = lines.slice(p * size, (p + 1) * size), name = `kanmon-auditoria-${l}${k > 1 ? "-" + (p + 1) : ""}.md`;
-    fs.writeFileSync(path.join(dir, name), prompt(l, part.length, k > 1 ? ` (parte ${p + 1} de ${k})` : "") + head + "\n" + part.join("\n") + "\n```\n"); console.log(l, part.length, "linhas -> auditoria/" + name); } }
+    fs.writeFileSync(path.join(dir, name), prompt(l, part.length, k > 1 ? ` (parte ${p + 1} de ${k})` : "") + head + "\n" + part.join("\n") + "\n```\n"); console.log(l, part.length, "linhas -> auditoria/llm/prompts/" + name); } }

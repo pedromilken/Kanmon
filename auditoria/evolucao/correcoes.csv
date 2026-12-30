@@ -1,0 +1,3 @@
+﻿"data","idioma","id","origem","quem","antes","depois","observacao"
+"2026-12-30","ja","alfa.hira-y*, alfa.kata-y*","modelo","gemini","campo em português vazio nas 66 sílabas combinadas","sinal da escrita; lê-se <leitura>","Mudança só na planilha de revisão (src/review.js); o conteúdo visto pelo aluno não mudou"
+"2026-12-30","fil","deck.bayb.*","modelo","gemini","campo em português vazio nos 14 sinais do baybayin","sinal da escrita; lê-se <leitura>","Mudança só na planilha de revisão (src/review.js); o conteúdo visto pelo aluno não mudou"
