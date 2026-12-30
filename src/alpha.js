@@ -77,6 +77,9 @@ const ALPHA = (() => {
     out.push({ id: "bbk", grp: "bbk", sec: "Baybayin", t: "O kudlit: trocar ou cancelar a vogal", cards: kd, audio: false, note: "Um sinal em cima da consoante troca o a por e ou i; embaixo, por o ou u; a cruz cancela a vogal." });
     return out;
   }
+  /* pacotes novos: lições declaradas em DATA[l].alpha como [id, título, nota, cartões] e baralhos de sinais em blocos de 5 */
+  function generic(l) { const D = DATA[l], out = (D.alpha || []).map(([id, t, note, cards]) => ({ id: l + "-" + id, grp: l + "-son", sec: (D.menu && D.menu.alfabeto) || "Alfabeto", t, note, cards, say: 3 }));
+    D.decks.filter(d => !d.word).forEach(dk => chunk(dk.c, 5).forEach((cs, i) => out.push({ id: dk.id + i, grp: dk.id, sec: dk.t, t: cs.map(c => c[0]).join(" "), cards: cs, deck: dk.id, ideo: !ENGINE.alphaDeck(dk) }))); return out; }
   const BUILD = { ja, zh, ko, fil };
   const INTRO = {
     ja: "O japonês usa três escritas ao mesmo tempo. O hiragana (46 sinais) escreve terminações e palavras nativas; o katakana (46) escreve palavras estrangeiras; os kanji carregam o sentido. Comece pelo hiragana: cada sinal é uma sílaba inteira. Vogais longas dobram a duração, e o っ pequeno dobra a consoante seguinte.",
@@ -84,7 +87,7 @@ const ALPHA = (() => {
     ko: "O hangul é um alfabeto de verdade: 14 consoantes e 10 vogais básicas, criadas no século XV para serem aprendidas depressa. As letras não ficam em fila: são montadas em blocos, um por sílaba. Aprenda as letras e, em seguida, a montar os blocos.",
     fil: "O tagalo usa o alfabeto latino, então você já lê. A alfabetização aqui cobre as poucas convenções próprias (ng, mga) e o Baybayin, a escrita anterior à chegada dos espanhóis, hoje usada em cédulas, logotipos e arte."
   };
-  const lessons = l => CACHE[l] || (CACHE[l] = BUILD[l]());
+  const lessons = l => CACHE[l] || (CACHE[l] = (BUILD[l] || (() => generic(l)))());
 
   /* prática de uma lição, em três etapas */
   function items(l, L, caps) {
@@ -96,7 +99,7 @@ const ALPHA = (() => {
       if (L.ideo) { S1.push(mc(k + ":m", "read", c[0], c[2], x => x[2], 1, c)); S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":v", "rev", c[2], c[0], x => x[0], 2, c)); }
       else if (L.parts) { S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":b", "rev", c[2], c[0], x => x[0], 2, c, { label: "build" })); }
       else { S1.push(mc(k + ":s", "script", c[0], c[1], x => x[1], 1, c)); S2.push(mc(k + ":v", "rev", c[1], c[0], x => x[0], 2, c)); }
-      if (ENGINE.typeClean(c[1])) S3.push({ id: k + ":t", ...B, type: "type", d: 3, c: .02, card: c, say: sayOf(c), acc: ENGINE.typeAcc(c[1]) });
+      if (!L.say && ENGINE.typeClean(c[1])) S3.push({ id: k + ":t", ...B, type: "type", d: 3, c: .02, card: c, say: sayOf(c), acc: ENGINE.typeAcc(c[1]) });
       if (caps && caps.voice && L.audio !== false) S3.push(mc(k + ":l", "listen", "", c[0], x => x[0], 2, c, { dim: "listen" }));
     });
     const r = ENGINE.rng(L.id + ":" + Date.now()), sh = a => ENGINE.shuffle(a.filter(Boolean), r);
@@ -104,5 +107,6 @@ const ALPHA = (() => {
   }
   /* revisão geral: mistura das lições já concluídas */
   function review(l, done, caps, n) { const r = Math.random; return ENGINE.shuffle(lessons(l).filter(x => done[x.id] >= .8).flatMap(x => items(l, x, caps)), r).slice(0, n); }
-  return { lessons, items, review, INTRO };
+  const intro = l => INTRO[l] || DATA[l].alphaIntro || "";
+  return { lessons, items, review, INTRO, intro };
 })();

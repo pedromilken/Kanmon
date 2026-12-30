@@ -199,6 +199,23 @@ As perguntas ficam em `tools/build_form.py`, que gera o script.
 
 Para quem quiser conferir frase por frase, `node tools/review.js` gera uma planilha por idioma em `review/`, e `node tools/apply_review.js arquivo.csv` lista as correções pedidas.
 
+## Pacotes de idioma
+
+O motor não conhece mais uma lista fixa de idiomas: cada idioma é um pacote (`src/pack_<código>.js`) que declara nome, escada de níveis, lições de alfabetização, baralhos, portões, diálogos e notas culturais. O catálogo (botão Idiomas, na barra) agrupa os pacotes por família, e o aluno escolhe quais ficam na barra do topo.
+
+| Grupo | Idiomas | Estado |
+|---|---|---|
+| Leste e Sudeste Asiático | japonês, mandarim, coreano, tagalo | 45 portões, conteúdo mais profundo |
+| Indo-europeias: germânicas | inglês, alemão | 7 portões cada, A1 a C1 |
+| Indo-europeias: românicas | espanhol, francês | 7 portões cada, A1 a C1 |
+| Indo-europeias: a fazer | russo, hindi, urdu, marati, bengali, punjabi; português depende de interface em outra língua | |
+
+Os quatro pacotes indo-europeus têm, cada um, 2 lições de pronúncia, 72 palavras, 58 a 61 questões autorais, 2 diálogos e 6 notas culturais, o que rende cerca de 440 exercícios por idioma com os geradores. Nas línguas de escrita latina há um exercício a mais: escrever a palavra a partir do sentido.
+
+Totais com os oito idiomas: 73 portões, 694 questões autorais e 5.139 exercícios nos portões.
+
+Para acrescentar um idioma: copie um pacote, troque o conteúdo, inclua o arquivo na lista `order` de `build.py` (e nas listas de `tests.js` e `tools/review.js`) e defina a cor `--<código>` em `src/style.css`.
+
 ## Aplicativo instalável (PWA)
 
 O site funciona como aplicativo: `manifest.webmanifest`, os ícones em `icons/` e o service worker `sw.js` (gerado por `build.py`, com uma versão a cada build) guardam a ferramenta no aparelho, que passa a abrir pelo ícone, em tela cheia e sem internet. No Android e no computador, o navegador oferece a instalação, e há um botão em Mais > Ajustes; no iPhone, é pelo menu Compartilhar do Safari, em Adicionar à Tela de Início. Sem conexão, o tutor de IA não funciona e o áudio depende das vozes instaladas no aparelho.

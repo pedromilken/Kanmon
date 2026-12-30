@@ -12,7 +12,7 @@ const TUTOR = (() => {
     if (sampleFn) { const r = await sampleFn([{ role: "user", content: system + "\n\n---\n\n" + messages.map(m => (m.role === "user" ? "ALUNO: " : "TUTOR: ") + m.content).join("\n\n") + "\n\nResponda agora como TUTOR." }], { cache: false }); return r.text; }
     throw new Error("Configure um provedor e uma chave em Ajustes para usar o tutor.");
   }
-  const NAMES = { ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo (filipino)" };
+  const NAMES = new Proxy({ ja: "japonês", zh: "mandarim", ko: "coreano", fil: "tagalo (filipino)" }, { get: (t, k) => t[k] || (DATA[k] ? DATA[k].name.toLowerCase() : String(k)) });
   function base(tl, prof) {
     return [`Você é um tutor de ${NAMES[tl]} para um falante de português do Brasil. Responda em português, com exemplos em ${NAMES[tl]}.`,
       `Modelo do aluno (estimado por knowledge tracing; use para calibrar a explicação, não o mencione como número): nível ${prof.level}.`,
@@ -37,7 +37,7 @@ const TUTOR = (() => {
      e isso pesa mais em línguas de escrita não latina; por isso a forma é conferida por regra, e não pelo próprio modelo. */
   const SCRIPT = { ja: s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7af]/.test(s), zh: s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff\uac00-\ud7af]/.test(s), ko: s => /[\uac00-\ud7af]/.test(s) && !/[\u3040-\u30ff]/.test(s), fil: s => /[A-Za-z]/.test(s) && !/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(s) };
   function parseItems(text, tl) {
-    const form = SCRIPT[tl] || (() => true);
+    const form = SCRIPT[tl] || (DATA[tl] && DATA[tl].latin ? SCRIPT.fil : (() => true));
     const m = String(text).match(/\[[\s\S]*\]/); if (!m) return [];
     let arr; try { arr = JSON.parse(m[0]); } catch (e) { return []; }
     return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x.q === "string" && Array.isArray(x.o) && x.o.length === 4 && new Set(x.o.map(String)).size === 4 && x.q.length < 300 && /[（(]\s*[)）]/.test(x.q.replace(/\u3000/g, " ")) && form(x.q) && x.o.every(o => form(String(o))))

@@ -1,9 +1,9 @@
 /* Kanmon - estreito de Kanmon: papel frio com viés índigo, tinta índigo e um único selo vermelhão.
    Cada idioma tem uma cor de ofício: índigo (aizome), ocre imperial, celadon. Coluna única de trabalho; os portões são a assinatura. */
-:root{--paper:#eceff3;--card:#f8f9fb;--ink:#15223a;--muted:#5a6780;--line:#cdd4de;--seal:#c4361d;--ja:#2a4f8f;--zh:#9a6c0c;--ko:#2f7f6b;--fil:#7a3f8f;--good:#2c7a4b;--bad:#b3261e;
+:root{--paper:#eceff3;--card:#f8f9fb;--ink:#15223a;--muted:#5a6780;--line:#cdd4de;--seal:#c4361d;--ja:#2a4f8f;--zh:#9a6c0c;--ko:#2f7f6b;--fil:#7a3f8f;--en:#1f5f8b;--es:#b3401a;--fr:#3b3f9c;--de:#5b6412;--good:#2c7a4b;--bad:#b3261e;
  --display:"Shippori Mincho","Noto Serif",Georgia,serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1724;--card:#162238;--ink:#e7ecf3;--muted:#9ba8bd;--line:#2a3a55;--seal:#e8603f;--ja:#86a8e6;--zh:#dcae45;--ko:#74c7b0;--fil:#c79be0;--good:#6fcf97;--bad:#f08a80;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0e1724;--card:#162238;--ink:#e7ecf3;--muted:#9ba8bd;--line:#2a3a55;--seal:#e8603f;--ja:#86a8e6;--zh:#dcae45;--ko:#74c7b0;--fil:#c79be0;--good:#6fcf97;--bad:#f08a80;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1724;--card:#162238;--ink:#e7ecf3;--muted:#9ba8bd;--line:#2a3a55;--seal:#e8603f;--ja:#86a8e6;--zh:#dcae45;--ko:#74c7b0;--fil:#c79be0;--en:#7fbde6;--es:#f09a70;--fr:#a7abf2;--de:#c9d466;--good:#6fcf97;--bad:#f08a80;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e1724;--card:#162238;--ink:#e7ecf3;--muted:#9ba8bd;--line:#2a3a55;--seal:#e8603f;--ja:#86a8e6;--zh:#dcae45;--ko:#74c7b0;--fil:#c79be0;--en:#7fbde6;--es:#f09a70;--fr:#a7abf2;--de:#c9d466;--good:#6fcf97;--bad:#f08a80;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body)}
@@ -223,3 +223,10 @@ nav.subviews{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%;min-width:0;paddi
 nav.subviews[hidden]{display:none}
 nav.subviews a{padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);color:var(--paper)}
+/* catálogo de idiomas */
+.langs button.more{align-items:center;color:var(--muted)}.langs button.more span{font-size:17px;line-height:1.1}
+.langs button.more[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.langrow{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-left:5px solid var(--lc)}
+.langrow .nat{font-size:20px}
+.chips>p{flex:1 1 100%;margin:0}

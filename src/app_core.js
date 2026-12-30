@@ -1,7 +1,7 @@
 /* Kanmon - estado, registro de respostas e fluxos de estudo (prática livre, sessão guiada, nivelamento, cartões). */
 "use strict";
 const KEY = "kanmon-v2", LANGS = ENGINE.LANGS, NUM = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十", "二十一", "二十二", "二十三", "二十四"];
-const VIEWS = ["inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
+const VIEWS = ["idiomas", "inicio", "alfabeto", "trilha", "arsenal", "pratica", "dialogos", "escrita", "tutor", "tarefas", "painel", "ajustes", "sobre"];
 const GOALS = { c: ["Revisar cartões", 10], q: ["Responder questões", 10], d: ["Treinar um diálogo", 1], w: ["Escrever à mão", 5], g: ["Ler um ponto de teoria", 1] };
 const TYPE_LABEL = { gap: "Complete", order: "Monte a frase", script: "Como se lê?", read: "O que significa?", listen: "Ouça e escolha", mean: "O que a frase diz?", prod: "Como se diz?", rev: "Escolha a forma escrita", type: "Digite a leitura", dlg: "O que responder?" };
 const DIM_LABEL = { script: "Escrita e sons", read: "Leitura", listen: "Escuta", grammar: "Gramática", translate: "Produção", vocab: "Vocabulário", dialog: "Diálogo" };
@@ -14,7 +14,7 @@ const pct = x => Math.round(100 * x);
 const SR = typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 const caps = { voice: typeof speechSynthesis !== "undefined", sr: !!SR };
 
-const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, tasks: [], read: {}, alpha: {}, share: { on: false, uid: "", ts: 0, n: 0, last: 0, asked: false }, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
+const blank = () => ({ v: 2, tl: "ja", xp: 0, days: {}, skills: {}, dims: {}, solved: {}, srs: {}, my: ["ja", "zh", "ko", "fil"], tasks: [], read: {}, alpha: {}, share: { on: false, uid: "", ts: 0, n: 0, last: 0, asked: false }, free: false, start: {}, placed: {}, reading: true, conf: true, log: [], pilot: "elo", lastWrong: false, base: null, updated: 0 });
 let S = blank();
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -64,6 +64,7 @@ function streak() {
   let n = 0, d = today(); if (!act(d)) d = addDays(d, -1); while (act(d)) { n++; d = addDays(d, -1); } return n;
 }
 function week() { return Math.floor((new Date(today() + "T12:00:00") - new Date(DATA.start + "T12:00:00")) / 6048e5); }
+const myLangs = () => { if (!Array.isArray(S.my) || !S.my.length) S.my = ["ja", "zh", "ko", "fil"]; S.my = S.my.filter(l => LANGS.includes(l)); if (!S.my.includes(S.tl)) S.my.push(S.tl); return S.my; };
 function curLevel(l) { let li = 0; DATA[l].levels.forEach((L, i) => { if (ENGINE.levelOpen(S, l, i, M)) li = i; }); return li; }
 
 /* registra uma resposta: todos os modelos gravam a previsão ANTES de ver o resultado; só o piloto decide o que o aluno vê */

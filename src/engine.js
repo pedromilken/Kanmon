@@ -7,7 +7,7 @@
      dificuldade desejável    o próximo item fica perto do domínio atual (nem trivial, nem impossível)
      domínio antes de avançar o portão seguinte abre com 60% e o atual é dado por dominado com 85% a 95% */
 const ENGINE = (() => {
-  const LANGS = ["ja", "zh", "ko", "fil"], UNLOCK = 0.6, L0 = 0.15;
+  const LANGS = Object.keys(DATA).filter(k => DATA[k] && Array.isArray(DATA[k].units) && Array.isArray(DATA[k].levels)), UNLOCK = 0.6, L0 = 0.15;
   const UNITS = {}, LEVEL_OF = {}, ORDER = {};
   LANGS.forEach(l => {
     DATA[l].units.forEach(u => { UNITS[u.id] = u; u.tl = l; });
@@ -33,7 +33,7 @@ const ENGINE = (() => {
   const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
   function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
   const EXP = {}, DLP = {}, IC = {};
-  function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !/[A-Za-z]{3,}/.test(t); }
+  function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !!DATA[l].latin || !/[A-Za-z]{3,}/.test(t); }
   const exPool = l => EXP[l] || (EXP[l] = DATA[l].units.flatMap(u => u.g.flatMap(g => g.ex.filter(e => exOk(l, e)).map(e => ({ u: u.id, e })))));
   const dlPool = l => DLP[l] || (DLP[l] = DATA[l].dialogs.flatMap((d, di) => d.l.map((x, i) => ({ di, i, e: [x[1], x[2], x[3] || ""], next: d.l[i + 1] ? d.l[i + 1][1] : "" }))));
   const alphaDeck = dk => !!dk.kana || dk.c.every(c => !c[2] || /^(vogal|consoante|aspirada|tensa)/.test(c[2]));
@@ -65,6 +65,7 @@ const ENGINE = (() => {
         out.push({ id: `${uid}:r:${c[0]}`, ...B, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
         const o = distract(`${uid}:w:${c[0]}`, c[0], [cs.filter(x => x[2] !== c[2])], y => y[0]);
         if (o.length === 3) out.push({ id: `${uid}:w:${c[0]}`, ...B, type: "rev", dim: "vocab", d: 2, c: .25, card: c, say: c[0], q: { q: c[2], o: [c[0], ...o], e: "" } });
+        if (DATA[l].latin) out.push({ id: `${uid}:x:${c[0]}`, ...B, type: "type", dim: "vocab", d: 3, c: .02, card: c, say: c[0], p: c[2], acc: typeAcc(c[0]) });
         if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, ...B, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); }); }
       /* diálogos: cada diálogo pertence a um portão do nível inicial */
       const dp = dlPool(l);
@@ -83,6 +84,7 @@ const ENGINE = (() => {
         out.push({ id: `${uid}:r:${c[0]}`, ...B, type: "read", dim: "read", d: 1, c: .25, card: c, deck: wd.id });
         const o = distract(`${uid}:w:${c[0]}`, c[0], [cs.filter(x => x[2] !== c[2])], y => y[0]);
         if (o.length === 3) out.push({ id: `${uid}:w:${c[0]}`, ...B, type: "rev", dim: "vocab", d: 2, c: .25, card: c, say: c[0], q: { q: c[2], o: [c[0], ...o], e: c[1] || "" } });
+        if (DATA[l].latin) out.push({ id: `${uid}:x:${c[0]}`, ...B, type: "type", dim: "vocab", d: 3, c: .02, card: c, say: c[0], p: c[2], acc: typeAcc(c[0]) });
         if (caps && caps.voice) out.push({ id: `${uid}:l:${c[0]}`, ...B, type: "listen", dim: "listen", d: 2, c: .25, card: c, deck: wd.id }); }); }); }
     return IC[key] = out;
   }
@@ -99,7 +101,7 @@ const ENGINE = (() => {
   }
   const answerKey = it => it.q && it.q.o ? it.q.o[0] : it.type === "order" ? it.q.w.join("\u0001") : it.card[it.type === "script" ? 1 : it.type === "read" ? 2 : 0];
   const answerText = it => it.type === "order" ? it.q.w.join(" ") : !it.card ? it.q.o[0] : it.card[0] + (it.card[1] ? " · " + it.card[1] : "") + (it.card[2] ? " · " + it.card[2] : "");
-  const prompt = it => it.q ? it.q.q : it.type === "listen" ? "" : it.card[0];
+  const prompt = it => it.q ? it.q.q : it.type === "listen" ? "" : it.p || it.card[0];
 
   /* escolha adaptativa em dois passos, como no Wikawise: tipo de exercício, depois o item */
   function pick(items, mastery, recent, solved, r = Math.random) {

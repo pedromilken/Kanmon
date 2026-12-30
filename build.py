@@ -5,7 +5,7 @@
 import pathlib, sys, hashlib
 root = pathlib.Path(__file__).parent
 src = root / "src"
-order = ["config.js", "data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_pwa.js", "app_ui.js"]
+order = ["config.js", "data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "pack_en.js", "pack_es.js", "pack_fr.js", "pack_de.js", "strokes.js", "models.js", "game.js", "engine.js", "alpha.js", "la.js", "llm.js", "tutor.js", "app_core.js", "app_alpha.js", "app_pwa.js", "app_ui.js"]
 js = "\n".join((src / f).read_text(encoding="utf-8") for f in order)
 css = (src / "style.css").read_text(encoding="utf-8")
 VERSION = hashlib.sha1((js + css).encode("utf-8")).hexdigest()[:10]
@@ -46,7 +46,7 @@ def page(extra=""):
 <body>
 <header class="top">
   <div class="seal" aria-hidden="true" lang="ja">關</div>
-  <div class="brand"><h1>Kanmon</h1><p>關門, o portão: <span lang="zh">guānmén</span> · <span lang="ja">かんもん</span> · <span lang="ko">관문</span>. Japonês, mandarim, coreano e tagalo, um portão por vez.</p></div>
+  <div class="brand"><h1>Kanmon</h1><p>關門, o portão: <span lang="zh">guānmén</span> · <span lang="ja">かんもん</span> · <span lang="ko">관문</span>. Línguas do Leste Asiático e indo-europeias, um portão por vez.</p></div>
   <div class="meter" id="meter" aria-live="polite"></div>
 </header>
 <div class="bar">

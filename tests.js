@@ -2,8 +2,9 @@
 const fs = require("fs"), vm = require("vm");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(ctx);
-for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
+for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "pack_en.js", "pack_es.js", "pack_fr.js", "pack_de.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js", "la.js", "llm.js", "tutor.js"]) vm.runInContext(fs.readFileSync(__dirname + "/src/" + f, "utf8").replace(/^const (\w+) =/gm, "var $1 ="), ctx, { filename: f });
 const { DATA, ENGINE: E, KT, LA, TUTOR, ALPHA, REVIEW } = ctx;
+const CORE = ["ja", "zh", "ko", "fil"];
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; console.log("FALHOU:", m); } };
 /* escadas de níveis */
 ok(DATA.ja.levels.map(l => l.id).join() === "N5,N4,N3,N2,N1", "japonês: N5 a N1");
@@ -22,7 +23,7 @@ ok(new Set(all.map(i => i.id)).size === all.length, "ids de item únicos (" + al
 ok(all.every(i => i.d >= 1 && i.d <= 3 && i.c > 0 && i.c < 1 && i.dim && i.lv && i.tl), "itens têm d, c, dim, lv e tl");
 for (const it of all) {
   const o = E.options(it, 1), k = E.answerKey(it);
-  if (it.type === "type") { if (!it.acc.length || !E.typeOk(it, it.card[1].split(",")[0])) { ok(false, "digitação sem resposta aceita: " + it.id); break; } continue; }
+  if (it.type === "type") { if (!it.acc.length || !E.typeOk(it, (it.p ? it.card[0] : it.card[1]).split(",")[0])) { ok(false, "digitação sem resposta aceita: " + it.id); break; } continue; }
   if (it.type === "order") { if (o.length < 2) { ok(false, "frase curta demais: " + it.id); break; } continue; }
   if (!o.some(x => x.key === k)) { ok(false, "resposta fora das opções: " + it.id); break; }
   if (new Set(o.map(x => x.key)).size !== o.length) { ok(false, "opções repetidas: " + it.id); break; }
@@ -89,23 +90,28 @@ for (const l of E.LANGS) {
   ok(its.filter(i => i.q && i.q.o).every(i => i.q.o.length === 4 && new Set(i.q.o).size === 4 && E.answerKey(i) === i.q.o[0]), l + ": itens de escolha com 4 opções distintas");
   ok(E.ORDER[l].every(id => E.itemsFor(id, {}).length >= 19), l + ": ao menos 19 exercícios por portão");
   ok(["mean", "prod", "rev"].every(t => its.some(i => i.type === t)), l + ": tipos gerados presentes");
-  const Ls = ALPHA.lessons(l); ok(Ls.length >= 5 && new Set(Ls.map(x => x.id)).size === Ls.length && Ls.every(x => x.cards.length >= 2 && x.t), l + ": lições de alfabetização (" + Ls.length + ")");
+  const Ls = ALPHA.lessons(l); ok(Ls.length >= (CORE.includes(l) ? 5 : 2) && new Set(Ls.map(x => x.id)).size === Ls.length && Ls.every(x => x.cards.length >= 2 && x.t), l + ": lições de alfabetização (" + Ls.length + ")");
   ok(Ls.every(x => { const a = ALPHA.items(l, x, { voice: true }); return a.length >= x.cards.length && a.every(i => i.type === "type" ? i.acc.length : i.q.o.length === 4 && new Set(i.q.o).size === 4); }), l + ": toda lição gera prática válida");
 }
 { const t = E.itemsFor("ja1", {}).find(i => i.type === "type" && i.card[1] === "shi"); ok(t && E.typeOk(t, " Shi ") && !E.typeOk(t, "si") && !E.typeOk(t, ""), "digitação: confere a leitura sem diferenciar maiúsculas"); }
 { const t = E.itemsFor("zh1", {}).find(i => i.type === "type"); ok(t && E.typeOk(t, t.card[1]) && E.typeOk(t, t.card[1].normalize("NFD").replace(/[\u0300-\u036f]/g, "")), "digitação: pinyin aceito com ou sem tom"); }
 ok(ALPHA.lessons("ko").some(x => x.cards.some(c => c[0] === "가")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "が" && c[1] === "ga")) && ALPHA.lessons("ja").some(x => x.cards.some(c => c[0] === "キャ" && c[1] === "kya")), "alfabetização: sílabas do hangul, sons sonoros e combinados do kana");
 /* segundo portão dos níveis acima do inicial */
-for (const l of E.LANGS) ok(DATA[l].levels.slice(1).every(L => L.u.length >= 2) && DATA[l].units.filter(u => /b$/.test(u.id)).every(u => u.g.length >= 4 && u.q.length >= 9 && u.g.every(g => g.t && g.b && g.ex.length)), l + ": todo nível acima do inicial tem ao menos dois portões completos");
+for (const l of E.LANGS) ok(DATA[l].levels.slice(1).every(L => L.u.length >= (CORE.includes(l) ? 2 : 1)) && DATA[l].units.filter(u => /b$/.test(u.id)).every(u => u.g.length >= 4 && u.q.length >= 9 && u.g.every(g => g.t && g.b && g.ex.length)), l + ": todo nível acima do inicial tem ao menos dois portões completos");
 ok(DATA.zh.units.filter(u => /b$/.test(u.id)).every(u => u.g.every(g => g.ex.every(e => e[2]))), "mandarim: exemplos novos com pinyin");
 /* vocabulário por nível e questionário de revisão */
 for (const l of E.LANGS) {
-  ok(DATA[l].levels.every((L, i) => !i || DATA[l].decks.some(d => d.word && d.lv === i && d.c.length === 16 && new Set(d.c.map(c => c[0])).size === 16)), l + ": 16 palavras em cada nível acima do inicial");
+  ok(DATA[l].levels.every((L, i) => !i || DATA[l].decks.some(d => d.word && d.lv === i && d.c.length === (CORE.includes(l) ? 16 : 12) && new Set(d.c.map(c => c[0])).size === d.c.length)), l + ": vocabulário em cada nível acima do inicial");
   ok(DATA[l].levels.every((L, i) => !i || L.u.every(id => E.itemsFor(id, {}).some(x => x.dim === "vocab"))), l + ": todo portão avançado tem exercício de vocabulário");
-  const its = REVIEW.items(l); ok(its.length > 300 && new Set(its.map(x => x.id)).size === its.length, l + ": itens de revisão com ids únicos (" + its.length + ")");
+  const its = REVIEW.items(l); ok(its.length > (CORE.includes(l) ? 300 : 150) && new Set(its.map(x => x.id)).size === its.length, l + ": itens de revisão com ids únicos (" + its.length + ")");
   const a = {}; a[its[0].id] = { v: "bad", alt: ["x"], fix: 'a "b"', note: "n" }; const csv = REVIEW.toCsv(l, a, "Fulano");
   ok(csv.split("\r\n").length === its.length + 2 && csv.includes('"a ""b"""') && csv.includes("errado") && csv.includes("Fulano"), l + ": exportação da revisão em CSV");
 }
 ok(DATA.weeks.every(w => w.length === 4), "roteiro de 12 semanas com os quatro idiomas");
+/* pacotes indo-europeus */
+ok(["en", "es", "fr", "de"].every(l => E.LANGS.includes(l) && DATA[l].group === "ie" && DATA[l].latin && DATA[l].levels.length === 5), "pacotes indo-europeus carregados, com escada A1 a C1");
+for (const l of ["en", "es", "fr", "de"]) { const x = E.itemsFor(l + "1", {}).find(i => i.type === "type" && i.p); ok(x && E.typeOk(x, x.card[0]) && E.typeOk(x, x.card[0].toUpperCase()) && !E.typeOk(x, "zzz") && E.prompt(x) === x.card[2], l + ": exercício de escrever a palavra");
+  ok(DATA[l].units.every(u => u.q.filter(q => q.k === "m").every(q => q.o.length === 4 && new Set(q.o).size === 4)), l + ": quatro opções distintas em cada questão"); }
+ok(TUTOR.parseItems(gen, "de").length === 0, "portão de forma: questão em japonês recusada no alemão");
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

@@ -2,10 +2,10 @@
 /* menu em cinco grupos; o segundo nível mostra as telas do grupo, com o nome adaptado ao idioma em estudo */
 const MENU = [["Início", ["inicio"]], ["Aprender", ["alfabeto", "trilha", "arsenal"]], ["Treinar", ["pratica", "dialogos", "escrita", "tutor"]], ["Acompanhar", ["painel", "tarefas"]], ["Mais", ["ajustes", "sobre"]]], lastIn = {};
 const VL = { alfabeto: { ja: "Kana e kanji", zh: "Pinyin e caracteres", ko: "Hangul", fil: "Alfabeto e Baybayin" }, trilha: { ja: "Trilha do JLPT", zh: "Trilha do HSK", ko: "Trilha do TOPIK", fil: "Trilha A1 a C1" }, arsenal: "Gramática e cultura", pratica: "Exercícios e cartões", dialogos: "Diálogos", escrita: { ja: "Escrita: kana e kanji", zh: "Escrita: caracteres", ko: "Escrita: hangul", fil: "Escrita: Baybayin" }, tutor: "Tutor de IA", painel: "Progresso", tarefas: "Tarefas e roteiro", ajustes: "Ajustes", sobre: "Sobre" };
-const vlabel = (v, l) => typeof VL[v] === "string" ? VL[v] : VL[v][l];
+const vlabel = (v, l) => typeof VL[v] === "string" ? VL[v] : VL[v][l] || (DATA[l].menu && DATA[l].menu[v]) || ({ alfabeto: "Alfabeto", trilha: "Trilha", escrita: "Escrita" })[v];
 function frame() {
-  $("#langs").innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${S.tl === l}" style="--lc:var(--${l})"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>`).join("");
-  const l = S.tl, g = MENU.find(m => m[1].includes(view)) || MENU[0]; lastIn[g[0]] = view;
+  $("#langs").innerHTML = myLangs().map(l => `<button type="button" data-lang="${l}" aria-pressed="${S.tl === l && view !== "idiomas"}" style="--lc:var(--${l})"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>`).join("") + `<button type="button" class="more" data-act="langcat" aria-pressed="${view === "idiomas"}"><span>＋</span><small>Idiomas</small></button>`;
+  const l = S.tl, g = MENU.find(m => m[1].includes(view)) || (view === "idiomas" ? ["", []] : MENU[0]); if (g[0]) lastIn[g[0]] = view;
   $("#nav").style.setProperty("--lc", `var(--${l})`); $("#subnav").style.setProperty("--lc", `var(--${l})`);
   $("#nav").innerHTML = MENU.map(m => `<a href="#${lastIn[m[0]] || m[1][0]}" ${m === g ? 'aria-current="page"' : ""}>${m[0]}</a>`).join("");
   $("#subnav").innerHTML = g[1].length > 1 ? g[1].map(v => `<a href="#${v}" ${v === view ? 'aria-current="page"' : ""}>${esc(vlabel(v, l))}</a>`).join("") : "";
@@ -24,7 +24,7 @@ function adviceHtml(l) {
 /* ---------- Início ---------- */
 function vInicio() {
   const w = week(), wk = w >= 0 && w < 12 ? DATA.weeks[w] : null, l = S.tl;
-  const cards = LANGS.map((x, i) => { const d = day(x), due = dueCards(x).length, li = curLevel(x);
+  const mine = myLangs(), cards = mine.map((x, i) => { const d = day(x), due = dueCards(x).length, li = curLevel(x);
     const goals = Object.keys(GOALS).map(k => { const [name, n] = GOALS[k], done = d[k] >= n; return `<li class="${done ? "done" : ""}"><span class="box">${done ? "✓" : ""}</span>${name}<span class="n">${Math.min(d[k], n)}/${n}</span></li>`; }).join("");
     return `<section class="card" style="--lc:var(--${x})"><div class="lhead"><span class="nat" lang="${x}">${DATA[x].native}</span><span class="muted">${DATA[x].name}</span><span class="pill">${esc(DATA[x].levels[li].t)}</span></div>
       <div class="ladder">${DATA[x].levels.map((L, j) => `<i class="${j < li ? "past" : j === li ? "cur" : ""}" title="${esc(L.t)}"></i>`).join("")}</div>
@@ -33,7 +33,7 @@ function vInicio() {
   const adv = adviceHtml(l), openT = S.tasks.filter(t => !t.done).slice(0, 3);
   return `${shareAskHtml()}${PWA.prompt && !standalone() ? `<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="install">Instalar o Kanmon no aparelho</button></div>` : ""}${startHtml(l)}
   <h2>Hoje</h2><p class="lead">${wk ? "Semana " + (w + 1) + " de 12 do roteiro. " : ""}A sessão guiada dura cerca de 15 minutos: revisão espaçada, um ponto novo, prática intercalada e produção.</p>
-  <div class="grid">${cards[LANGS.indexOf(l)]}</div><h3 class="sec">Outros idiomas</h3><div class="grid g3">${cards.filter((c, i) => i !== LANGS.indexOf(l)).join("")}</div>
+  <div class="grid">${cards[mine.indexOf(l)]}</div>${mine.length > 1 ? `<h3 class="sec">Meus outros idiomas</h3><div class="grid g3">${cards.filter((c, i) => i !== mine.indexOf(l)).join("")}</div>` : ""}<p class="small" style="margin-top:10px"><a href="#idiomas">Escolher outros idiomas</a></p>
   ${adv ? `<h3 class="sec">O que estudar agora em <span class="lc" style="--lc:var(--${l})">${DATA[l].name.toLowerCase()}</span></h3><ul class="advice">${adv}</ul>` : ""}
   <h3 class="sec">Tarefas abertas</h3>${openT.length ? `<ul class="tasks">${openT.map(taskLi).join("")}</ul>` : `<p class="muted small">Nenhuma tarefa aberta. Crie uma na seção Tarefas.</p>`}`;
 }
@@ -67,14 +67,14 @@ function qHtml() {
   const it = Q.it, l = it.tl, body = ENGINE.prompt(it);
   let inner;
   if (it.type === "order") inner = `<div class="built" lang="${l}">${Q.built.map((t, i) => `<button class="tok" data-unbuild="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("") || `<span class="muted small">Toque nas palavras na ordem certa.</span>`}</div><div class="bank" lang="${l}">${Q.bank.map((t, i) => `<button class="tok" data-build="${i}" ${Q.done ? "disabled" : ""}>${esc(t.label)}</button>`).join("")}</div>${Q.done ? "" : `<button class="btn pri" data-act="check" ${Q.bank.length ? "disabled" : ""}>Conferir</button>`}`;
-  else if (it.type === "type") inner = Q.done ? `<p class="small muted">Você digitou: <b>${esc(Q.typed || "")}</b></p>` : `<form class="row" id="typeform"><input type="text" id="type-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Leitura em letras latinas" aria-label="Digite a leitura"><button class="btn pri">Conferir</button></form>`;
+  else if (it.type === "type") inner = Q.done ? `<p class="small muted">Você digitou: <b>${esc(Q.typed || "")}</b></p>` : `<form class="row" id="typeform"><input type="text" id="type-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${it.p ? "Escreva no idioma" : "Leitura em letras latinas"}" aria-label="Digite a resposta"><button class="btn pri">Conferir</button></form>`;
   else { const key = ENGINE.answerKey(it), lang = ["script", "read", "mean"].includes(it.type) ? "" : `lang="${l}"`;
     inner = `<div class="opts">${Q.opts.map((o, i) => Q.removed.includes(i) && !Q.done ? "" : `<button class="opt ${Q.done ? (o.key === key ? "right" : Q.pick === i ? "wrong" : "") : ""}" data-opt="${i}" ${Q.done ? "disabled" : ""} ${lang}>${esc(o.label)}</button>`).join("")}</div>`; }
   const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && it.type !== "type" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
   const fb = Q.done ? `<div class="fb ${Q.ok ? "" : "no"}"><b>${Q.ok ? "Certo." : "Ainda não."}</b> Resposta: <span lang="${l}">${esc(ENGINE.answerText(it))}</span>. ${esc((it.q && it.q.e) || "")}${it.src === "llm" ? "" : ` <span class="muted small">Domínio do portão: ${pct(Q.res.was)}% → ${pct(Q.res.now)}%${Q.hint && Q.ok ? " (acerto com pista não conta como evidência)" : ""}.</span>`}</div>
     <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.say || (it.type === "order" ? it.q.w.join("") : it.type === "gap" ? it.q.o[0] : it.card[0]))}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
-  return `<div class="card qcard"><div class="row"><span class="pill">${TYPE_LABEL[it.type]}</span><span class="pill">${DIM_LABEL[it.dim]}</span>${it.src === "llm" ? `<span class="pill warn">gerada por IA, não conta no modelo</span>` : ""}</div>
-    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.say || it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext ${[...body].length > 8 ? "long" : [...body].length <= 4 && ["script", "read", "type"].includes(it.type) ? "big" : ""}" ${["script", "read", "mean", "dlg", "type"].includes(it.type) ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
+  return `<div class="card qcard"><div class="row"><span class="pill">${it.p ? "Escreva a palavra" : TYPE_LABEL[it.type]}</span><span class="pill">${DIM_LABEL[it.dim]}</span>${it.src === "llm" ? `<span class="pill warn">gerada por IA, não conta no modelo</span>` : ""}</div>
+    ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.say || it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext ${[...body].length > 8 ? "long" : [...body].length <= 4 && ["script", "read", "type"].includes(it.type) && !it.p && !DATA[l].latin ? "big" : ""}" ${["script", "read", "mean", "dlg", "type"].includes(it.type) && !it.p ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
 }
 function cardHtml() {
   const l = S.tl, k = ui.card;
@@ -289,6 +289,7 @@ function vSobre() {
     ["Tutor de IA", "Chave do próprio aluno; o tutor não dá nota nem altera o modelo", "Mantido; agora o tutor recebe o modelo do aluno e as questões geradas passam por um portão de forma"],
     ["Alfabetização", "Não havia: a escrita entrava misturada aos exercícios", "Módulo próprio, anterior aos portões: 70 lições curtas (kana com sons sonoros e combinados, pinyin com tons, hangul com montagem de sílabas, Baybayin), cada uma com apresentação e prática em três etapas"],
     ["Tipos de exercício", "Completar, montar a frase, leitura de sinais e palavras, escuta", "Os mesmos, mais cinco gerados do conteúdo revisado: sentido da frase, como se diz, forma escrita a partir da leitura, digitação da leitura e resposta em diálogo"],
+    ["Idiomas", "Um idioma, fixo no código", "Pacotes por idioma, agrupados por família: quatro do Leste e Sudeste Asiático e quatro indo-europeus (inglês, espanhol, francês e alemão); o aluno escolhe quais ficam na barra"],
     ["Escopo", "Um idioma (mandarim, HSK 3.0)", "Quatro idiomas, cada um com a sua escada: JLPT, HSK 3.0, TOPIK e, no tagalo, CEFR"],
     ["Nivelamento", "Não havia; o aluno começava no nível 1", "Teste adaptativo de comprimento variável, com parada por erro-padrão"],
     ["Avanço entre unidades", "60% de domínio", "60% de domínio e evidência mínima por habilidade trabalhada"],
@@ -312,7 +313,15 @@ function vSobre() {
 }
 
 /* ---------- render e eventos ---------- */
-const VIEW = { inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
+/* ---------- Idiomas: catálogo por família ---------- */
+const GROUPS = [["ea", "Leste e Sudeste Asiático", "Sino-tibetana, japônica, coreânica e austronésia"], ["ie", "Indo-europeias", "Românicas e germânicas; as demais subfamílias entram em seguida"]];
+function vIdiomas() {
+  const row = l => { const D = DATA[l], on = S.my.includes(l), n = S.log.filter(r => r.tl === l).length;
+    return `<div class="card langrow" style="--lc:var(--${l})"><div><b lang="${l}" class="nat">${esc(D.native)}</b> <span class="muted">${esc(D.name)}</span><br><span class="small muted">${esc(D.levels[0].t)} a ${esc(D.levels[D.levels.length - 1].t)} · ${ENGINE.ORDER[l].length} portões${n ? ` · ${n} respostas suas` : ""}</span></div>
+    <div class="row"><button class="btn sm ${S.tl === l ? "" : "pri"}" data-lang="${l}">${S.tl === l ? "Estudando agora" : on ? "Estudar" : "Adicionar e estudar"}</button>${on && S.tl !== l ? `<button class="btn sm" data-drop="${l}">Tirar da barra</button>` : ""}</div></div>`; };
+  return `<h2>Idiomas</h2><p class="lead">Escolha o que estudar. Os idiomas que você adicionar ficam na barra do topo; o progresso de cada um é guardado mesmo fora da barra.</p>` + GROUPS.map(([g, t, sub]) => { const ls = LANGS.filter(l => (DATA[l].group || "ea") === g); return ls.length ? `<h3 class="sec">${t}</h3><p class="small muted" style="margin-top:-4px">${sub}</p><div class="grid g2">${ls.map(row).join("")}</div>` : ""; }).join("");
+}
+const VIEW = { idiomas: vIdiomas, inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
 function render() {
   frame(); const keep = {}; ["restore-text", "wika-text", "tutor-in"].forEach(id => { const e = document.getElementById(id); if (e) keep[id] = e.value; });
   $("#app").innerHTML = VIEW[view](); if (view === "escrita") initPad(); { const ti = document.getElementById("type-in"); if (ti) ti.focus(); }
@@ -324,7 +333,8 @@ function leaveFlows() { SES = null; PL = null; RUN = null; Q = null; }
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button,[data-task]"); if (!b) return; const d = b.dataset, l = S.tl;
-  if (d.lang) { S.tl = d.lang; leaveFlows(); save(); return render(); }
+  if (d.lang) { S.tl = d.lang; if (!S.my.includes(d.lang)) S.my.push(d.lang); leaveFlows(); save(); return view === "idiomas" ? go("inicio") : render(); }
+  if (d.drop) { S.my = S.my.filter(x => x !== d.drop); if (!S.my.length) S.my = [S.tl]; save(); return render(); }
   if (d.say !== undefined) return speak(d.say, d.l);
   if (d.session) { S.tl = d.session; leaveFlows(); startSession(); return go("pratica"); }
   if (d.place) { leaveFlows(); startPlacement(d.place); return go("pratica"); }
@@ -351,6 +361,7 @@ document.addEventListener("click", e => {
   if (d.speak !== undefined) return listen(TL().dialogs[ui.dlg].l[+d.speak][1], l, $("#sr" + d.speak));
   if (d.tmode) { ui.tmode = d.tmode; ui.chat = []; return render(); }
   switch (d.act) {
+    case "langcat": return go("idiomas");
     case "install": return void installNow();
     case "shareyes": { const sh = shareState(); sh.on = true; sh.asked = true; shareId(); save(); render(); return void shareSend(true); }
     case "shareno": shareState().asked = true; save(); return render();
