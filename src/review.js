@@ -7,7 +7,7 @@ const REVIEW = (() => {
   const CACHE = {};
   function items(l) {
     if (CACHE[l]) return CACHE[l];
-    const out = [], D = DATA[l], push = (id, k, lv, gate, txt, rd, pt, x) => out.push(Object.assign({ id, k, lv, gate, txt: txt || "", rd: rd || "", pt: pt || "" }, x || {}));
+    const out = [], D = DATA[l], push = (id, k, lv, gate, txt, rd, pt, x) => out.push(Object.assign({ id, k, lv, gate, txt: txt || "", rd: rd || "", pt: pt || (rd ? "sinal da escrita; lê-se " + rd : "") }, x || {}));
     D.levels.forEach(L => L.u.forEach(uid => { const u = ENGINE.UNITS[uid];
       u.q.forEach((q, i) => q.k === "o" ? push(`${uid}.q${i}`, "order", L.id, u.t, q.w.join(" "), "", q.q, { w: q.w })
         : push(`${uid}.q${i}`, "gap", L.id, u.t, q.o[0], "", q.q, { wrong: q.o.slice(1), note: q.e || "" }));
