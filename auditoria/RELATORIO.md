@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão bc4a0e7369, commit 28a4dfd.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 4f240e7ce0, commit bb0ca87.
 
 ## Resumo
 
@@ -9,9 +9,9 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão bc4a0e7369, commit 28a
 - Linhas de revisão: 4990
 - Testes: 431 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
-- Auditoria por modelos: 12 idiomas com resposta, 165 linhas apontadas, 8 por dois ou mais modelos
+- Auditoria por modelos: 12 idiomas com resposta, 170 linhas apontadas, 9 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 84
+- Correções registradas: 90
 
 ## Estado por idioma
 
@@ -28,7 +28,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão bc4a0e7369, commit 28a
 | Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
 | Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
 | Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
-| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, deepseek, gemini, grok, qwen | 9 | 0 | auditado por modelos |
+| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, deepseek, gemini, grok, qwen | 14 | 0 | auditado por modelos |
 | Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | deepseek, gemini | 7 | 0 | auditado por modelos |
 | Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | deepseek, gemini | 6 | 0 | auditado por modelos |
 | Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
@@ -58,3 +58,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | bee8b7ee61 | 20 | 145 | 8571 | 431 | 0 | 0 | 163 | 0 | 82 |
 | 2026-12-30 | 67f540bd08 | 20 | 145 | 8571 | 431 | 0 | 0 | 165 | 0 | 83 |
 | 2026-12-30 | bc4a0e7369 | 20 | 145 | 8571 | 431 | 0 | 0 | 165 | 0 | 84 |
+| 2026-12-30 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |

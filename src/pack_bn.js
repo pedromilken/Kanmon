@@ -8,7 +8,7 @@
     alphaIntro: "O bengali tem escrita própria, da esquerda para a direita, com uma linha no topo das letras. Cada consoante já traz uma vogal, que soa como um o aberto; as outras vogais viram sinais presos à consoante. Como no hindi, há pares de consoantes com e sem sopro. Na tabela, ô marca o o fechado da letra ও, para separá-la de অ, o aberto; nas palavras, a leitura escreve o para os dois.",
     decks: [
       { id: "bng", t: "Alfabeto bengali", c: [["অ", "o", "vogal: o aberto"], ["আ", "a", "vogal"], ["ই", "i", "vogal"], ["উ", "u", "vogal"], ["এ", "e", "vogal"], ["ও", "ô", "vogal: o fechado"], ["ক", "ko", "consoante"], ["খ", "kho", "aspirada"], ["গ", "go", "consoante"], ["ঘ", "gho", "aspirada"], ["চ", "cho", "consoante"], ["ছ", "chho", "aspirada"], ["জ", "jo", "consoante"], ["ঝ", "jho", "aspirada"], ["ট", "ṭo", "consoante retroflexa"], ["ড", "ḍo", "consoante retroflexa"], ["ত", "to", "consoante"], ["থ", "tho", "aspirada"], ["দ", "do", "consoante"], ["ধ", "dho", "aspirada"], ["ন", "no", "consoante"], ["প", "po", "consoante"], ["ফ", "pho", "aspirada"], ["ব", "bo", "consoante"], ["ভ", "bho", "aspirada"], ["ম", "mo", "consoante"], ["র", "ro", "consoante"], ["ল", "lo", "consoante"], ["শ", "sho", "consoante"], ["হ", "ho", "consoante"]] },
-      { id: "voc", t: "Primeiras palavras", word: true, c: [["নমস্কার", "olá", "nomoshkar"], ["ধন্যবাদ", "obrigado", "dhonnobad"], ["হ্যাঁ", "sim", "hyan"], ["না", "não", "na"], ["বাড়ি", "casa", "bari"], ["জল", "água (na Índia; em Bangladesh, পানি)", "jol"], ["রুটি", "pão", "ruti"], ["বন্ধু", "amigo", "bondhu"], ["কাজ", "trabalho", "kaj"], ["স্কুল", "escola", "skul"], ["আজ", "hoje", "aj"], ["আগামীকাল", "amanhã", "agamikal"], ["গতকাল", "ontem", "gotokal"], ["রাস্তা", "rua", "rasta"], ["টাকা", "dinheiro", "taka"], ["সময়", "tempo", "shomoy"], ["শিশু", "criança", "shishu"], ["মহিলা", "mulher", "mohila"], ["পুরুষ", "homem", "purush"], ["শহর", "cidade", "shohor"], ["বই", "livro", "boi"], ["গাড়ি", "carro", "gari"], ["কিন্তু", "mas", "kintu"], ["খুব", "muito", "khub"]] },
+      { id: "voc", t: "Primeiras palavras", word: true, c: [["নমস্কার", "olá", "nomoshkar"], ["ধন্যবাদ", "obrigado", "dhonnobad"], ["হ্যাঁ", "sim", "hyan"], ["না", "não", "na"], ["বাড়ি", "casa", "bari"], ["জল", "água (mais comum em Bengala Ocidental; em Bangladesh, mais পানি)", "jol"], ["রুটি", "pão", "ruti"], ["বন্ধু", "amigo", "bondhu"], ["কাজ", "trabalho", "kaj"], ["স্কুল", "escola", "skul"], ["আজ", "hoje", "aj"], ["আগামীকাল", "amanhã", "agamikal"], ["গতকাল", "ontem", "gotokal"], ["রাস্তা", "rua", "rasta"], ["টাকা", "dinheiro", "taka"], ["সময়", "tempo", "shomoy"], ["শিশু", "criança", "shishu"], ["মহিলা", "mulher", "mohila"], ["পুরুষ", "homem", "purush"], ["শহর", "cidade", "shohor"], ["বই", "livro", "boi"], ["গাড়ি", "carro", "gari"], ["কিন্তু", "mas", "kintu"], ["খুব", "muito", "khub"]] },
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["সকালের খাবার", "café da manhã", "shokaler khabar"], ["খাবার", "comida", "khabar"], ["দোকান", "loja", "dokan"], ["টিকিট", "passagem", "tikit"], ["ভ্রমণ", "viagem", "bhromon"], ["ছুটি", "folga, férias", "chhuti"], ["রান্নাঘর", "cozinha", "rannaghor"], ["বাজার", "mercado", "bajar"], ["বাঁ দিকে", "à esquerda", "ban dike"], ["ডান দিকে", "à direita", "dan dike"], ["কাছে", "perto", "kachhe"], ["দূরে", "longe", "dure"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["উন্নয়ন", "desenvolvimento", "unnoyon"], ["কোম্পানি", "empresa", "kompani"], ["বেতন", "salário", "beton"], ["পরামর্শ", "conselho", "poramorsho"], ["সাফল্য", "sucesso", "shaphollo"], ["ব্যর্থতা", "fracasso", "berthota"], ["চেষ্টা", "tentativa, esforço", "cheshta"], ["হয়তো", "talvez", "hoyto"], ["এখনও", "ainda", "ekhono"], ["পরিবেশ", "ambiente", "poribesh"], ["দরকারি", "necessário", "dorkari"], ["কঠিন", "difícil", "kothin"]] }
     ],
@@ -16,7 +16,7 @@
       { id: "bn1", t: "Cumprimentos e frases sem verbo", sub: "Saudações, ausência de ser, pronomes e respeito", g: [
         { t: "Cumprimentos e apresentação", b: "নমস্কার é comum entre hindus; আসসালামু আলাইকুম, entre muçulmanos.", ex: [["নমস্কার! আপনি কেমন আছেন?", "Olá! Como vai o senhor?", "Nomoshkar! Apni kemon achhen?"], ["আমার নাম আনা।", "Meu nome é Ana.", "Amar nam Ana."]] },
         { t: "Sem verbo ser, sem gênero", b: "No presente, o verbo ser não aparece. A negação é নই para eu. Não há gênero gramatical: adjetivos e verbos não concordam. Alguns nomes de pessoas têm forma feminina própria, como ছাত্রী (aluna) e শিক্ষিকা (professora).", ex: [["আমি ছাত্র।", "Sou estudante.", "Ami chhatro."], ["আমি ছাত্র নই।", "Não sou estudante.", "Ami chhatro noi."]] },
-        { t: "Pronomes e respeito", b: "আমি (eu); তুমি (você, informal); আপনি (o senhor); সে (ele, ela); তিনি (ele, ela, com respeito).", ex: [["আপনি শিক্ষক।", "O senhor é professor.", "Apni shikkhok."]] }
+        { t: "Pronomes e respeito", b: "আমি (eu); তুমি (você, informal); আপনি (o senhor, a senhora); সে (ele, ela); তিনি (ele, ela, com respeito).", ex: [["আপনি শিক্ষক।", "O senhor é professor.", "Apni shikkhok."]] }
       ], q: [
         m("Eu sou estudante: আমি （　）।", ["ছাত্র", "ছাত্র আছি", "ছাত্র হই", "ছাত্র করি"]),
         m("Meu nome é Ana: （　） নাম আনা।", ["আমার", "আমি", "আমাকে", "আমরা"]),
@@ -29,7 +29,7 @@
       ] },
       { id: "bn2", t: "Presente, negação e posse", sub: "Conjugação por pessoa, না, -র, আছে", g: [
         { t: "Presente", b: "O verbo muda com a pessoa e o respeito: আমি বলি, তুমি বলো, আপনি বলেন, সে বলে.", ex: [["আমি বাংলা বলি।", "Falo bengali.", "Ami Bangla boli."], ["আপনি বাংলা বলেন।", "O senhor fala bengali.", "Apni Bangla bolen."]] },
-        { t: "Negação", b: "না vem depois do verbo.", ex: [["আমি জানি না।", "Não sei.", "Ami jani na."]] },
+        { t: "Negação", b: "No presente, না vem depois do verbo. No passado, a negação é -নি preso ao verbo: আমি যাইনি (não fui).", ex: [["আমি জানি না।", "Não sei.", "Ami jani na."]] },
         { t: "Posse e ter", b: "O dono leva -র ou -এর. Ter se diz com আছে; não ter, com নেই.", ex: [["রামের বাড়ি", "a casa de Ram", "Ramer bari"], ["আমার একটা বই আছে।", "Tenho um livro.", "Amar ekta boi achhe."]] }
       ], q: [
         m("Falo bengali: আমি বাংলা （　）।", ["বলি", "বলো", "বলেন", "বলে"]),
@@ -71,7 +71,7 @@
       ] },
       { id: "bn5", t: "B1: poder, dever e condição", sub: "পারা, হবে, চাই, যদি, conectores", g: [
         { t: "Poder e querer", b: "Infinitivo em -তে + পারা (poder) ou চাওয়া (querer).", ex: [["আমি আসতে পারি।", "Posso vir.", "Ami ashte pari."], ["আমি যেতে চাই।", "Quero ir.", "Ami jete chai."]] },
-        { t: "Ter de", b: "Quem tem a obrigação leva -কে, e o verbo é হবে.", ex: [["আমাকে যেতে হবে।", "Tenho de ir.", "Amake jete hobe."]] },
+        { t: "Ter de", b: "Quem tem a obrigação leva -কে (আমাকে) ou a forma de posse (আমার), e o verbo é হবে.", ex: [["আমাকে যেতে হবে।", "Tenho de ir.", "Amake jete hobe."]] },
         { t: "Condição e conectores", b: "যদি (se) … তাহলে (então). কিন্তু (mas), কারণ (porque).", ex: [["যদি বৃষ্টি হয়, তাহলে আমি যাব না।", "Se chover, não irei.", "Jodi brishti hoy, tahole ami jabo na."]] }
       ], q: [
         m("Posso vir: আমি আসতে （　）।", ["পারি", "পারেন", "পারে", "পারা"]),
@@ -94,10 +94,10 @@
     ],
     culture: [
       { id: "bn-c1", lv: 0, cat: "lingua", t: "Uma das línguas mais faladas do mundo", b: "O bengali é a língua nacional de Bangladesh e a língua do estado indiano de Bengala Ocidental. Está entre as dez línguas com mais falantes nativos no mundo." },
-      { id: "bn-c2", lv: 0, cat: "regioes", t: "Daca e Calcutá", b: "As duas capitais culturais do bengali ficam em países diferentes. Algumas palavras mudam: água é পানি em Bangladesh e জল em Bengala Ocidental. Falares como o de Sylhet e o de Chittagong se afastam bastante do padrão." },
+      { id: "bn-c2", lv: 0, cat: "regioes", t: "Daca e Calcutá", b: "As duas capitais culturais do bengali ficam em países diferentes. Algumas palavras mudam: para água, পানি é mais comum em Bangladesh e জল em Bengala Ocidental, e a escolha também varia entre comunidades. Falares como o de Sylhet e o de Chittagong se afastam bastante do padrão." },
       { id: "bn-c3", lv: 0, cat: "folclore", t: "Tagore e o Ano-Novo", b: "Rabindranath Tagore recebeu o Nobel de Literatura em 1913 e escreveu as canções que se tornaram os hinos da Índia e de Bangladesh. O Ano-Novo bengali, Pohela Boishakh, é festejado em meados de abril, com cortejos e roupas vermelhas e brancas." },
       { id: "bn-c4", lv: 0, cat: "religiao", t: "Dois calendários de festas", b: "Bangladesh é de maioria muçulmana, e Bengala Ocidental, de maioria hindu. O Eid e a Durga Puja são as grandes festas de cada lado, e muita gente participa das duas." },
-      { id: "bn-c5", lv: 0, cat: "historia", t: "A língua como causa", b: "Em 21 de fevereiro de 1952, estudantes foram mortos em Daca ao defender o bengali como língua oficial do então Paquistão Oriental. A data virou o Dia Internacional da Língua Materna, proclamado pela Unesco em 1999. Bangladesh tornou-se independente em 1971." }
+      { id: "bn-c5", lv: 0, cat: "historia", t: "A língua como causa", b: "Em 21 de fevereiro de 1952, estudantes foram mortos em Daca ao defender o bengali como uma das línguas de Estado do Paquistão, de que Bangladesh então fazia parte. A data virou o Dia Internacional da Língua Materna, proclamado pela Unesco em 1999. Bangladesh tornou-se independente em 1971." }
     ]
   };
 })();
