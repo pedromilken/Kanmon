@@ -41,7 +41,7 @@ Uma planilha CSV com ${n} linhas. As colunas que importam:
 - Não reescreva linhas corretas e não proponha mudanças só de gosto.
 - Não invente linhas nem identificadores.
 - Variedades regionais aceitas não são erro; se a forma é regional, diga de onde.
-- Campo vazio não é problema. As colunas `ok`, `correcao`, `comentario`, `veredito`, `tambem_serve` e `revisor` vêm vazias de propósito, e `leitura`, `portugues` e `contexto` ficam vazias quando não se aplicam (por exemplo, em sinais da escrita). Nunca aponte uma linha por ter campo vazio.
+- Campo vazio não é problema. As colunas \`ok\`, \`correcao\`, \`comentario\`, \`veredito\`, \`tambem_serve\` e \`revisor\` vêm vazias de propósito, e \`leitura\`, \`portugues\` e \`contexto\` ficam vazias quando não se aplicam (por exemplo, em sinais da escrita). Nunca aponte uma linha por ter campo vazio.
 - A auditoria é de língua e de fatos, não de formato da planilha. Leia o texto de cada linha.
 - Audite só as linhas desta planilha. Não use nem cite linhas de outros arquivos ou de outras conversas.
 

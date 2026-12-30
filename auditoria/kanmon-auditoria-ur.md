@@ -30,6 +30,9 @@ Uma planilha CSV com 167 linhas. As colunas que importam:
 - Não reescreva linhas corretas e não proponha mudanças só de gosto.
 - Não invente linhas nem identificadores.
 - Variedades regionais aceitas não são erro; se a forma é regional, diga de onde.
+- Campo vazio não é problema. As colunas `ok`, `correcao`, `comentario`, `veredito`, `tambem_serve` e `revisor` vêm vazias de propósito, e `leitura`, `portugues` e `contexto` ficam vazias quando não se aplicam (por exemplo, em sinais da escrita). Nunca aponte uma linha por ter campo vazio.
+- A auditoria é de língua e de fatos, não de formato da planilha. Leia o texto de cada linha.
+- Audite só as linhas desta planilha. Não use nem cite linhas de outros arquivos ou de outras conversas.
 
 ## Formato da resposta
 
@@ -44,7 +47,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 - `correcao`: o texto corrigido, no idioma. Vazio se não houver.
 - `tambem_serve`: em perguntas, a opção errada que também seria aceita. Vazio se não houver.
 - `comentario`: uma frase em português com o motivo.
-- Na última linha, escreva `"RESUMO","","","","N linhas lidas, M apontadas"`.
+- Na última linha, escreva `"RESUMO","","","","N linhas lidas, M apontadas, último id lido: X"`. N deve ser 167.
 
 ## Planilha
 
