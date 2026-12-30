@@ -4,7 +4,8 @@
    Salve cada resposta como auditoria/llm/respostas/<idioma>-<modelo>.csv e junte com tools/juntar_auditoria.js. */
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 const NAMES = { te: "télugo", ta: "tâmil", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)", ur: "urdu", ar: "árabe padrão moderno", vi: "vietnamita", tr: "turco", id: "indonésio", hi: "hindi", ru: "russo", de: "alemão", fr: "francês", es: "espanhol", en: "inglês", fil: "tagalo", ko: "coreano", ja: "japonês", zh: "mandarim" };
-const KEEP = 8, secs = Object.keys(NAMES).map(l => { const lines = fs.readFileSync(path.join(root, "auditoria", "humana", "planilhas", `kanmon-revisao-${l}.csv`), "utf8").replace(/^\ufeff/, "").trim().split("\n");
+const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ""; }, pick = arg("--idiomas") ? arg("--idiomas").split(",").filter(l => NAMES[l]) : null, outName = arg("--saida") || (pick ? "kanmon-auditoria-lote.md" : "kanmon-auditoria-completo.md");
+const KEEP = 8, secs = (pick || Object.keys(NAMES)).map(l => { const lines = fs.readFileSync(path.join(root, "auditoria", "humana", "planilhas", `kanmon-revisao-${l}.csv`), "utf8").replace(/^\ufeff/, "").trim().split("\n");
   /* tira as seis colunas finais, sempre vazias */ const cut = s => { let n = 0, q = false; for (let i = 0; i < s.length; i++) { if (s[i] === '"') q = !q; else if (s[i] === "," && !q && ++n === KEEP) return s.slice(0, i); } return s; };
   return { l, n: lines.length - 1, csv: lines.map(cut).join("\n") }; });
 const total = secs.reduce((a, s) => a + s.n, 0);
@@ -14,7 +15,7 @@ Este arquivo traz o material de uma ferramenta de ensino de idiomas para falante
 
 ## Como trabalhar
 
-**Audite uma seção por vez, só a que for pedida na mensagem** (por exemplo: "Audite a seção bn"). Não audite o arquivo inteiro de uma vez e não misture seções. Se a mensagem não disser a seção, comece pela primeira (${secs[0].l}) e pare ao terminá-la.
+${pick ? `**Audite todas as seções, uma de cada vez, na ordem em que aparecem.** Termine uma seção, escreva a linha RESUMO dela e só então passe à seguinte. Cada seção é um idioma diferente e pede a mesma atenção: não resuma, não pule e não reduza o rigor nas últimas. Se a resposta for ficar longa demais, pare ao fim de uma seção e avise qual foi a última concluída.` : `**Audite uma seção por vez, só a que for pedida na mensagem** (por exemplo: "Audite a seção bn"). Não audite o arquivo inteiro de uma vez e não misture seções. Se a mensagem não disser a seção, comece pela primeira (${secs[0].l}) e pare ao terminá-la.`}
 
 Em cada seção, aja como professor nativo daquele idioma, com leitura fluente de português, e leia o texto de todas as linhas.
 
@@ -54,19 +55,21 @@ Em cada seção, aja como professor nativo daquele idioma, com leitura fluente d
 Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 
 \`\`\`
-"id","veredito","correcao","tambem_serve","comentario"
+"idioma","id","veredito","correcao","tambem_serve","comentario"
 \`\`\`
+
+- \`idioma\`: o código da seção (por exemplo, \`ta\`). É obrigatório, porque os identificadores se repetem entre idiomas.
 
 - Inclua apenas as linhas com problema.
 - \`veredito\`: \`erro\` (está errado), \`duvida\` (pode estar errado, precisa de verificação) ou \`estilo\` (correto, mas pouco natural).
 - \`correcao\`: o texto corrigido, no idioma. Vazio se não houver.
 - \`tambem_serve\`: em perguntas, a opção errada que também seria aceita. Vazio se não houver.
 - \`comentario\`: uma frase em português com o motivo.
-- Na última linha, escreva \`"RESUMO","","","","seção X: N linhas lidas, M apontadas, último id lido: Y"\`. N deve ser o número de linhas indicado no título da seção.
+- Ao fim de cada seção, escreva \`"X","RESUMO","","","","N linhas lidas, M apontadas, último id lido: Y"\`, com o código da seção em X. N deve ser o número de linhas indicado no título da seção.
 
 ## Seções
 
 ${secs.map(s => `- \`${s.l}\`: ${NAMES[s.l]}, ${s.n} linhas`).join("\n")}
 
 ${secs.map(s => `---\n\n## Seção ${s.l}: ${NAMES[s.l]} (${s.n} linhas)\n\n\`\`\`csv\n${s.csv}\n\`\`\`\n`).join("\n")}`;
-fs.writeFileSync(path.join(root, "auditoria", "llm", "prompts", "kanmon-auditoria-completo.md"), out); console.log("auditoria/llm/prompts/kanmon-auditoria-completo.md:", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");
+fs.writeFileSync(path.join(root, "auditoria", "llm", "prompts", outName), out); console.log("auditoria/llm/prompts/" + outName + ":", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");

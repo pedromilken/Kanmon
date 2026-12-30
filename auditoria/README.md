@@ -54,6 +54,8 @@ Siga as instruções do arquivo anexo e audite todas as linhas da planilha que e
 
 Com o arquivo único `kanmon-auditoria-completo.md`, peça uma seção por mensagem: `Audite a seção bn.`
 
+Para vários idiomas numa só conversa: `node tools/auditoria_unico.js --idiomas ta,mr,pa` gera `kanmon-auditoria-lote.md`. A resposta vem com uma coluna de idioma; salve-a num arquivo e rode `node tools/separar_resposta.js resposta.csv gemini`, que grava um CSV por idioma em `llm/respostas/`.
+
 Confira a linha RESUMO: o número de linhas lidas precisa ser o do arquivo. Resposta que só reclama de formato, sem tratar da língua, não vale como auditoria.
 
 ## Como ler a evolução

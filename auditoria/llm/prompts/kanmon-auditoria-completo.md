@@ -44,15 +44,17 @@ Em cada seção, aja como professor nativo daquele idioma, com leitura fluente d
 Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 
 ```
-"id","veredito","correcao","tambem_serve","comentario"
+"idioma","id","veredito","correcao","tambem_serve","comentario"
 ```
+
+- `idioma`: o código da seção (por exemplo, `ta`). É obrigatório, porque os identificadores se repetem entre idiomas.
 
 - Inclua apenas as linhas com problema.
 - `veredito`: `erro` (está errado), `duvida` (pode estar errado, precisa de verificação) ou `estilo` (correto, mas pouco natural).
 - `correcao`: o texto corrigido, no idioma. Vazio se não houver.
 - `tambem_serve`: em perguntas, a opção errada que também seria aceita. Vazio se não houver.
 - `comentario`: uma frase em português com o motivo.
-- Na última linha, escreva `"RESUMO","","","","seção X: N linhas lidas, M apontadas, último id lido: Y"`. N deve ser o número de linhas indicado no título da seção.
+- Ao fim de cada seção, escreva `"X","RESUMO","","","","N linhas lidas, M apontadas, último id lido: Y"`, com o código da seção em X. N deve ser o número de linhas indicado no título da seção.
 
 ## Seções
 
