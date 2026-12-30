@@ -2,7 +2,7 @@
    Guarda a ferramenta no aparelho para abrir sem internet. A página principal é buscada na rede primeiro,
    para que uma versão nova chegue assim que houver conexão; sem rede, vale a cópia guardada.
    Fontes e demais arquivos: cópia guardada primeiro, atualizada em segundo plano. Envios (POST) nunca passam por aqui. */
-const CACHE = "kanmon-6c519f9ee9", SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
+const CACHE = "kanmon-558e3d700e", SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("kanmon-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

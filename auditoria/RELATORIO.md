@@ -1,17 +1,17 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6c519f9ee9, commit 39ea0d1.
+Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 558e3d700e, commit cb8d907.
 
 ## Resumo
 
 - Idiomas: 20
-- Portões: 145; perguntas escritas: 1229; exercícios: 8575
+- Portões: 145; perguntas escritas: 1229; exercícios: 8573
 - Linhas de revisão: 4990
 - Testes: 431 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
-- Auditoria por modelos: 0 idiomas com resposta, 0 linhas apontadas, 0 por dois ou mais modelos
+- Auditoria por modelos: 1 idiomas com resposta, 9 linhas apontadas, 1 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 2
+- Correções registradas: 8
 
 ## Estado por idioma
 
@@ -28,7 +28,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 6c519f9ee9, commit 39e
 | Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Bengali | CEFR A1 até B1 | 5 | 338 | 166 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
+| Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt | gemini | grok | 9 | 0 | auditado por modelos |
 | Marati | CEFR A1 até B1 | 5 | 387 | 178 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Punjabi | CEFR A1 até B1 | 5 | 361 | 172 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Turco | CEFR A1 até B1 | 5 | 243 | 152 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
@@ -49,3 +49,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-30 | 6c519f9ee9 | 20 | 145 | 8575 | 431 | 0 | 0 | 0 | 0 | 2 |
+| 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
