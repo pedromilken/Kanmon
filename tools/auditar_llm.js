@@ -48,27 +48,36 @@ Inclua apenas as linhas com problema. Se nenhuma tiver, responda {"apontamentos"
 
 function extract(txt) { txt = String(txt || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/```(?:json)?/g, "").trim(); let j = null;
   for (const [a, b] of [["{", "}"], ["[", "]"]]) { if (j) break; const i = txt.indexOf(a), k = txt.lastIndexOf(b); if (i >= 0 && k > i) try { j = JSON.parse(txt.slice(i, k + 1)); } catch (e) {} }
-  if (!j) return null; if (Array.isArray(j)) return j; if (Array.isArray(j.apontamentos)) return j.apontamentos; const arr = Object.values(j).find(Array.isArray); return arr || null; }
+  if (!j) { const got = []; let cut = false; for (let i = txt.indexOf('{"id"'); i >= 0; i = txt.indexOf('{"id"', i + 1)) { let d = 0, q = false, e = -1; for (let k = i; k < txt.length; k++) { const ch = txt[k]; if (q) { if (ch === "\\") k++; else if (ch === '"') q = false; } else if (ch === '"') q = true; else if (ch === "{") d++; else if (ch === "}" && --d === 0) { e = k; break; } }
+      if (e < 0) { cut = true; break; } try { got.push(JSON.parse(txt.slice(i, e + 1))); } catch (x) { cut = true; } i = e; }
+    return got.length && !cut ? got : null; }
+  if (Array.isArray(j)) return j; if (Array.isArray(j.apontamentos)) return j.apontamentos; const arr = Object.values(j).find(Array.isArray); return arr || null; }
 function clean(list, ids) { const out = []; let fora = 0;
   for (const a of list) { if (!a || typeof a !== "object") continue; const id = String(a.id || "").trim(); if (!ids.has(id)) { fora++; continue; }
     const s = k => String(a[k] == null ? "" : a[k]).trim(), c = s("comentario"); if (/campo .*vazio/i.test(c)) continue;
     out.push({ id, veredito: L.VER[s("veredito").toLowerCase()] || "duvida", correcao: s("correcao"), tambem_serve: s("tambem_serve"), comentario: c }); }
   return { out, fora }; }
 
-async function call(m, l, rows) { const body = { model: m.modelo, temperature: 0, messages: [{ role: "system", content: sistema(l) }, { role: "user", content: rows.map(r => JSON.stringify(r)).join("\n") }], response_format: { type: "json_object" } };
-  let lastErr = "";
+const base = m => m.url.replace(/\/$/, ""), nativo = m => m.tipo === "ollama";
+async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistema(l) }, { role: "user", content: rows.map(r => JSON.stringify(r)).join("\n") }];
+  const body = nativo(m) ? { model: m.modelo, messages: msgs, stream: false, format: "json", think: false, options: { temperature: 0, num_ctx: m.contexto || 8192, num_predict: m.saida || 3000 } } : { model: m.modelo, temperature: 0, messages: msgs, response_format: { type: "json_object" } };
+  let lastErr = "", raw = "";
   for (let t = 0; t < 4; t++) { let res;
-    try { res = await fetch(m.url.replace(/\/$/, "") + "/chat/completions", { method: "POST", headers: head(m), body: JSON.stringify(body), signal: AbortSignal.timeout((m.esperaSeg || 180) * 1000) }); }
+    try { res = await fetch(base(m) + (nativo(m) ? "/api/chat" : "/chat/completions"), { method: "POST", headers: head(m), body: JSON.stringify(body), signal: AbortSignal.timeout((m.esperaSeg || 180) * 1000) }); }
     catch (e) { lastErr = "sem resposta: " + (e.cause && e.cause.code || e.name || e.message); await sleep(2000 * (t + 1)); continue; }
     if (res.status === 429 || res.status >= 500) { const ra = +res.headers.get("retry-after") || 0; lastErr = "HTTP " + res.status; if (t === 3) break; await sleep(Math.min(Math.max(ra * 1000, 5000 * (t + 1)), 90000)); continue; }
-    if (res.status === 400 && body.response_format) { delete body.response_format; lastErr = "HTTP 400"; continue; }
+    if (res.status === 400 && (body.response_format || body.think === false)) { delete body.response_format; delete body.think; lastErr = "HTTP 400"; continue; }
     if (!res.ok) return { erro: "HTTP " + res.status + " " + (await res.text()).slice(0, 160).replace(/\s+/g, " "), fatal: res.status === 401 || res.status === 403 || res.status === 404 };
-    const j = await res.json().catch(() => null), txt = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content, list = extract(txt);
-    if (!list) { lastErr = "resposta fora do formato"; continue; }
-    return { list }; }
+    const j = await res.json().catch(() => null), msg = j && (j.message || (j.choices && j.choices[0] && j.choices[0].message)) || {}, fim = j && (j.done_reason || (j.choices && j.choices[0] && j.choices[0].finish_reason)) || "";
+    raw = `fim: ${fim}\n--- resposta ---\n${msg.content || ""}\n--- raciocínio ---\n${msg.thinking || msg.reasoning || msg.reasoning_content || ""}`; const list = extract(msg.content);
+    if (list) return { list }; return { erro: "resposta fora do formato" + (fim === "length" ? " (cortada por tamanho)" : !msg.content ? " (vazia)" : ""), formato: true, raw }; }
   return { erro: lastErr, cota: /429/.test(lastErr) }; }
+/* Resposta fora do formato: divide o pedaço ao meio e tenta de novo, até uma linha por pedido. */
+async function call(m, l, rows, count) { count(); const r = await ask(m, l, rows); if (!r.formato) return r;
+  if (rows.length < 2) { fs.writeFileSync(path.join(E, m.id, "_ultima_falha.txt"), `${l} ${rows.map(x => x.id).join(",")}\n${r.raw}`); return r; }
+  const h = Math.ceil(rows.length / 2), a = await call(m, l, rows.slice(0, h), count); if (a.erro) return a; const b = await call(m, l, rows.slice(h), count); if (b.erro) return b; return { list: a.list.concat(b.list) }; }
 
-async function models(m) { const res = await fetch(m.url.replace(/\/$/, "") + "/models", { headers: head(m), signal: AbortSignal.timeout(15000) }); if (!res.ok) throw new Error("HTTP " + res.status);
+async function models(m) { const res = await fetch(base(m) + (nativo(m) ? "/api/tags" : "/models"), { headers: head(m), signal: AbortSignal.timeout(15000) }); if (!res.ok) throw new Error("HTTP " + res.status);
   const j = await res.json(); return (j.data || j.models || []).map(x => String(x.id || x.name || "").replace(/^models\//, "")).filter(Boolean); }
 function skip(m) { if (!m.ativo) return "desligado na configuração"; if (!m.gratuito && !flag("--permitir-pago")) return "não marcado como gratuito (use --permitir-pago se quiser mesmo assim)"; if (m.chaveEnv && !key(m)) return `sem chave (${m.chaveEnv})`; if (!m.modelo) return "sem nome de modelo na configuração"; return ""; }
 
@@ -91,8 +100,9 @@ async function main() {
         if (R.pedidos >= maxReq) { R.parou = "teto de pedidos desta rodada"; R.faltam++; continue; }
         if (m.limiteDia && (uso[m.id][today] || 0) >= m.limiteDia) { R.parou = `limite diário configurado (${m.limiteDia} pedidos)`; R.faltam++; continue; }
         const wait = lastAt + gap - Date.now(); if (wait > 0) await sleep(wait); lastAt = Date.now();
-        const r = await call(m, l, c.part); R.pedidos++; uso[m.id][today] = (uso[m.id][today] || 0) + 1; fs.writeFileSync(usoFile, JSON.stringify(uso, null, 1));
-        if (r.erro) { R.faltam++; if (r.fatal || r.cota || /sem resposta/.test(r.erro)) R.parou = (r.cota ? "cota do provedor esgotada" : r.erro) + "; rode de novo para continuar"; else console.log(`  ${m.id} ${l}: pedaço não auditado (${r.erro})`); continue; }
+        const r = await call(m, l, c.part, () => { R.pedidos++; uso[m.id][today] = (uso[m.id][today] || 0) + 1; fs.writeFileSync(usoFile, JSON.stringify(uso, null, 1)); });
+        if (r.erro) { R.faltam++; if (r.fatal || r.cota || /sem resposta/.test(r.erro)) R.parou = (r.cota ? "cota do provedor esgotada" : r.erro) + "; rode de novo para continuar"; else console.log(`  ${m.id} ${l}: pedaço não auditado (${r.erro}); a resposta do modelo ficou em auditoria/llm/execucoes/${m.id}/_ultima_falha.txt`); continue; }
+        if (!process.env.KANMON_QUIET) console.log(`  ${m.id} ${l}: ${Object.keys(cur).length + 1} de ${chunks.length} pedaços`);
         const { out, fora } = clean(r.list, new Set(c.part.map(x => x.id))); cur[c.h] = { ok: true, atual: true, data: new Date().toISOString().slice(0, 19), ids: c.part.map(x => x.id), apontamentos: out, descartados: fora }; save(); }
       if (flag("--seco")) continue; save(); const done = chunks.every(c => cur[c.h]), fl = chunks.flatMap(c => cur[c.h] ? cur[c.h].apontamentos : []), out = path.join(A, "llm", "respostas", `${l}-${m.id}.csv`);
       if (done) { R.completos.push(l); R.apontamentos += fl.length; const lidas = chunks.reduce((a, c) => a + c.part.length, 0);

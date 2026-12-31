@@ -13,3 +13,4 @@ auditoria/humana/formulario/*
 # chaves e contagem de uso dos modelos
 .env
 auditoria/llm/execucoes/_uso.json
+auditoria/llm/execucoes/*/_ultima_falha.txt

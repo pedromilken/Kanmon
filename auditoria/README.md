@@ -36,7 +36,7 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 
 **Como funciona.** Cada idioma é cortado em pedaços de poucas linhas, e cada pedaço é um pedido ao modelo. O resultado de cada pedaço é guardado em `llm/execucoes/<modelo>/<idioma>.json`. Se a rodada parar por cota ou queda de rede, a seguinte continua do ponto em que parou. Um pedaço só é auditado de novo quando alguma linha dele muda, então corrigir uma frase refaz um pedido, não o idioma inteiro.
 
-**O que é conferido em cada resposta.** O identificador precisa existir no pedaço enviado (os inventados são descartados e contados), o veredito é normalizado, e resposta fora do formato é pedida de novo. Idioma só conta como auditado quando todos os pedaços voltaram.
+**O que é conferido em cada resposta.** O identificador precisa existir no pedaço enviado (os inventados são descartados e contados), o veredito é normalizado, e, se a resposta vier fora do formato ou cortada, o pedaço é dividido ao meio e pedido de novo, até uma linha por pedido. A última resposta que não pôde ser lida fica em `llm/execucoes/<modelo>/_ultima_falha.txt`. Idioma só conta como auditado quando todos os pedaços voltaram.
 
 **Modelos.** Ficam em `config/modelos.json`. Qualquer serviço que fale o formato de chat da OpenAI serve, o que inclui o Ollama no próprio computador.
 
@@ -50,7 +50,7 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 
 Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `node tools/auditar_llm.js --listar <id>` mostra os nomes que o provedor oferece hoje; ajuste `modelo`, `porMinuto` e `limiteDia` na configuração.
 
-**Modelo local.** Instale o Ollama, baixe um modelo (`ollama pull <nome>`), escreva o nome em `modelo` na entrada `local` e rode. Não sai nada do computador e não há cota; o limite é a memória da máquina. Modelos pequenos erram mais em línguas com menos material, então valem como mais um voto, não como auditor único.
+**Modelo local.** Instale o Ollama, baixe um modelo (`ollama pull <nome>`), escreva o nome em `modelo` na entrada `local` e rode. Não sai nada do computador e não há cota; o limite é a memória da máquina. A entrada `local` usa a interface própria do Ollama (`"tipo": "ollama"`), que permite desligar o raciocínio do modelo e fixar o tamanho do contexto (`contexto`) e da resposta (`saida`). Modelos pequenos erram mais em línguas com menos material, então valem como mais um voto, não como auditor único.
 
 **Chaves.** Copie `.env.example` para `.env` e preencha as que tiver. O `.env` fica fora do repositório. Nunca escreva chave em `config/modelos.json`.
 
