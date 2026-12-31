@@ -2,7 +2,7 @@
 
 Esta pasta guarda tudo o que serve para conferir e melhorar a ferramenta: as checagens automáticas, o material para outros modelos de linguagem, as planilhas dos especialistas e o registro de como a ferramenta evolui.
 
-Um comando refaz tudo:
+Um comando refaz o relatório e as planilhas:
 
 ```
 node tools/auditar.js
@@ -60,6 +60,15 @@ Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `no
 
 **No GitHub.** `.github/workflows/auditoria.yml` roda a mesma coisa pelo GitHub Actions, quando você aperta Run workflow na aba Actions, com as chaves guardadas nos segredos do repositório. Modelo local não roda lá.
 
+## Rotina de trabalho
+
+1. `git pull` antes de começar, para ter a versão mais nova.
+2. `node tools/auditar_llm.js` e `node tools/auditar.js`.
+3. `node tools/decidir.js --pendentes` e decidir cada apontamento.
+4. `git add auditoria`, `git commit -m "Auditoria"` e `git push`, para que o resultado fique no repositório.
+
+Os arquivos gerados (`RELATORIO.md`, `triagem/`, `evolucao/`, `humana/planilhas/`) mudam a cada rodada. Se o `git pull` reclamar de mudanças locais neles, descarte-as com `git checkout -- auditoria` e rode a auditoria de novo: o que os modelos já auditaram fica em `llm/execucoes/` e não se perde.
+
 ## Decisões
 
 ```
@@ -85,8 +94,9 @@ Uma decisão vale para os apontamentos da linha feitos antes dela. Se um modelo 
 | `config/` | `modelos.json`: os modelos auditores | você |
 | `automatica/` | `problemas.csv`: erros e avisos das regras automáticas | o comando |
 | `llm/execucoes/` | Resultado de cada pedaço, por modelo e idioma | o comando |
-| `llm/respostas/` | Apontamentos por idioma e modelo, em CSV | o comando; você, nas respostas coladas à mão |
-| `llm/prompts/` | Arquivos para enviar a um modelo numa conversa (caminho manual) | o comando |
+| `llm/respostas/` | Apontamentos das execuções automáticas, por idioma e modelo, em CSV | o comando |
+| `llm/manual/prompts/` | Arquivos para enviar a um modelo numa conversa | o comando |
+| `llm/manual/respostas/` | Respostas coladas à mão de conversas com modelos | você |
 | `triagem/` | Planilhas com os apontamentos juntados; `decisoes.csv`, `pendentes.csv`, `para-especialista.csv` | o comando e você |
 | `humana/planilhas/` | Planilhas em branco, uma por idioma | o comando |
 | `humana/preenchidas/` | Planilhas devolvidas pelos especialistas | você |
@@ -96,7 +106,7 @@ Uma decisão vale para os apontamentos da linha feitos antes dela. Se um modelo 
 
 ## Nomes dos arquivos que você salva
 
-- **Resposta de modelo:** `llm/respostas/<idioma>-<modelo>.csv`, por exemplo `hi-gemini.csv`. Idiomas enviados em partes: `ja-gemini-1.csv`, `ja-gemini-2.csv`.
+- **Resposta de modelo:** `llm/manual/respostas/<idioma>-<modelo>.csv`, por exemplo `hi-gemini.csv`. Idiomas enviados em partes: `ja-gemini-1.csv`, `ja-gemini-2.csv`.
 - **Planilha de especialista:** `humana/preenchidas/kanmon-revisao-<idioma>-<nome>.csv`, por exemplo `kanmon-revisao-hi-priya.csv`.
 - **Formulário:** `humana/formulario/respostas.csv`, exportado da planilha de respostas do Google Forms.
 
@@ -106,7 +116,7 @@ Códigos dos idiomas: `ja zh ko fil en es fr de ru hi ur bn mr pa tr id vi ar ta
 
 Serve para modelos sem API gratuita. As respostas coladas à mão entram na mesma triagem, mas não têm controle de versão: valem para o conteúdo do dia em que foram dadas.
 
-Uma conversa nova para cada arquivo de `llm/prompts/`, com esta mensagem:
+Uma conversa nova para cada arquivo de `llm/manual/prompts/`, com esta mensagem:
 
 ```
 Siga as instruções do arquivo anexo e audite todas as linhas da planilha que está dentro dele. Responda só com o bloco CSV pedido e não pare antes da linha RESUMO.
@@ -114,7 +124,7 @@ Siga as instruções do arquivo anexo e audite todas as linhas da planilha que e
 
 Com o arquivo único `kanmon-auditoria-completo.md`, peça uma seção por mensagem: `Audite a seção bn.`
 
-Para vários idiomas numa só conversa: `node tools/auditoria_unico.js --idiomas ta,mr,pa` gera `kanmon-auditoria-lote.md`. A resposta vem com uma coluna de idioma; salve-a num arquivo e rode `node tools/separar_resposta.js resposta.csv gemini`, que grava um CSV por idioma em `llm/respostas/`.
+Para vários idiomas numa só conversa: `node tools/gerar_prompt_unico.js --idiomas ta,mr,pa` gera `kanmon-auditoria-lote.md`. A resposta vem com uma coluna de idioma; salve-a num arquivo e rode `node tools/separar_resposta.js resposta.csv gemini`, que grava um CSV por idioma em `llm/manual/respostas/`.
 
 Confira a linha RESUMO: o número de linhas lidas precisa ser o do arquivo. Resposta que só reclama de formato, sem tratar da língua, não vale como auditoria.
 

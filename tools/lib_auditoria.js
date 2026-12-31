@@ -14,12 +14,12 @@ function sheet(l) { const rows = parse(fs.readFileSync(path.join(A, "humana", "p
   return rows.map(r => { const o = { id: r[ix("id")], nivel: r[ix("nivel")], licao: r[ix("portao")], tipo: r[ix("tipo")], texto: r[ix("texto_no_idioma")], leitura: r[ix("leitura")], pt: r[ix("portugues")], contexto: r[ix("contexto")] };
     for (const k of Object.keys(o)) if (!o[k]) delete o[k]; return o; }); }
 const VER = { erro: "erro", error: "erro", duvida: "duvida", "dúvida": "duvida", doubt: "duvida", estilo: "estilo", style: "estilo" };
-/* Todos os apontamentos registrados: respostas manuais (CSV em llm/respostas/) e execuções automáticas (llm/execucoes/). */
-function flags() { const out = [], R = path.join(A, "llm", "respostas"), E = path.join(A, "llm", "execucoes"), auto = new Set();
+/* Todos os apontamentos registrados: respostas coladas à mão (CSV em llm/manual/respostas/) e execuções automáticas (llm/execucoes/). */
+function flags() { const out = [], R = path.join(A, "llm", "manual", "respostas"), E = path.join(A, "llm", "execucoes"), auto = new Set();
   if (fs.existsSync(E)) for (const m of fs.readdirSync(E)) { const d = path.join(E, m); if (!fs.statSync(d).isDirectory()) continue;
     for (const f of fs.readdirSync(d).filter(f => f.endsWith(".json"))) { const l = f.slice(0, -5), X = JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); auto.add(`${l}-${m}.csv`);
       for (const p of Object.values(X.pedacos || {})) if (p.atual) for (const a of p.apontamentos || []) out.push({ idioma: l, id: a.id, modelo: m, origem: "automática", data: p.data, veredito: a.veredito, correcao: a.correcao || "", tambem: a.tambem_serve || "", comentario: a.comentario || "" }); } }
-  if (fs.existsSync(R)) for (const f of fs.readdirSync(R).filter(f => f.endsWith(".csv") && !auto.has(f))) { const m = f.match(/^([a-z]+)-(.+?)(-\d+)?\.csv$/); if (!m) continue;
+  if (fs.existsSync(R)) for (const f of fs.readdirSync(R).filter(f => f.endsWith(".csv"))) { const m = f.match(/^([a-z]+)-(.+?)(-\d+)?\.csv$/); if (!m) continue;
     const rows = parse(fs.readFileSync(path.join(R, f), "utf8")), h = (rows.shift() || []).map(x => x.trim().toLowerCase()), g = (r, k) => h.indexOf(k) >= 0 ? (r[h.indexOf(k)] || "").trim() : "";
     for (const r of rows) { const id = g(r, "id"); if (!id || id === "RESUMO" || id === "INTERROMPIDO" || /campo .*vazio/i.test(r.join(" "))) continue;
       out.push({ idioma: m[1], id, modelo: m[2], origem: "manual", data: "2026-12-30T00:00:00", veredito: VER[g(r, "veredito").toLowerCase()] || g(r, "veredito"), correcao: g(r, "correcao"), tambem: g(r, "tambem_serve"), comentario: g(r, "comentario") }); } }

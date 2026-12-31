@@ -5,7 +5,7 @@
    O que faz, na ordem:
      1. auditoria automática: regras de consistência sobre todo o conteúdo  -> auditoria/automatica/
      2. planilhas de revisão para especialistas                             -> auditoria/humana/planilhas/
-     3. material para auditoria por modelos de linguagem                    -> auditoria/llm/prompts/
+     3. material para auditoria por modelos de linguagem                    -> auditoria/llm/manual/prompts/
      4. triagem: junta as respostas dos modelos que houver                  -> auditoria/triagem/
         e cruza cada apontamento com as decisões registradas              -> triagem/pendentes.csv, triagem/para-especialista.csv
      5. conta as revisões humanas devolvidas em auditoria/humana/preenchidas/
@@ -24,7 +24,7 @@ function parse(txt) { txt = txt.replace(/^\ufeff/, ""); const rows = []; let row
     if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
     else if (ch === '"') q = true; else if (ch === "," || ch === ";") { row.push(cur); cur = ""; } else if (ch === "\n") { row.push(cur.replace(/\r$/, "")); rows.push(row); row = []; cur = ""; } else cur += ch; }
   if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter(r => r.some(x => x.trim())); }
-for (const d of ["automatica", "llm/prompts", "llm/respostas", "humana/planilhas", "humana/preenchidas", "humana/formulario", "triagem", "evolucao", "uso"]) fs.mkdirSync(path.join(A, d), { recursive: true });
+for (const d of ["automatica", "llm/manual/prompts", "llm/manual/respostas", "llm/respostas", "llm/execucoes", "humana/planilhas", "humana/preenchidas", "humana/formulario", "triagem", "evolucao", "uso"]) fs.mkdirSync(path.join(A, d), { recursive: true });
 
 /* ---------- 1. auditoria automática ---------- */
 const P = [], add = (l, g, id, msg) => P.push([l, g, id, msg]);
@@ -52,9 +52,9 @@ for (const l of LANGS) { const D = DATA[l], re = D.re ? new RegExp(D.re) : null,
 fs.writeFileSync(path.join(A, "automatica", "problemas.csv"), csv([["idioma", "gravidade", "id", "problema"], ...P]));
 
 /* ---------- 2 a 4. planilhas, material para modelos, triagem ---------- */
-run("node tools/review.js"); if (process.argv.includes("--llm")) cp.execSync("node tools/auditar_llm.js", { cwd: root, stdio: "inherit" }); run("node tools/auditoria_llm.js"); run("node tools/auditoria_unico.js");
-const respDir = path.join(A, "llm", "respostas"), resp = fs.readdirSync(respDir).filter(f => f.endsWith(".csv"));
-for (const l of LANGS) if (resp.some(f => f.startsWith(l + "-"))) run("node tools/juntar_auditoria.js " + l, { KANMON_QUIET: "1" });
+run("node tools/gerar_planilhas.js"); if (process.argv.includes("--llm")) cp.execSync("node tools/auditar_llm.js", { cwd: root, stdio: "inherit" }); run("node tools/gerar_prompts.js"); run("node tools/gerar_prompt_unico.js");
+const respDirs = [path.join(A, "llm", "manual", "respostas"), path.join(A, "llm", "respostas")], respDir = "", RP = {}; for (const d of respDirs) for (const f of fs.readdirSync(d).filter(f => f.endsWith(".csv"))) RP[f] = path.join(d, f); const resp = Object.keys(RP);
+for (const l of LANGS) if (resp.some(f => f.startsWith(l + "-"))) run("node tools/juntar_respostas.js " + l, { KANMON_QUIET: "1" });
 
 /* ---------- 5 e 6. contagens e evolução ---------- */
 const tests = run("node tests.js"), tm = tests.match(/todos os (\d+) testes passaram/), tf = tests.match(/(\d+) de (\d+) testes falharam/);
@@ -62,7 +62,7 @@ const html = fs.existsSync(path.join(root, "index.html")) ? fs.readFileSync(path
 const filled = fs.readdirSync(path.join(A, "humana", "preenchidas")).filter(f => f.endsWith(".csv"));
 const per = LANGS.map(l => { const D = DATA[l], n = P.filter(p => p[0] === l), items = REVIEW.items(l).length;
   const models = new Set(), llm = new Set(), cnt = {}; for (const f of resp.filter(f => f.startsWith(l + "-"))) { const model = f.slice(l.length + 1, -4).replace(/-\d+$/, ""); models.add(model);
-    const rows = parse(fs.readFileSync(path.join(respDir, f), "utf8").replace(/```(?:csv)?/g, "")); rows.shift(); for (const r of rows) { const id = (r[0] || "").trim(); if (!id || id === "RESUMO" || /campo .*vazio/i.test(r.join(" "))) continue; llm.add(id); (cnt[id] = cnt[id] || new Set()).add(model); } }
+    const rows = parse(fs.readFileSync(RP[f], "utf8").replace(/```(?:csv)?/g, "")); rows.shift(); for (const r of rows) { const id = (r[0] || "").trim(); if (!id || id === "RESUMO" || /campo .*vazio/i.test(r.join(" "))) continue; llm.add(id); (cnt[id] = cnt[id] || new Set()).add(model); } }
   let hum = 0, okc = 0, fix = 0; const who = new Set(); for (const f of filled.filter(f => new RegExp(`(^|[-_])${l}([-_.]|$)`).test(f.replace(/^kanmon-revisao-/, "")))) { const rows = parse(fs.readFileSync(path.join(A, "humana", "preenchidas", f), "utf8")), H = rows.shift(), ix = k => H.indexOf(k);
     for (const r of rows) { const v = (r[ix("ok")] || "").trim().toLowerCase(), c = (r[ix("correcao")] || "").trim(), m = (r[ix("comentario")] || "").trim(); if (!v && !c && !m) continue; hum++; if (/^(s|sim|ok|y|yes|x)$/.test(v) && !c) okc++; else fix++; const w = ix("revisor") >= 0 ? (r[ix("revisor")] || "").trim() : ""; if (w) who.add(w); } }
   const stage = hum >= items * .8 ? "revisado por especialista" : hum ? "revisão humana em andamento" : models.size ? "auditado por modelos" : "só auditoria automática";

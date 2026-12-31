@@ -1,5 +1,5 @@
 /* Kanmon - itens para revisão por especialistas (falantes nativos e professores).
-   A mesma lista alimenta o questionário de revisão da ferramenta (#revisao) e as planilhas de tools/review.js.
+   A mesma lista alimenta o questionário de revisão da ferramenta (#revisao) e as planilhas de tools/gerar_planilhas.js.
    Cada item tem um identificador estável, que liga a resposta do revisor ao ponto exato do conteúdo. */
 const REVIEW = (() => {
   const HEAD = ["id", "nivel", "portao", "tipo", "texto_no_idioma", "leitura", "portugues", "contexto", "ok", "correcao", "comentario", "veredito", "tambem_serve", "revisor"];

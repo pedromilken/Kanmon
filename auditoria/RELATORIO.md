@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-31 por `node tools/auditar.js`. Versão 4f240e7ce0, commit 4a03cfa.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit 83255c2.
 
 ## Resumo
 
@@ -74,7 +74,6 @@ Os avisos estão em `automatica/problemas.csv`.
 
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | 6c519f9ee9 | 20 | 145 | 8575 | 431 | 0 | 0 | 0 | 0 | 2 |
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
@@ -86,3 +85,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | bc4a0e7369 | 20 | 145 | 8571 | 431 | 0 | 0 | 165 | 0 | 84 |
 | 2026-12-30 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
 | 2026-12-31 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
+| 2026-12-31 | c6104ab796 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |

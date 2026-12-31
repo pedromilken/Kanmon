@@ -1,6 +1,6 @@
 /* Kanmon - segundo portão de cada nível acima do inicial (18 portões).
    Cada um cobre estruturas que o primeiro portão do nível não trata. Conteúdo ainda sem revisão de falante nativo:
-   o pacote de revisão (tools/review.js) lista cada frase com o seu identificador. */
+   o pacote de revisão (tools/gerar_planilhas.js) lista cada frase com o seu identificador. */
 (() => {
   const add = (l, level, u) => { DATA[l].units.push(u); DATA[l].levels.find(L => L.id === level).u.push(u.id); };
   const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });

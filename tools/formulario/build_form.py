@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gera o formulário de avaliação da ferramenta por especialistas, a partir da lista de perguntas abaixo:
-  tools/criar_google_forms.gs    script que cria o mesmo formulário no Google Forms (colar em script.google.com e executar)
-Uso: python3 tools/build_form.py"""
+  tools/formulario/criar_google_forms.gs    script que cria o mesmo formulário no Google Forms (colar em script.google.com e executar)
+Uso: python3 tools/formulario/build_form.py"""
 import json, pathlib
-root = pathlib.Path(__file__).resolve().parent.parent
+root = pathlib.Path(__file__).resolve().parent.parent.parent
 SCALE = {"pt": ["Discordo totalmente", "Discordo", "Neutro", "Concordo", "Concordo totalmente"], "en": ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"]}
 # (id, título pt, título en, descrição pt, descrição en, [(id, pt, en)])
 SECTIONS = [
@@ -53,7 +53,7 @@ DATA = {"scale": SCALE, "sections": [{"id": s[0], "t": {"pt": s[1], "en": s[2]},
 GS = '''/* Cria no Google Forms o formulário de avaliação do Kanmon por especialistas.
    Como usar: abra script.google.com, crie um projeto, cole este arquivo, escolha a função criarFormulario e clique em Executar.
    O endereço do formulário aparece no registro de execução. As respostas ficam na sua conta do Google.
-   Gerado por tools/build_form.py; não edite à mão. */
+   Gerado por tools/formulario/build_form.py; não edite à mão. */
 var F = __DATA__;
 function criarFormulario() {
   var T = F.txt.pt, form = FormApp.create("Kanmon: avaliação por especialistas");
@@ -80,5 +80,5 @@ function criarFormulario() {
   Logger.log("Para editar e ver respostas: " + form.getEditUrl());
 }
 '''
-(root / "tools" / "criar_google_forms.gs").write_text(GS.replace("__DATA__", json.dumps(DATA, ensure_ascii=False, indent=1)), encoding="utf-8")
-print("tools/criar_google_forms.gs gerado;", sum(len(s[5]) for s in SECTIONS), "afirmações em", len(SECTIONS), "partes,", len(OPEN), "perguntas abertas")
+(root / "tools" / "formulario" / "criar_google_forms.gs").write_text(GS.replace("__DATA__", json.dumps(DATA, ensure_ascii=False, indent=1)), encoding="utf-8")
+print("tools/formulario/criar_google_forms.gs gerado;", sum(len(s[5]) for s in SECTIONS), "afirmações em", len(SECTIONS), "partes,", len(OPEN), "perguntas abertas")

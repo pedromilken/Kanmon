@@ -1,7 +1,7 @@
-/* Gera auditoria/llm/prompts/kanmon-auditoria-completo.md: um único arquivo com as instruções e todos os idiomas, uma seção por idioma.
-   Uso: node tools/auditoria_unico.js
+/* Gera auditoria/llm/manual/prompts/kanmon-auditoria-completo.md: um único arquivo com as instruções e todos os idiomas, uma seção por idioma.
+   Uso: node tools/gerar_prompt_unico.js
    Serve para modelos que não aceitam vários anexos. O modelo audita uma seção por vez, a pedido ("Audite a seção bn").
-   Salve cada resposta como auditoria/llm/respostas/<idioma>-<modelo>.csv e junte com tools/juntar_auditoria.js. */
+   Salve cada resposta como auditoria/llm/manual/respostas/<idioma>-<modelo>.csv e junte com tools/juntar_respostas.js. */
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 const NAMES = { te: "télugo", ta: "tâmil", bn: "bengali", mr: "marati", pa: "punjabi (escrita gurmukhi)", ur: "urdu", ar: "árabe padrão moderno", vi: "vietnamita", tr: "turco", id: "indonésio", hi: "hindi", ru: "russo", de: "alemão", fr: "francês", es: "espanhol", en: "inglês", fil: "tagalo", ko: "coreano", ja: "japonês", zh: "mandarim" };
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ""; }, pick = arg("--idiomas") ? arg("--idiomas").split(",").filter(l => NAMES[l]) : null, outName = arg("--saida") || (pick ? "kanmon-auditoria-lote.md" : "kanmon-auditoria-completo.md");
@@ -72,4 +72,4 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 ${secs.map(s => `- \`${s.l}\`: ${NAMES[s.l]}, ${s.n} linhas`).join("\n")}
 
 ${secs.map(s => `---\n\n## Seção ${s.l}: ${NAMES[s.l]} (${s.n} linhas)\n\n\`\`\`csv\n${s.csv}\n\`\`\`\n`).join("\n")}`;
-fs.writeFileSync(path.join(root, "auditoria", "llm", "prompts", outName), out); console.log("auditoria/llm/prompts/" + outName + ":", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");
+fs.writeFileSync(path.join(root, "auditoria", "llm", "manual", "prompts", outName), out); console.log("auditoria/llm/manual/prompts/" + outName + ":", total, "linhas,", Math.round(Buffer.byteLength(out) / 1024), "KB,", [...out].length, "caracteres");

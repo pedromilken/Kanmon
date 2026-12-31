@@ -1,8 +1,8 @@
 /* Gera as planilhas de revisão para especialistas: um CSV por idioma, em auditoria/humana/planilhas/.
-   Uso: node tools/review.js
+   Uso: node tools/gerar_planilhas.js
    A lista de itens é a mesma do questionário de revisão da ferramenta (#revisao), definida em src/review.js.
    O revisor preenche "ok" (s ou n), "correcao" e "comentario"; quem responde pelo questionário já baixa o arquivo preenchido.
-   Para ler um arquivo preenchido: node tools/apply_review.js auditoria/humana/preenchidas/arquivo.csv */
+   Para ler um arquivo preenchido: node tools/aplicar_revisao.js auditoria/humana/preenchidas/arquivo.csv */
 const fs = require("fs"), vm = require("vm"), path = require("path"), root = path.join(__dirname, "..");
 const ctx = { console, Math, Date, JSON, window: {}, localStorage: { getItem: () => null, setItem() {} } }; vm.createContext(ctx);
 for (const f of ["data.js", "data_levels.js", "data_bank2.js", "data_culture.js", "data_culture2.js", "data_fil.js", "data_depth.js", "data_vocab.js", "pack_en.js", "pack_es.js", "pack_fr.js", "pack_de.js", "pack_ru.js", "pack_hi.js", "pack_ur.js", "pack_bn.js", "pack_mr.js", "pack_pa.js", "pack_tr.js", "pack_id.js", "pack_vi.js", "pack_ar.js", "pack_ta.js", "pack_te.js", "models.js", "game.js", "engine.js", "alpha.js", "review.js"])

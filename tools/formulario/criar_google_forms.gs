@@ -1,7 +1,7 @@
 /* Cria no Google Forms o formulário de avaliação do Kanmon por especialistas.
    Como usar: abra script.google.com, crie um projeto, cole este arquivo, escolha a função criarFormulario e clique em Executar.
    O endereço do formulário aparece no registro de execução. As respostas ficam na sua conta do Google.
-   Gerado por tools/build_form.py; não edite à mão. */
+   Gerado por tools/formulario/build_form.py; não edite à mão. */
 var F = {
  "scale": {
   "pt": [
