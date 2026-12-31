@@ -39,6 +39,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .langs{display:flex;flex-wrap:wrap;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
 .langs button{border:0;background:none;padding:8px 14px;flex:1 1 auto;cursor:pointer;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;white-space:nowrap}
 .langs button:last-child{border-right:0}
+.langs .ltab{display:flex;flex:1 1 auto;border-right:1px solid var(--line)}
+.langs .ltab button{border-right:0}
+.langs .ltab.on{background:var(--lc)}
+.langs .ltab .x{flex:0 0 auto;padding:0 10px 0 2px;align-items:center;justify-content:center;color:var(--muted);font-size:16px;line-height:1;opacity:.5}
+.langs .ltab .x:hover,.langs .ltab .x:focus-visible{opacity:1}
+.langs .ltab.on .x{color:var(--paper);opacity:.8}
 .langs button small{color:var(--muted);font-size:11px}
 .langs button[aria-pressed="true"]{background:var(--lc);color:var(--paper)}
 .langs button[aria-pressed="true"] small{color:var(--paper);opacity:.85}
@@ -268,7 +274,7 @@ nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);
 /* Kanmon - configuração do site.
    collect: endereço do coletor de progresso (aplicativo da web do Apps Script criado com tools/progresso/coletor_de_progresso.gs).
    Vazio: nada é enviado e a opção de compartilhar não aparece como ativa. */
-const CONFIG = { collect: "", version: "983e2b57ac" };
+const CONFIG = { collect: "", version: "d3079cdd15" };
 
 /* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
@@ -4308,7 +4314,7 @@ const MENU = [["Início", ["inicio"]], ["Aprender", ["alfabeto", "trilha", "arse
 const VL = { alfabeto: { ja: "Kana e kanji", zh: "Pinyin e caracteres", ko: "Hangul", fil: "Alfabeto e Baybayin" }, trilha: { ja: "Trilha do JLPT", zh: "Trilha do HSK", ko: "Trilha do TOPIK", fil: "Trilha A1 a C1" }, arsenal: "Gramática e cultura", pratica: "Exercícios e cartões", dialogos: "Diálogos", escrita: { ja: "Escrita: kana e kanji", zh: "Escrita: caracteres", ko: "Escrita: hangul", fil: "Escrita: Baybayin" }, tutor: "Tutor de IA", painel: "Progresso", tarefas: "Tarefas e roteiro", ajustes: "Ajustes", sobre: "Sobre" };
 const vlabel = (v, l) => typeof VL[v] === "string" ? VL[v] : VL[v][l] || (DATA[l].menu && DATA[l].menu[v]) || ({ alfabeto: "Alfabeto", trilha: "Trilha", escrita: "Escrita" })[v];
 function frame() {
-  $("#langs").innerHTML = myLangs().map(l => `<button type="button" data-lang="${l}" aria-pressed="${S.tl === l && view !== "idiomas"}" style="--lc:var(--${l})"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>`).join("") + `<button type="button" class="more" data-act="langcat" aria-pressed="${view === "idiomas"}"><span>＋</span><small>Idiomas</small></button>`;
+  $("#langs").innerHTML = myLangs().map((l, i, all) => `<span class="ltab${S.tl === l && view !== "idiomas" ? " on" : ""}" style="--lc:var(--${l})"><button type="button" data-lang="${l}" aria-pressed="${S.tl === l && view !== "idiomas"}"><span lang="${l}">${DATA[l].native}</span><small>${DATA[l].name} · ${esc(DATA[l].levels[curLevel(l)].t)}</small></button>${all.length > 1 ? `<button type="button" class="x" data-drop="${l}" title="Tirar ${DATA[l].name} da barra (o progresso fica guardado)" aria-label="Tirar ${DATA[l].name} da barra; o progresso fica guardado">×</button>` : ""}</span>`).join("") + `<button type="button" class="more" data-act="langcat" aria-pressed="${view === "idiomas"}"><span>＋</span><small>Idiomas</small></button>`;
   const l = S.tl, g = MENU.find(m => m[1].includes(view)) || (view === "idiomas" ? ["", []] : MENU[0]); if (g[0]) lastIn[g[0]] = view;
   $("#nav").style.setProperty("--lc", `var(--${l})`); $("#subnav").style.setProperty("--lc", `var(--${l})`);
   $("#nav").innerHTML = MENU.map(m => `<a href="#${lastIn[m[0]] || m[1][0]}" ${m === g ? 'aria-current="page"' : ""}>${m[0]}</a>`).join("");
@@ -4622,8 +4628,8 @@ const GROUPS = [["ea", "Leste e Sudeste Asiático", "Sino-tibetana, japônica, c
 function vIdiomas() {
   const row = l => { const D = DATA[l], on = S.my.includes(l), n = S.log.filter(r => r.tl === l).length;
     return `<div class="card langrow" style="--lc:var(--${l})"><div><b lang="${l}" class="nat">${esc(D.native)}</b> <span class="muted">${esc(D.name)}</span><br><span class="small muted">${esc(D.levels[0].t)} a ${esc(D.levels[D.levels.length - 1].t)} · ${ENGINE.ORDER[l].length} portões${n ? ` · ${n} respostas suas` : ""}</span></div>
-    <div class="row"><button class="btn sm ${S.tl === l ? "" : "pri"}" data-lang="${l}">${S.tl === l ? "Estudando agora" : on ? "Estudar" : "Adicionar e estudar"}</button>${on && S.tl !== l ? `<button class="btn sm" data-drop="${l}">Tirar da barra</button>` : ""}</div></div>`; };
-  return `<h2>Idiomas</h2><p class="lead">Escolha o que estudar. Os idiomas que você adicionar ficam na barra do topo; o progresso de cada um é guardado mesmo fora da barra.</p>` + GROUPS.map(([g, t, sub]) => { const ls = LANGS.filter(l => (DATA[l].group || "ea") === g); return ls.length ? `<h3 class="sec">${t}</h3><p class="small muted" style="margin-top:-4px">${sub}</p><div class="grid g2">${ls.map(row).join("")}</div>` : ""; }).join("");
+    <div class="row"><button class="btn sm ${S.tl === l ? "" : "pri"}" data-lang="${l}">${S.tl === l ? "Estudando agora" : on ? "Estudar" : S.log.some(x => x.tl === l) ? "Voltar à barra e estudar" : "Adicionar e estudar"}</button>${on && S.my.length > 1 ? `<button class="btn sm" data-drop="${l}">Tirar da barra</button>` : ""}${!on && S.log.some(x => x.tl === l) ? `<span class="small muted">progresso guardado</span>` : ""}</div></div>`; };
+  return `<h2>Idiomas</h2><p class="lead">Escolha o que estudar. Os idiomas que você adicionar ficam na barra do topo. Para tirar um da barra, use o × ao lado do nome ou o botão do cartão; o progresso de cada um continua guardado e volta quando você o adiciona de novo.</p>` + GROUPS.map(([g, t, sub]) => { const ls = LANGS.filter(l => (DATA[l].group || "ea") === g); return ls.length ? `<h3 class="sec">${t}</h3><p class="small muted" style="margin-top:-4px">${sub}</p><div class="grid g2">${ls.map(row).join("")}</div>` : ""; }).join("");
 }
 const VIEW = { idiomas: vIdiomas, inicio: vInicio, alfabeto: vAlfabeto, trilha: vTrilha, arsenal: vArsenal, pratica: vPratica, dialogos: vDialogos, escrita: vEscrita, tutor: vTutor, tarefas: vTarefas, painel: vPainel, ajustes: vAjustes, sobre: vSobre };
 function render() {
@@ -4638,7 +4644,8 @@ function leaveFlows() { SES = null; PL = null; RUN = null; Q = null; }
 document.addEventListener("click", e => {
   const b = e.target.closest("button,[data-task]"); if (!b) return; const d = b.dataset, l = S.tl;
   if (d.lang) { S.tl = d.lang; if (!S.my.includes(d.lang)) S.my.push(d.lang); leaveFlows(); save(); return view === "idiomas" ? go("inicio") : render(); }
-  if (d.drop) { S.my = S.my.filter(x => x !== d.drop); if (!S.my.length) S.my = [S.tl]; save(); return render(); }
+  if (d.drop) { const i = S.my.indexOf(d.drop); if (S.my.length < 2) return toast("A barra precisa de ao menos um idioma."); S.my = S.my.filter(x => x !== d.drop);
+    if (S.tl === d.drop) { S.tl = S.my[Math.min(Math.max(i, 0), S.my.length - 1)]; leaveFlows(); } save(); toast(`${DATA[d.drop].name} saiu da barra. O progresso continua guardado; para voltar, toque em ＋ Idiomas.`); return render(); }
   if (d.say !== undefined) return speak(d.say, d.l);
   if (d.session) { S.tl = d.session; leaveFlows(); startSession(); return go("pratica"); }
   if (d.place) { leaveFlows(); startPlacement(d.place); return go("pratica"); }
