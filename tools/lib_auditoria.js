@@ -37,6 +37,6 @@ function config() { return JSON.parse(fs.readFileSync(process.env.KANMON_MODELOS
 function coverage() { const out = [], E = path.join(A, "llm", "execucoes"); if (!fs.existsSync(E)) return out;
   for (const m of config()) { const d = path.join(E, m.id); if (!fs.existsSync(d)) continue;
     for (const l of langs()) { const f = path.join(d, l + ".json"); if (!fs.existsSync(f)) continue; const X = JSON.parse(fs.readFileSync(f, "utf8")), cs = chunks(Object.assign({}, m, { modelo: X.nomeNoProvedor || m.modelo }), l, sheet(l)), ok = cs.filter(c => X.pedacos[c.h] && X.pedacos[c.h].ok).length;
-      out.push({ modelo: m.id, nome: X.nomeNoProvedor, idioma: l, linhas: X.linhas, ruidosa: !!X.ruidosa, pedacos: cs.length, emDia: ok, data: Object.values(X.pedacos).map(p => p.data).sort().pop() || "", apontamentos: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].apontamentos.length : 0), 0) }); } }
+      out.push({ modelo: m.id, nome: X.nomeNoProvedor, idioma: l, linhas: X.linhas, ruidosa: !!X.ruidosa, pedacos: cs.length, emDia: ok, data: Object.values(X.pedacos).map(p => p.data).sort().pop() || "", apontamentos: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].apontamentos.length : 0), 0), vazios: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].vazios || 0 : 0), 0) }); } }
   return out; }
 module.exports = { VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };
