@@ -56,7 +56,17 @@ Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `no
 
 **Modelo local.** Instale o Ollama, baixe um modelo (`ollama pull <nome>`), escreva o nome em `modelo` na entrada `local` e rode. Não sai nada do computador e não há cota; o limite é a memória da máquina. A entrada `local` usa a interface própria do Ollama (`"tipo": "ollama"`), que permite desligar o raciocínio do modelo e fixar o tamanho do contexto (`contexto`) e da resposta (`saida`). Modelos pequenos erram mais em línguas com menos material, então valem como mais um voto, não como auditor único.
 
-**Chaves.** Copie `.env.example` para `.env` e preencha as que tiver. O `.env` fica fora do repositório. Nunca escreva chave em `config/modelos.json`.
+**Chaves.** Ficam fora da pasta do projeto, em `<pasta do usuário>/.kanmon/chaves.env`, para que a pasta possa ser compactada, enviada ou publicada sem elas.
+
+```
+node tools/chaves.js definir GEMINI_API_KEY   # pede a chave sem mostrá-la na tela
+node tools/chaves.js listar                   # diz quais existem, nunca o valor
+node tools/chaves.js conferir                 # procura chaves dentro da pasta; rode antes de enviar a pasta a alguém
+node tools/chaves.js remover GEMINI_API_KEY   # apaga deste computador
+node tools/chaves.js remover --todas
+```
+
+Remover apaga a chave só do computador. Para que ela deixe de valer, revogue-a no painel do provedor. Nunca escreva chave em `config/modelos.json`, em mensagem ou em captura de tela. `node tools/auditar.js` avisa se encontrar chave dentro da pasta, e as mensagens de erro e respostas guardadas têm as chaves trocadas por `***`.
 
 **Sem custo.** Três travas: só roda modelo marcado `"gratuito": true`; há um teto diário de pedidos por modelo (`limiteDia`) e, onde configurado, de tokens (`tokensDia`), contados pelo que o provedor informa em cada resposta; e a rodada respeita o intervalo entre pedidos (`porMinuto`). A garantia de fato vem da conta: use chave de conta sem cartão cadastrado, e o provedor recusa o pedido ao esgotar a cota em vez de cobrar.
 

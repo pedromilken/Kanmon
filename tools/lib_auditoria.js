@@ -39,4 +39,19 @@ function coverage() { const out = [], E = path.join(A, "llm", "execucoes"); if (
     for (const l of langs()) { const f = path.join(d, l + ".json"); if (!fs.existsSync(f)) continue; const X = JSON.parse(fs.readFileSync(f, "utf8")), cs = chunks(Object.assign({}, m, { modelo: X.nomeNoProvedor || m.modelo }), l, sheet(l)), ok = cs.filter(c => X.pedacos[c.h] && X.pedacos[c.h].ok).length;
       out.push({ modelo: m.id, nome: X.nomeNoProvedor, idioma: l, linhas: X.linhas, ruidosa: !!X.ruidosa, pedacos: cs.length, emDia: ok, data: Object.values(X.pedacos).map(p => p.data).sort().pop() || "", apontamentos: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].apontamentos.length : 0), 0), vazios: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].vazios || 0 : 0), 0) }); } }
   return out; }
-module.exports = { VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };
+/* Chaves de API: ficam fora da pasta do projeto, em <pasta do usuário>/.kanmon/chaves.env, para que a pasta possa ser copiada, compactada ou enviada sem elas.
+   Um .env na raiz do projeto ainda é lido, por compatibilidade, mas o lugar recomendado é o de fora. */
+const os = require("os"), KEYDIR = process.env.KANMON_CHAVES || path.join(os.homedir(), ".kanmon"), KEYFILE = path.join(KEYDIR, "chaves.env");
+function readEnv(f) { const o = {}; if (fs.existsSync(f)) for (const ln of fs.readFileSync(f, "utf8").split(/\r?\n/)) { const m = ln.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && m[2]) o[m[1]] = m[2].replace(/^["']|["']$/g, ""); } return o; }
+function loadKeys() { const all = Object.assign({}, readEnv(path.join(root, ".env")), readEnv(KEYFILE)); for (const k of Object.keys(all)) if (!process.env[k]) process.env[k] = all[k]; return all; }
+function writeKeys(o) { fs.mkdirSync(KEYDIR, { recursive: true }); fs.writeFileSync(KEYFILE, Object.keys(o).sort().map(k => `${k}=${o[k]}`).join("\n") + (Object.keys(o).length ? "\n" : ""), { mode: 0o600 }); try { fs.chmodSync(KEYFILE, 0o600); } catch (e) {} }
+/* Troca por *** qualquer chave conhecida que apareça num texto (mensagem de erro, resposta guardada). */
+function mask(txt) { let s = String(txt == null ? "" : txt); for (const m of config()) { const v = m.chaveEnv && process.env[m.chaveEnv]; if (v && v.length >= 8) s = s.split(v).join("***"); } return s; }
+/* Procura chaves dentro da pasta do projeto: os valores guardados e os formatos comuns de chave. Devolve [arquivo, motivo]. */
+function scanSecrets() { const vals = Object.entries(Object.assign({}, readEnv(path.join(root, ".env")), readEnv(KEYFILE))).filter(([, v]) => v.length >= 8), pats = [/\bsk-[A-Za-z0-9_-]{20,}/, /\bAIza[0-9A-Za-z_-]{30,}/, /\bgsk_[A-Za-z0-9]{20,}/, /\bsk-or-[A-Za-z0-9_-]{20,}/], hits = [];
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if ([".git", "node_modules", "dist"].includes(e.name)) continue; const p = path.join(d, e.name); if (e.isDirectory()) { walk(p); continue; }
+      if (fs.statSync(p).size > 3e6 || /\.(png|jpg|ico|pdf|zip)$/i.test(e.name)) continue; const t = fs.readFileSync(p, "utf8"), rel = path.relative(root, p);
+      if (rel === ".env") { if (/=\s*\S/.test(t.replace(/^#.*$/gm, ""))) hits.push([rel, "arquivo de chaves dentro da pasta do projeto"]); continue; }
+      const v = vals.find(([, x]) => t.includes(x)); if (v) hits.push([rel, "contém o valor de " + v[0]]); else if (pats.some(r => r.test(t))) hits.push([rel, "contém texto com formato de chave"]); } };
+  walk(root); return hits; }
+module.exports = { KEYFILE, readEnv, loadKeys, writeKeys, mask, scanSecrets, VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };

@@ -133,4 +133,5 @@ Os avisos estão em \`automatica/problemas.csv\`.
 ${tab(["Data", "Versão", "Idiomas", "Portões", "Exercícios", "Testes", "Erros", "Avisos", "Linhas por modelos", "Linhas humanas", "Correções"], hist.slice(1).slice(-12).map(r => [r[0], r[1], r[3], r[4], r[6], r[10], r[13], r[14], r[16], r[18], r[19]]))}
 `;
 fs.writeFileSync(path.join(A, "RELATORIO.md"), rel);
+const vaz = LIB.scanSecrets(); if (vaz.length) console.log("ATENÇÃO: há chave de API dentro da pasta do projeto. Não envie nem publique a pasta antes de resolver:\n" + vaz.map(v => `  ${v[0]}: ${v[1]}`).join("\n") + "\n  Para mover as chaves para fora da pasta: node tools/chaves.js mover");
 console.log(`${LANGS.length} idiomas; ${sum("erros")} erros e ${sum("avisos")} avisos automáticos; ${per.filter(p => p.modelos).length} idiomas com auditoria por modelos; ${per.filter(p => p.humanas).length} com revisão humana.\n${ST.length} apontamentos de modelos; ${pend} pendentes de decisão${desat ? "; " + desat + " execuções automáticas desatualizadas" : ""}.\n-> auditoria/RELATORIO.md`);

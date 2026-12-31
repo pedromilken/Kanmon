@@ -79,6 +79,7 @@ Em `tools/`:
 | `auditar.js` | ciclo completo de auditoria e relatório |
 | `auditar_llm.js` | chama os modelos de linguagem configurados |
 | `decidir.js` | registra a decisão sobre cada apontamento |
+| `chaves.js` | guarda as chaves de API fora da pasta e confere se nenhuma ficou dentro |
 | `gerar_planilhas.js`, `aplicar_revisao.js` | planilhas para especialistas e leitura das devolvidas |
 | `gerar_prompts.js`, `gerar_prompt_unico.js`, `separar_resposta.js`, `juntar_respostas.js` | caminho manual: material para colar numa conversa com um modelo e leitura da resposta |
 | `lib_auditoria.js` | funções comuns |

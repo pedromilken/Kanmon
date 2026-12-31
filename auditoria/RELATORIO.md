@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit c6ce056.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit 11f4b7c.
 
 ## Resumo
 

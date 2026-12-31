@@ -6,15 +6,14 @@
         node tools/auditar_llm.js --seco               (mostra quantos pedidos faria, sem chamar ninguém)
         node tools/auditar_llm.js --refazer            (ignora o que já está guardado)
         node tools/auditar_llm.js --max-pedidos 30     (teto de pedidos por modelo nesta rodada)
-   Modelos em auditoria/config/modelos.json; chaves em variáveis de ambiente ou no arquivo .env da raiz.
+   Modelos em auditoria/config/modelos.json; chaves guardadas fora da pasta do projeto por node tools/chaves.js.
    O trabalho é guardado por pedaço em auditoria/llm/execucoes/<modelo>/<idioma>.json: se a rodada parar (cota, queda de rede),
    a próxima continua de onde parou, e um pedaço só é auditado de novo quando alguma linha dele muda.
    Idioma completo vira auditoria/llm/respostas/<idioma>-<modelo>.csv, que entra na triagem de node tools/auditar.js.
    Nada aqui altera o conteúdo da ferramenta. */
 const fs = require("fs"), path = require("path"), L = require("./lib_auditoria.js"), { root, A } = L;
 const args = process.argv.slice(2), flag = k => args.includes(k), val = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
-const envFile = path.join(root, ".env");
-if (fs.existsSync(envFile)) for (const ln of fs.readFileSync(envFile, "utf8").split("\n")) { const m = ln.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && m[2] && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); }
+L.loadKeys();
 const CFG = L.config();
 const E = path.join(A, "llm", "execucoes"), usoFile = path.join(E, "_uso.json"), today = new Date().toISOString().slice(0, 10);
 fs.mkdirSync(E, { recursive: true });
@@ -77,7 +76,7 @@ async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistem
     catch (e) { lastErr = "sem resposta: " + (e.cause && e.cause.code || e.name || e.message); await sleep(2000 * (t + 1)); continue; }
     if (res.status === 429 || res.status >= 500) { const ra = +res.headers.get("retry-after") || 0; lastErr = "HTTP " + res.status; if (t === 3) break; await sleep(Math.min(Math.max(ra * 1000, 5000 * (t + 1)), 90000)); continue; }
     if (res.status === 400 && (body.temperature !== undefined || body.response_format || body.think === false)) { if (body.temperature !== undefined) delete body.temperature; else { delete body.response_format; delete body.think; } lastErr = "HTTP 400"; t--; continue; }
-    if (!res.ok) return { erro: "HTTP " + res.status + " " + (await res.text()).slice(0, 160).replace(/\s+/g, " "), fatal: res.status === 401 || res.status === 403 || res.status === 404 };
+    if (!res.ok) return { erro: "HTTP " + res.status + " " + L.mask((await res.text()).slice(0, 160).replace(/\s+/g, " ")), fatal: res.status === 401 || res.status === 403 || res.status === 404 };
     const j = await res.json().catch(() => null), msg = j && (j.message || (j.choices && j.choices[0] && j.choices[0].message)) || {}, fim = j && (j.done_reason || (j.choices && j.choices[0] && j.choices[0].finish_reason)) || "";
     const u = j && j.usage || {}; gasto(m, u.total_tokens || (j && (j.prompt_eval_count || 0) + (j.eval_count || 0)) || Math.ceil(JSON.stringify(body).length / 2));
     raw = `fim: ${fim}\n--- resposta ---\n${msg.content || ""}\n--- raciocínio ---\n${msg.thinking || msg.reasoning || msg.reasoning_content || ""}`; const list = extract(msg.content);
@@ -85,12 +84,12 @@ async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistem
   return { erro: lastErr, cota: /429/.test(lastErr) }; }
 /* Resposta fora do formato: divide o pedaço ao meio e tenta de novo, até uma linha por pedido. */
 async function call(m, l, rows, count) { count(); const r = await ask(m, l, rows); if (!r.formato) return r;
-  if (rows.length < 2) { fs.writeFileSync(path.join(E, m.id, "_ultima_falha.txt"), `${l} ${rows.map(x => x.id).join(",")}\n${r.raw}`); return r; }
+  if (rows.length < 2) { fs.writeFileSync(path.join(E, m.id, "_ultima_falha.txt"), L.mask(`${l} ${rows.map(x => x.id).join(",")}\n${r.raw}`)); return r; }
   const h = Math.ceil(rows.length / 2), a = await call(m, l, rows.slice(0, h), count); if (a.erro) return a; const b = await call(m, l, rows.slice(h), count); if (b.erro) return b; return { list: a.list.concat(b.list) }; }
 
 async function models(m) { const res = await fetch(base(m) + (nativo(m) ? "/api/tags" : "/models"), { headers: head(m), signal: AbortSignal.timeout(15000) }); if (!res.ok) throw new Error("HTTP " + res.status);
   const j = await res.json(); return (j.data || j.models || []).map(x => String(x.id || x.name || "").replace(/^models\//, "")).filter(Boolean); }
-function skip(m) { if (!m.ativo) return "desligado na configuração"; if (!m.gratuito && !flag("--permitir-pago")) return "não marcado como gratuito (use --permitir-pago se quiser mesmo assim)"; if (m.chaveEnv && !key(m)) return `sem chave (${m.chaveEnv})`; if (!m.modelo) return "sem nome de modelo na configuração"; return ""; }
+function skip(m) { if (!m.ativo) return "desligado na configuração"; if (!m.gratuito && !flag("--permitir-pago")) return "não marcado como gratuito (use --permitir-pago se quiser mesmo assim)"; if (m.chaveEnv && !key(m)) return `sem chave (node tools/chaves.js definir ${m.chaveEnv})`; if (!m.modelo) return "sem nome de modelo na configuração"; return ""; }
 
 async function main() {
   if (flag("--listar")) { const m = CFG.find(x => x.id === val("--listar")); if (!m) return console.log("Modelo não configurado. Ids:", CFG.map(x => x.id).join(", "));
