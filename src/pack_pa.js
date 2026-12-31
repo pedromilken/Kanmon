@@ -1,7 +1,7 @@
 /* Kanmon - pacote de punjabi (indo-europeia, indo-árica), na escrita gurmukhi. Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.pa = {
     name: "Punjabi", native: "ਪੰਜਾਬੀ", tts: "pa-IN", goal: "CEFR B1", gate: "ਦਰਵਾਜ਼ਾ", group: "ie", sub: "indo-árica", re: "[\\u0A00-\\u0A7F]",
     menu: { alfabeto: "Gurmukhi", trilha: "Trilha A1 a B1", escrita: "Escrita: gurmukhi" },
@@ -45,7 +45,7 @@
       { id: "pa3", t: "Presente habitual e perguntas", sub: "-ਦਾ e -ਦੀ, ਨਹੀਂ, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais ਹੋਣਾ.", ex: [["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।", "Falo punjabi (homem).", "Main Panjabi bolda han."], ["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।", "Falo punjabi (mulher).", "Main Panjabi boldi han."]] },
         { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo, e o auxiliar costuma cair: ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
-        { t: "Gostar", b: "Quem gosta vai na forma ਮੈਨੂੰ.", ex: [["ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।", "Gosto de chá.", "Mainu chah pasand hai."]] }
+        { t: "Gostar", b: "Quem gosta vai na forma com ਨੂੰ: ਮੈਨੂੰ (eu), ਤੈਨੂੰ (tu), ਉਸਨੂੰ (ele, ela).", ex: [["ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।", "Gosto de chá.", "Mainu chah pasand hai."]] }
       ], q: [
         m("Falo punjabi (homem): ਮੈਂ ਪੰਜਾਬੀ （　） ਹਾਂ।", ["ਬੋਲਦਾ", "ਬੋਲਦੀ", "ਬੋਲਦੇ", "ਬੋਲਣਾ"]),
         m("Falo punjabi (mulher): ਮੈਂ ਪੰਜਾਬੀ （　） ਹਾਂ।", ["ਬੋਲਦੀ", "ਬੋਲਦਾ", "ਬੋਲਦੇ", "ਬੋਲੋ"]),
@@ -68,10 +68,10 @@
         m("Irei (homem): ਮੈਂ （　）।", ["ਜਾਵਾਂਗਾ", "ਜਾਵਾਂਗੀ", "ਜਾਵੇਗਾ", "ਜਾਣਗੇ"]),
         m("Ela irá: ਉਹ （　）।", ["ਜਾਵੇਗੀ", "ਜਾਵੇਗਾ", "ਜਾਵਾਂਗੀ", "ਜਾਣਗੇ"]),
         o("Li o livro.", ["ਮੈਂ", "ਕਿਤਾਬ", "ਪੜ੍ਹੀ"]),
-        o("Irei amanhã.", ["ਮੈਂ", "ਕੱਲ੍ਹ", "ਜਾਵਾਂਗਾ"])
+        o("Irei amanhã.", ["ਮੈਂ", "ਕੱਲ੍ਹ", "ਜਾਵਾਂਗਾ"], [["ਕੱਲ੍ਹ", "ਮੈਂ", "ਜਾਵਾਂਗਾ"]])
       ] },
       { id: "pa5", t: "B1: poder, dever e condição", sub: "ਸਕਣਾ, ਚਾਹੀਦਾ, ਪੈਣਾ, ਜੇ … ਤਾਂ", g: [
-        { t: "Poder", b: "Radical + ਸਕਣਾ.", ex: [["ਮੈਂ ਆ ਸਕਦਾ ਹਾਂ।", "Posso vir.", "Main a sakda han."]] },
+        { t: "Poder", b: "Radical + ਸਕਦਾ (homem), ਸਕਦੀ (mulher) ou ਸਕਦੇ (plural e respeito), mais ਹੋਣਾ.", ex: [["ਮੈਂ ਆ ਸਕਦਾ ਹਾਂ।", "Posso vir.", "Main a sakda han."]] },
         { t: "Dever e precisar", b: "ਚਾਹੀਦਾ: deveria, precisar de. ਪੈਣਾ: ser obrigado a.", ex: [["ਮੈਨੂੰ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ।", "Eu deveria ir.", "Mainu jana chahida hai."], ["ਮੈਨੂੰ ਜਾਣਾ ਪਵੇਗਾ।", "Terei de ir.", "Mainu jana pavega."]] },
         { t: "Condição e conectores", b: "ਜੇ (se) … ਤਾਂ (então). ਪਰ (mas), ਕਿਉਂਕਿ (porque).", ex: [["ਜੇ ਮੀਂਹ ਪਿਆ, ਤਾਂ ਮੈਂ ਨਹੀਂ ਜਾਵਾਂਗਾ।", "Se chover, não irei.", "Je minh pia, tan main nahin javanga."]] }
       ], q: [
@@ -86,7 +86,7 @@
       ] }
     ],
     dialogs: [
-      { t: "Apresentação", l: [["A", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੇਰਾ ਨਾਮ ਅਨਾ ਹੈ। ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?", "Olá! Meu nome é Ana. Qual é o seu nome?", "Sat sri akal! Mera nam Ana hai. Tuhada nam ki hai?"], ["B", "ਮੇਰਾ ਨਾਮ ਪੇਦਰੋ ਹੈ।", "Meu nome é Pedro.", "Mera nam Pedro hai."], ["A", "ਤੁਸੀਂ ਕਿੱਥੋਂ ਹੋ?", "De onde o senhor é?", "Tusin kitthon ho?"], ["B", "ਮੈਂ ਬ੍ਰਾਜ਼ੀਲ ਤੋਂ ਹਾਂ। ਅਤੇ ਤੁਸੀਂ?", "Sou do Brasil. E a senhora?", "Main Brazil ton han. Ate tusin?"], ["A", "ਮੈਂ ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਹਾਂ। ਕੀ ਤੁਸੀਂ ਪੰਜਾਬੀ ਬੋਲਦੇ ਹੋ?", "Sou de Amritsar. O senhor fala punjabi?", "Main Amritsar ton han. Ki tusin Panjabi bolde ho?"], ["B", "ਹਾਂ ਜੀ, ਥੋੜ੍ਹੀ ਥੋੜ੍ਹੀ।", "Sim, um pouco.", "Han ji, thorhi thorhi."]] }
+      { t: "Apresentação", l: [["A", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੇਰਾ ਨਾਮ ਅਨਾ ਹੈ। ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?", "Olá! Meu nome é Ana. Qual é o seu nome?", "Sat sri akal! Mera nam Ana hai. Tuhada nam ki hai?"], ["B", "ਮੇਰਾ ਨਾਮ ਪੇਦਰੋ ਹੈ।", "Meu nome é Pedro.", "Mera nam Pedro hai."], ["A", "ਤੁਸੀਂ ਕਿੱਥੋਂ ਹੋ?", "De onde o senhor é?", "Tusin kitthon ho?"], ["B", "ਮੈਂ ਬ੍ਰਾਜ਼ੀਲ ਤੋਂ ਹਾਂ। ਅਤੇ ਤੁਸੀਂ?", "Sou do Brasil. E a senhora?", "Main Brazil ton han. Ate tusin?"], ["A", "ਮੈਂ ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਹਾਂ। ਕੀ ਤੁਸੀਂ ਪੰਜਾਬੀ ਬੋਲਦੇ ਹੋ?", "Sou de Amritsar. O senhor fala punjabi?", "Main Amritsar ton han. Ki tusin Panjabi bolde ho?"], ["B", "ਹਾਂ ਜੀ, ਥੋੜ੍ਹੀ ਥੋੜ੍ਹੀ।", "Sim, um pouco.", "Han ji, thoṛhi thoṛhi."]] }
     ],
     levels: [
       { id: "A1", t: "CEFR A1", spec: "O punjabi não tem exame internacional de proficiência; a escada usa o Quadro Europeu.", can: "Ler o gurmukhi, apresentar-se, descrever e perguntar o básico.", u: ["pa1", "pa2", "pa3"] },

@@ -175,7 +175,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "deck.voc.না","A1","Primeiras palavras","palavra","না","na","não","","","","","","",""
 "deck.voc.বাড়ি","A1","Primeiras palavras","palavra","বাড়ি","baṛi","casa","","","","","","",""
 "deck.voc.জল","A1","Primeiras palavras","palavra","জল","jol","água (mais comum em Bengala Ocidental; em Bangladesh, mais পানি)","","","","","","",""
-"deck.voc.রুটি","A1","Primeiras palavras","palavra","রুটি","ruti","pão achatado (tipo chapati)","","","","","","",""
+"deck.voc.রুটি","A1","Primeiras palavras","palavra","রুটি","ruṭi","pão achatado (tipo chapati)","","","","","","",""
 "deck.voc.বন্ধু","A1","Primeiras palavras","palavra","বন্ধু","bondhu","amigo","","","","","","",""
 "deck.voc.কাজ","A1","Primeiras palavras","palavra","কাজ","kaj","trabalho","","","","","","",""
 "deck.voc.স্কুল","A1","Primeiras palavras","palavra","স্কুল","skul","escola","","","","","","",""

@@ -3,7 +3,7 @@
    o pacote de revisão (tools/gerar_planilhas.js) lista cada frase com o seu identificador. */
 (() => {
   const add = (l, level, u) => { DATA[l].units.push(u); DATA[l].levels.find(L => L.id === level).u.push(u.id); };
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
 
   /* ---------------- japonês ---------------- */
   add("ja", "N4", { id: "ja6b", t: "N4: intenção e obrigação", sub: "Volitivo, つもり, dever e permissão, conselho, razão e finalidade", g: [
@@ -19,13 +19,13 @@
     m("Já subi o Monte Fuji: 富士山に登った（　）。", ["ことがあります", "ほうがいいです", "つもりです", "ためです"]),
     m("Como está chovendo, não vou sair: 雨が降っている（　）、出かけません。", ["ので", "のに", "ために", "ように"]),
     m("Vim ao Japão para estudar japonês: 日本語を勉強する（　）、日本へ来ました。", ["ために", "ので", "のに", "たら"]),
-    o("Estou pensando em ir ao Japão no ano que vem.", ["来年", "日本へ", "行こう", "と思っています"]),
+    o("Estou pensando em ir ao Japão no ano que vem.", ["来年", "日本へ", "行こう", "と思っています"], [["日本へ", "来年", "行こう", "と思っています"]]),
     o("É melhor dormir cedo.", ["早く", "寝た", "ほうが", "いいです"])
   ] });
   add("ja", "N3", { id: "ja7b", t: "N3: avaliação do falante", sub: "らしい, ばかり, おかげで e せいで, ながら e まま, negação parcial", g: [
     { t: "らしい e っぽい", b: "〜らしい: parece que, pelo que ouvi ou vejo; também: típico de. 〜っぽい: com jeito de, com tendência a.", ex: [["彼は学生らしいです。", "Parece que ele é estudante."], ["子どもっぽい考え方です。", "É um jeito infantil de pensar."]] },
     { t: "ばかり, だけでなく e さえ", b: "〜ばかり: só, o tempo todo. 〜だけでなく: não só. 〜さえ: até mesmo.", ex: [["ゲームばかりしています。", "Só fica jogando."], ["英語だけでなく、日本語も話せます。", "Falo não só inglês, mas também japonês."]] },
-    { t: "おかげで e せいで", b: "〜おかげで: graças a, com resultado bom. 〜せいで: por culpa de, com resultado ruim.", ex: [["先生のおかげで、合格しました。", "Graças ao professor, fui aprovado."], ["雨のせいで、試合は中止になりました。", "Por causa da chuva, o jogo foi cancelado."]] },
+    { t: "おかげで e せいで", b: "〜おかげで: graças a, com resultado bom (mas também usado com ironia para resultado ruim, ex.: おかげで遅刻しました). 〜せいで: por culpa de, com resultado ruim.", ex: [["先生のおかげで、合格しました。", "Graças ao professor, fui aprovado."], ["雨のせいで、試合は中止になりました。", "Por causa da chuva, o jogo foi cancelado."]] },
     { t: "ながら e まま", b: "〜ながら: duas ações ao mesmo tempo. 〜たまま: deixar um estado como está.", ex: [["音楽を聞きながら、勉強します。", "Estudo ouvindo música."], ["電気をつけたまま、寝てしまいました。", "Acabei dormindo com a luz acesa."]] },
     { t: "Negação parcial", b: "〜わけではない: não é que. 〜とは限らない: nem sempre, não necessariamente.", ex: [["嫌いなわけではありません。", "Não é que eu não goste."], ["高いものがいいとは限りません。", "Nem sempre o caro é bom."]] }
   ], q: [
@@ -48,8 +48,8 @@
   ], q: [
     m("Já que vou fazer, faço até o fim: やる（　）、最後までやります。", ["からには", "どころか", "ばかりか", "にすぎず"]),
     m("Infelizmente, não posso participar: 残念（　）、参加できません。", ["ながら", "どころか", "以上", "に応じて"]),
-    m("Isso não passa de boato: それは噂（　）。", ["にすぎません", "にほかなりません", "に応じます", "をめぐります"]),
-    m("O sucesso não é outra coisa senão o resultado do esforço: 成功は努力の結果（　）。", ["にほかなりません", "にすぎません", "とは限りません", "どころではありません"]),
+    m("Isso não passa de boato: それは噂（　）。", ["にすぎません", "にわたります", "に応じます", "をめぐります"]),
+    m("O sucesso não é outra coisa senão o resultado do esforço: 成功は努力の結果（　）。", ["にほかなりません", "にこたえます", "とは限りません", "どころではありません"]),
     m("Longe de estar fresco, está até frio: 涼しい（　）、寒いくらいです。", ["どころか", "からには", "以上", "つつ"]),
     m("A discussão continua em torno desse problema: その問題（　）、議論が続いています。", ["をめぐって", "に応じて", "に沿って", "ばかりか"]),
     m("Faço o plano conforme o orçamento: 予算（　）、計画を立てます。", ["に応じて", "をめぐって", "どころか", "ながら"]),
@@ -70,7 +70,7 @@
     m("Nem é preciso dizer: 言う（　）。", ["までもありません", "にかたくありません", "に値します", "を余儀なくされます"]),
     m("Não há necessidade de vir até aqui: わざわざ来る（　）。", ["には及びません", "にかたくありません", "に足ります", "いかんです"]),
     m("Mal o sinal tocou, saiu correndo: ベルが鳴る（　）、教室を飛び出しました。", ["や否や", "いかんで", "に足り", "までもなく"]),
-    o("Seja qual for o motivo, a falta não é aceita.", ["理由の", "いかんによらず", "欠席は", "認めません"]),
+    o("Seja qual for o motivo, a falta não é aceita.", ["理由の", "いかんによらず", "欠席は", "認めません"], [["欠席は", "理由の", "いかんによらず", "認めません"]]),
     o("Mal chegou em casa, caiu no sono.", ["帰ってくる", "なり", "寝てしまいました"])
   ] });
 
@@ -106,7 +106,7 @@
     m("Não esqueça de jeito nenhum: 你（　）别忘了。", ["千万", "只好", "原来", "怪不得"]),
     m("Delicioso demais: 好吃（　）。", ["极了", "很了", "太了", "非常了"]),
     m("Ele não só fala chinês, como também escreve caracteres: 他（　）会说汉语，还会写汉字。", ["不仅", "不管", "尽管", "既然"]),
-    o("Para mim, chinês não é difícil.", ["对我来说", "汉语", "不难"]),
+    o("Para mim, chinês não é difícil.", ["对我来说", "汉语", "不难"], [["汉语", "对我来说", "不难"]]),
     o("Estou cansado demais.", ["我", "累得", "不得了"])
   ] });
   add("zh", "HSK5", { id: "zh7b", t: "HSK 5: lógica do texto", sub: "从而, 否则, 以及, 所谓 e 总之, 趁 e 随着", g: [
@@ -130,7 +130,7 @@
     { t: "与其说…不如说", b: "Mais do que A, o certo é dizer B.", ex: [["与其说他聪明，不如说他努力。", "Mais do que inteligente, ele é esforçado.", "Yǔqí shuō tā cōngming, bùrú shuō tā nǔlì."]] },
     { t: "不妨 e 何尝", b: "不妨: não custa, que tal. 何尝 em pergunta retórica: e por acaso não?", ex: [["你不妨试一试。", "Não custa experimentar.", "Nǐ bùfáng shì yi shì."], ["我何尝不想去？", "E eu por acaso não quero ir?", "Wǒ hécháng bù xiǎng qù?"]] },
     { t: "归根结底, 换句话说 e 由此可见", b: "归根结底: no fim das contas. 换句话说: em outras palavras. 由此可见: daí se vê.", ex: [["归根结底，这是态度问题。", "No fim das contas, é uma questão de atitude.", "Guīgēn jiédǐ, zhè shì tàidu wèntí."], ["换句话说，他不来了。", "Em outras palavras, ele não vem mais.", "Huàn jù huà shuō, tā bù lái le."]] },
-    { t: "倘若 e 假如", b: "Se, caso: condição em registro escrito.", ex: [["倘若明天下雨，活动就取消。", "Se chover amanhã, o evento será cancelado.", "Tǎngruò míngtiān xià yǔ, huódòng jiù qǔxiāo."]] },
+    { t: "倘若 e 假如", b: "倘若: se, caso (registro escrito). 假如: se, caso (neutro, também na fala).", ex: [["倘若明天下雨，活动就取消。", "Se chover amanhã, o evento será cancelado.", "Tǎngruò míngtiān xià yǔ, huódòng jiù qǔxiāo."]] },
     { t: "反而", b: "Pelo contrário: o resultado é o oposto do esperado.", ex: [["吃了药，病反而更重了。", "Tomei o remédio e, pelo contrário, a doença piorou.", "Chī le yào, bìng fǎn'ér gèng zhòng le."]] }
   ], q: [
     m("Não custa experimentar: 你（　）试一试。", ["不妨", "何尝", "反而", "倘若"]),
@@ -146,7 +146,7 @@
   add("zh", "HSK79", { id: "zh9b", t: "HSK 7 a 9: expressões fixas", sub: "Chengyu, 而, 予以 e 加以, 堪称 e 可谓, 与否 e 之际", g: [
     { t: "Quatro chengyu frequentes", b: "一举两得: um gesto, dois ganhos. 半途而废: desistir no meio do caminho. 画蛇添足: desenhar pés na cobra, estragar por acréscimo desnecessário. 守株待兔: esperar a lebre junto ao toco, contar com a sorte sem esforço.", ex: [["这样做可谓一举两得。", "Fazer assim é, pode-se dizer, ganhar duas vezes com um gesto.", "Zhèyàng zuò kěwèi yì jǔ liǎng dé."]] },
     { t: "而", b: "Liga adjetivos (e), marca contraste (mas) ou une finalidade ao verbo (为…而…).", ex: [["他聪明而勤奋。", "Ele é inteligente e diligente.", "Tā cōngming ér qínfèn."], ["为和平而努力。", "Esforçar-se pela paz.", "Wèi hépíng ér nǔlì."]] },
-    { t: "予以 e 加以", b: "Verbos de apoio da escrita formal, seguidos de um verbo de duas sílabas: proceder a.", ex: [["对这个问题加以分析。", "Proceder à análise desta questão.", "Duì zhège wèntí jiāyǐ fēnxī."], ["申请已予以批准。", "O pedido foi aprovado.", "Shēnqǐng yǐ yǔyǐ pīzhǔn."]] },
+    { t: "予以 e 加以", b: "Verbos de apoio da escrita formal, seguidos de um verbo de duas sílabas: 予以 = dar, conceder (予以批准, aprovar; 予以支持, dar apoio); 加以 = aplicar, proceder a (加以分析, proceder à análise).", ex: [["对这个问题加以分析。", "Proceder à análise desta questão.", "Duì zhège wèntí jiāyǐ fēnxī."], ["申请已予以批准。", "O pedido foi aprovado.", "Shēnqǐng yǐ yǔyǐ pīzhǔn."]] },
     { t: "堪称 e 可谓", b: "堪称: pode ser chamado de. 可谓: pode-se dizer que.", ex: [["这部作品堪称经典。", "Esta obra pode ser chamada de clássico.", "Zhè bù zuòpǐn kānchēng jīngdiǎn."]] },
     { t: "与否 e 之际", b: "与否: ou não. 之际: por ocasião de.", ex: [["成功与否，取决于努力。", "O sucesso ou não depende do esforço.", "Chénggōng yǔfǒu, qǔjué yú nǔlì."], ["新年之际，祝您健康。", "Por ocasião do Ano-Novo, desejo-lhe saúde.", "Xīnnián zhījì, zhù nín jiànkāng."]] }
   ], q: [
@@ -177,7 +177,7 @@
     m("O metrô é mais rápido que o ônibus: 버스（　） 지하철이 빨라요.", ["보다", "부터", "까지", "한테"]),
     m("Não consigo beber álcool: 저는 술을 （　） 마셔요.", ["못", "잘", "더", "또"]),
     o("Estou estudando agora.", ["지금", "공부하고", "있어요"]),
-    o("O metrô é mais rápido que o ônibus.", ["버스보다", "지하철이", "빨라요"])
+    o("O metrô é mais rápido que o ônibus.", ["버스보다", "지하철이", "빨라요"], [["지하철이", "버스보다", "빨라요"]])
   ] });
   add("ko", "T3", { id: "ko6b", t: "TOPIK 3: vontade e permissão", sub: "-(으)ㄹ게요, permissão e proibição, contraste, tempo, saber fazer", g: [
     { t: "-(으)ㄹ게요 e -(으)ㄹ래요", b: "-(으)ㄹ게요: eu faço, como promessa ao ouvinte. -(으)ㄹ래요: quero, vou querer; em pergunta: você quer?", ex: [["제가 할게요.", "Eu faço."], ["뭐 먹을래요?", "O que você quer comer?"]] },
@@ -227,8 +227,8 @@
     m("O resultado vem na medida do esforço: 노력한 （　） 결과가 나온다.", ["만큼", "다시피", "커녕", "따르면"]),
     m("Como o senhor sabe, não há tempo: 아시（　） 시간이 없습니다.", ["다시피", "는 만큼", "기는커녕", "ㅁ으로써"]),
     m("Ri a ponto de chorar: 눈물이 날 （　） 웃었다.", ["정도로", "다시피", "은커녕", "에 비해"]),
-    o("Em comparação com o ano passado, os preços subiram.", ["작년에 비해", "물가가", "올랐다"]),
-    o("O resultado vem na medida do esforço.", ["노력한", "만큼", "결과가", "나온다"])
+    o("Em comparação com o ano passado, os preços subiram.", ["작년에 비해", "물가가", "올랐다"], [["물가가", "작년에 비해", "올랐다"]]),
+    o("O resultado vem na medida do esforço.", ["노력한", "만큼", "결과가", "나온다"], [["결과가", "노력한", "만큼", "나온다"]])
   ] });
   add("ko", "T6", { id: "ko9b", t: "TOPIK 6: registro formal e provérbios", sub: "Antes e apesar, partículas de limite, hábito e regra geral, provérbios", g: [
     { t: "-기에 앞서 e -(으)ㅁ에도 불구하고", b: "-기에 앞서 ou 에 앞서: antes de, em fala formal. -(으)ㅁ에도 불구하고: apesar de.", ex: [["발표에 앞서 감사의 말씀을 드립니다.", "Antes da apresentação, deixo meu agradecimento."], ["노력했음에도 불구하고 실패했다.", "Apesar de ter se esforçado, fracassou."]] },
@@ -249,7 +249,7 @@
 
   /* ---------------- tagalo ---------------- */
   add("fil", "A2", { id: "fil5b", t: "A2: perguntar, localizar e pedir", sub: "Interrogativos, nasa e wala, paki-, dapat e puwede, frequência", g: [
-    { t: "Interrogativos", b: "sino (quem), ano (o quê), saan (onde), kailan (quando), bakit (por quê), paano (como), ilan (quantos).", ex: [["Saan ka nakatira?", "Onde você mora?"], ["Kailan ang kaarawan mo?", "Quando é o seu aniversário?"]] },
+    { t: "Interrogativos", b: "sino (quem), ano (o quê), saan (onde), nasaan (onde está), kailan (quando), bakit (por quê), paano (como), ilan (quantos).", ex: [["Saan ka nakatira?", "Onde você mora?"], ["Kailan ang kaarawan mo?", "Quando é o seu aniversário?"]] },
     { t: "nasa e wala sa", b: "nasa indica onde algo está; wala … sa indica que não está.", ex: [["Nasa bahay ako.", "Estou em casa."], ["Wala siya sa opisina.", "Ele não está no escritório."]] },
     { t: "Pedidos com paki-", b: "paki- antes da raiz faz o pedido educado; nga suaviza.", ex: [["Pakiabot ng asin.", "Passe o sal, por favor."], ["Pakisara nga ang pinto.", "Feche a porta, por favor."]] },
     { t: "dapat, puwede e bawal", b: "dapat: dever. puwede: poder. bawal: proibido.", ex: [["Dapat kang magpahinga.", "Você deve descansar."], ["Puwede ba akong pumasok?", "Posso entrar?"]] },
@@ -268,7 +268,7 @@
   add("fil", "B1", { id: "fil6b", t: "B1: narrar e opinar", sub: "Sequência, opinião, verbos recíprocos, entender, kapag e noong", g: [
     { t: "Sequência no tempo", b: "bago (antes de), pagkatapos (depois de), noong (quando, no passado), saka (e então).", ex: [["Bago ako kumain, naghugas ako ng kamay.", "Antes de comer, lavei as mãos."], ["Noong bata ako, mahilig akong lumangoy.", "Quando eu era criança, gostava de nadar."]] },
     { t: "Dar opinião", b: "sa tingin ko, sa palagay ko: na minha opinião. para sa akin: para mim.", ex: [["Sa tingin ko, tama ka.", "Na minha opinião, você está certo."]] },
-    { t: "Ações em conjunto", b: "mag-…-an indica ação recíproca; makipag- indica fazer algo com alguém.", ex: [["Nag-usap sila.", "Eles conversaram."], ["Nakipagkita ako sa kaibigan ko.", "Encontrei-me com meu amigo."]] },
+    { t: "Ações em conjunto", b: "mag-…-an indica ação recíproca (e mag- com certas raízes, como em nag-usap); makipag- indica fazer algo com alguém.", ex: [["Nag-usap sila.", "Eles conversaram."], ["Nakipagkita ako sa kaibigan ko.", "Encontrei-me com meu amigo."]] },
     { t: "Entender e sentir", b: "Verbos em ma-…-an para percepção: maintindihan (entender), maramdaman (sentir).", ex: [["Naiintindihan mo ba ako?", "Você me entende?"]] },
     { t: "kapag e noong", b: "kapag: sempre que, quando (hábito ou futuro). noong: quando (passado).", ex: [["Kapag umuulan, hindi ako lumalabas.", "Quando chove, não saio."]] }
   ], q: [
@@ -285,8 +285,8 @@
   add("fil", "B2", { id: "fil7b", t: "B2: relato e contraste", sub: "sabi ni e ayon sa, na lang e pa lang, dahil sa, imbes na, mismo e pati", g: [
     { t: "Relatar o que alguém disse", b: "sabi ni + pessoa: fulano disse. ayon sa ou ayon kay: segundo.", ex: [["Sabi ni Ana, darating siya bukas.", "A Ana disse que chega amanhã."], ["Ayon sa balita, tataas ang presyo.", "Segundo o noticiário, o preço vai subir."]] },
     { t: "na lang e pa lang", b: "na lang: deixa que, melhor assim (solução). pa lang: ainda só.", ex: [["Ako na lang ang magluluto.", "Deixa que eu cozinho."], ["Alas-sais pa lang.", "Ainda são só seis horas."]] },
-    { t: "dahil sa", b: "Por causa de, antes de substantivo.", ex: [["Dahil sa trapik, nahuli ako.", "Por causa do trânsito, me atrasei."]] },
-    { t: "imbes na e sa halip", b: "Em vez de.", ex: [["Imbes na magreklamo, tumulong siya.", "Em vez de reclamar, ele ajudou."]] },
+    { t: "dahil sa", b: "Por causa de: dahil sa + substantivo; dahil kay + nome de pessoa (dahil kay Ana).", ex: [["Dahil sa trapik, nahuli ako.", "Por causa do trânsito, me atrasei."]] },
+    { t: "imbes na e sa halip", b: "imbes na / sa halip na + verbo ou substantivo: em vez de. Sa halip sozinho significa 'em vez disso'.", ex: [["Imbes na magreklamo, tumulong siya.", "Em vez de reclamar, ele ajudou."]] },
     { t: "mismo e pati", b: "mismo: o próprio. pati: até, inclusive.", ex: [["Ikaw mismo ang nagsabi.", "Foi você mesmo quem disse."], ["Pati ang guro ay natawa.", "Até o professor riu."]] }
   ], q: [
     m("Segundo o noticiário, o preço vai subir: （　） sa balita, tataas ang presyo.", ["Ayon", "Sabi", "Imbes", "Pati"]),
@@ -296,12 +296,12 @@
     m("Deixa que eu cozinho: Ako （　） ang magluluto.", ["na lang", "pa lang", "daw", "kasi"]),
     m("Ainda são só seis horas: Alas-sais （　）.", ["pa lang", "na lang", "mismo", "pati"]),
     m("Foi você mesmo quem disse: Ikaw （　） ang nagsabi.", ["mismo", "pati", "sana", "baka"]),
-    o("Por causa do trânsito, me atrasei.", ["Dahil sa trapik", "nahuli", "ako"]),
+    o("Por causa do trânsito, me atrasei.", ["Dahil sa trapik", "nahuli", "ako"], [["nahuli", "ako", "Dahil sa trapik"]]),
     o("Foi você mesmo quem disse.", ["Ikaw", "mismo", "ang", "nagsabi"])
   ] });
   add("fil", "C1", { id: "fil8b", t: "C1: provérbios e precisão", sub: "Salawikain, nang e ng, din e rin, conectores formais", g: [
     { t: "Quatro provérbios (salawikain)", b: "Kung may tiyaga, may nilaga: quem tem paciência tem cozido. Kapag may isinuksok, may mabubunot: quem guardou tem de onde tirar. Daig ng maagap ang masipag: o precavido vence o esforçado. Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan: quem não olha de onde veio não chega aonde vai.", ex: [["Kung may tiyaga, may nilaga.", "Quem persevera colhe o resultado."]] },
-    { t: "nang e ng", b: "ng marca posse e objeto. nang liga o verbo ao modo (como), indica quando e para que.", ex: [["Tumakbo siya nang mabilis.", "Ele correu depressa."], ["Bumili siya ng aklat.", "Ele comprou um livro."]] },
+    { t: "nang e ng", b: "ng marca posse, objeto e o ator em frases de foco no paciente; como ligação depois de palavra terminada em vogal (magandang umaga = maganda + ng) equivale a 'na'. nang liga o verbo ao modo (como), indica quando em oração temporal (Nang dumating siya...) e para que; também intensifica com verbo repetido (kumain nang kumain).", ex: [["Tumakbo siya nang mabilis.", "Ele correu depressa."], ["Bumili siya ng aklat.", "Ele comprou um livro."]] },
     { t: "din e rin, daw e raw", b: "Depois de vogal, w ou y usa-se rin e raw; depois de consoante, din e daw.", ex: [["Maganda rin ang bahay.", "A casa também é bonita."], ["Mabait din siya.", "Ele também é bondoso."]] },
     { t: "Conectores formais", b: "samakatuwid (portanto), bukod dito (além disso), sa madaling salita (em outras palavras), gayunpaman (no entanto).", ex: [["Samakatuwid, kailangan nating kumilos.", "Portanto, precisamos agir."]] }
   ], q: [

@@ -1,7 +1,7 @@
 /* Kanmon - pacote de télugo (dravídica). Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.te = {
     name: "Télugo", native: "తెలుగు", tts: "te-IN", goal: "CEFR B1", gate: "ద్వారం", group: "ot", sub: "dravídica", re: "[\\u0C00-\\u0C7F]",
     menu: { alfabeto: "Escrita télugo", trilha: "Trilha A1 a B1", escrita: "Escrita télugo" },
@@ -68,7 +68,7 @@
         m("Li: నేను （　）.", ["చదివాను", "చదువుతున్నాను", "వెళ్ళాను", "వెళ్తాను"]),
         m("Estou lendo: నేను （　）.", ["చదువుతున్నాను", "చదివాను", "వెళ్ళాను", "వెళ్ళలేదు"]),
         m("Ontem:", ["నిన్న", "రేపు", "ఈరోజు", "ఇంకా"]),
-        o("Irei amanhã.", ["నేను", "రేపు", "వెళ్తాను"]),
+        o("Irei amanhã.", ["నేను", "రేపు", "వెళ్తాను"], [["రేపు", "నేను", "వెళ్తాను"]]),
         o("Não fui.", ["నేను", "వెళ్ళలేదు"])
       ] },
       { id: "te5", t: "B1: poder, dever e condição", sub: "-గలను, -ాలి, -తే, conectores", g: [

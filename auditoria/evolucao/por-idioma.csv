@@ -7,7 +7,7 @@
 "es","Espanhol","românica","CEFR A1 até C1","7","58","370","2","72","2","6","218","0","0","","0","0","0","0","0","0","só auditoria automática"
 "fr","Francês","românica","CEFR A1 até C1","7","58","364","2","72","2","6","215","0","0","","0","0","0","0","0","0","só auditoria automática"
 "de","Alemão","germânica","CEFR A1 até C1","7","59","369","2","72","2","6","218","0","0","","0","0","0","0","0","0","só auditoria automática"
-"ru","Russo","balto-eslava","CEFR A1 até C1","7","60","445","6","72","2","6","235","0","0","gemini","7","0","0","0","0","0","auditado por modelos"
+"ru","Russo","balto-eslava","CEFR A1 até C1","7","60","443","6","72","2","6","235","0","0","gemini","7","0","0","0","0","0","auditado por modelos"
 "hi","Hindi","indo-árica","CEFR A1 até C1","7","59","473","9","72","2","6","247","0","0","gemini","7","0","0","0","0","0","auditado por modelos"
 "ur","Urdu","indo-árica","CEFR A1 até B1","5","41","328","6","48","1","5","167","0","0","gemini","6","0","0","0","0","0","auditado por modelos"
 "bn","Bengali","indo-árica","CEFR A1 até B1","5","40","336","6","48","1","5","166","0","0","chatgpt, deepseek, gemini, grok, qwen","14","2","0","0","0","0","auditado por modelos"

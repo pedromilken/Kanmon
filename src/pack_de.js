@@ -1,14 +1,14 @@
 /* Kanmon - pacote de alemão (indo-europeia, germânica). Escada: CEFR A1 a C1 (exames do Goethe-Institut e TestDaF).
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.de = {
     name: "Alemão", native: "Deutsch", tts: "de-DE", goal: "CEFR C1 (Goethe)", gate: "Tor", group: "ie", latin: true,
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O alemão usa o alfabeto latino com quatro letras a mais: ä, ö, ü e ß. A leitura é regular: aprendidas as combinações, toda palavra pode ser lida. Todo substantivo se escreve com inicial maiúscula.",
     alpha: [
       ["son1", "Vogais com trema e ditongos", "O trema muda o som da vogal. ei e ie se confundem: ei soa ai; ie soa i longo.", [["ä", "é aberto", "Mädchen: menina", "Mädchen"], ["ö", "ê com os lábios arredondados", "schön: bonito", "schön"], ["ü", "i com os lábios de u", "Tür: porta", "Tür"], ["ei", "ai", "nein: não", "nein"], ["ie", "i longo", "Liebe: amor", "Liebe"], ["eu, äu", "ói", "heute: hoje", "heute"]]],
-      ["son2", "Consoantes", "w soa v e v soa f: Wasser começa com som de v; Vater, com som de f.", [["ch", "depois de a, o, u: rr suave; depois de e, i: um chiado suave", "ich: eu", "ich"], ["sch", "x de xícara", "Schule: escola", "Schule"], ["w", "v", "Wasser: água", "Wasser"], ["v", "f, na maioria das palavras", "Vater: pai", "Vater"], ["z", "ts", "Zeit: tempo", "Zeit"], ["ß", "ss", "Straße: rua", "Straße"]]]
+      ["son2", "Consoantes", "w soa v e v soa f: Wasser começa com som de v; Vater, com som de f.", [["ch", "depois de a, o, u: rr suave; depois de e, i, ä, ö, ü, ei, eu e äu: um chiado suave", "ich: eu", "ich"], ["sch", "x de xícara", "Schule: escola", "Schule"], ["w", "v", "Wasser: água", "Wasser"], ["v", "f, na maioria das palavras", "Vater: pai", "Vater"], ["z", "ts", "Zeit: tempo", "Zeit"], ["ß", "ss", "Straße: rua", "Straße"]]]
     ],
     decks: [
       { id: "voc", t: "Primeiras palavras", word: true, c: [["Hallo", "olá"], ["danke", "obrigado"], ["bitte", "por favor; de nada"], ["ja", "sim"], ["nein", "não"], ["Haus", "casa"], ["Wasser", "água"], ["Brot", "pão"], ["Freund", "amigo"], ["Arbeit", "trabalho"], ["Schule", "escola"], ["heute", "hoje"], ["morgen", "amanhã"], ["gestern", "ontem"], ["Straße", "rua"], ["Geld", "dinheiro"], ["Zeit", "tempo"], ["Kind", "criança"], ["Frau", "mulher"], ["Mann", "homem"], ["Stadt", "cidade"], ["Buch", "livro"], ["Auto", "carro"], ["aber", "mas"]] },
@@ -34,7 +34,7 @@
         o("Como vai o senhor?", ["Wie", "geht", "es", "Ihnen"])
       ] },
       { id: "de2", t: "Presente, haben e a posição do verbo", sub: "haben, presente regular, verbo em segundo lugar, nicht e kein", g: [
-        { t: "Verbo haben e presente regular", b: "ich habe, du hast, er hat, wir haben. Regular: ich lerne, du lernst, er lernt, wir lernen.", ex: [["Ich habe einen Hund.", "Tenho um cachorro."], ["Er lernt Deutsch.", "Ele aprende alemão."]] },
+        { t: "Verbo haben e presente regular", b: "ich habe, du hast, er hat, wir haben, ihr habt, sie haben. Regular: ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen.", ex: [["Ich habe einen Hund.", "Tenho um cachorro."], ["Er lernt Deutsch.", "Ele aprende alemão."]] },
         { t: "O verbo fica em segundo lugar", b: "Na frase declarativa, o verbo conjugado ocupa a segunda posição, mesmo quando a frase começa por outro elemento.", ex: [["Heute lerne ich Deutsch.", "Hoje aprendo alemão."]] },
         { t: "nicht e kein", b: "kein nega substantivo sem artigo definido; nicht nega o resto.", ex: [["Ich habe keine Zeit.", "Não tenho tempo."], ["Ich wohne nicht in Berlin.", "Não moro em Berlim."]] }
       ], q: [
@@ -44,7 +44,7 @@
         m("Não tenho tempo: Ich habe （　） Zeit.", ["keine", "nicht", "kein", "nein"]),
         m("Não moro em Berlim: Ich wohne （　） in Berlin.", ["nicht", "kein", "keine", "nein"]),
         m("Você tem irmãos? （　） du Geschwister?", ["Hast", "Habe", "Hat", "Bist"]),
-        o("Hoje aprendo alemão.", ["Heute", "lerne", "ich", "Deutsch"]),
+        o("Hoje aprendo alemão.", ["Heute", "lerne", "ich", "Deutsch"], [["ich", "lerne", "Heute", "Deutsch"]]),
         o("Não tenho tempo.", ["Ich", "habe", "keine", "Zeit"])
       ] },
       { id: "de3", t: "Acusativo, perguntas e números", sub: "den e einen, palavras interrogativas, möchten, números", g: [
@@ -62,7 +62,7 @@
         o("De onde você vem?", ["Woher", "kommst", "du"])
       ] },
       { id: "de4", t: "A2: passado, dativo e verbos modais", sub: "Perfekt, dativo, können e müssen, verbos separáveis", g: [
-        { t: "Perfekt", b: "haben ou sein + particípio no fim da frase. Verbos de movimento usam sein.", ex: [["Ich habe Deutsch gelernt.", "Aprendi alemão."], ["Ich bin nach Hause gegangen.", "Fui para casa."]] },
+        { t: "Perfekt", b: "haben ou sein + particípio no fim da frase. Usam sein os verbos de movimento (gehen, fahren, kommen) e os de mudança de estado (einschlafen, aufwachen), além de bleiben, sein e werden.", ex: [["Ich habe Deutsch gelernt.", "Aprendi alemão."], ["Ich bin nach Hause gegangen.", "Fui para casa."]] },
         { t: "Dativo", b: "dem (masculino e neutro), der (feminino), den (plural). Pedem dativo: mit, bei, nach, von, zu, aus.", ex: [["Ich fahre mit dem Bus.", "Vou de ônibus."]] },
         { t: "Modais e verbos separáveis", b: "können, müssen, wollen, dürfen: o infinitivo vai para o fim. No verbo separável, o prefixo vai para o fim.", ex: [["Ich kann Deutsch sprechen.", "Sei falar alemão."], ["Ich stehe um sieben auf.", "Levanto-me às sete."]] }
       ], q: [
@@ -78,7 +78,7 @@
       { id: "de5", t: "B1: subordinadas e hipótese", sub: "Verbo no fim, Präteritum, Konjunktiv II, relativas", g: [
         { t: "Orações subordinadas", b: "Depois de weil, dass, wenn e obwohl, o verbo conjugado vai para o fim.", ex: [["Ich bleibe zu Hause, weil ich müde bin.", "Fico em casa porque estou cansado."], ["Ich glaube, dass er kommt.", "Acho que ele vem."]] },
         { t: "Präteritum", b: "Passado da escrita; na fala, é comum com sein, haben e os modais: war, hatte, konnte.", ex: [["Er war zu Hause.", "Ele estava em casa."]] },
-        { t: "Konjunktiv II e relativas", b: "würde + infinitivo, wäre, hätte, könnte: hipótese e polidez. O pronome relativo concorda com o substantivo: der, die, das.", ex: [["Ich würde gern reisen.", "Eu gostaria de viajar."], ["der Mann, der dort steht", "o homem que está ali"]] }
+        { t: "Konjunktiv II e relativas", b: "würde + infinitivo, wäre, hätte, könnte: hipótese e polidez. O pronome relativo tem o gênero e o número do substantivo antecedente (der, die, das), mas o caso depende da função dele na oração relativa: der Mann, der dort steht (nominativo) / der Mann, den ich kenne (acusativo).", ex: [["Ich würde gern reisen.", "Eu gostaria de viajar."], ["der Mann, der dort steht", "o homem que está ali"]] }
       ], q: [
         m("…porque estou cansado: …, weil ich müde （　）.", ["bin", "bist", "sein", "ist"]),
         m("Acho que ele vem: Ich glaube, （　） er kommt.", ["dass", "weil", "obwohl", "denn"]),
@@ -101,11 +101,11 @@
         m("Não só, mas também: nicht nur …, （　） auch", ["sondern", "aber", "oder", "noch"]),
         m("Nem, nem: weder … （　）", ["noch", "oder", "auch", "sondern"]),
         m("Aprendo alemão para trabalhar em Berlim: Ich lerne Deutsch, （　） in Berlin zu arbeiten.", ["um", "für", "weil", "dass"]),
-        o("A casa foi construída em 1900.", ["Das Haus", "wurde", "1900", "gebaut"]),
-        o("Apesar da chuva, eu venho.", ["Trotz", "des Regens", "komme", "ich"])
+        o("A casa foi construída em 1900.", ["Das Haus", "wurde", "1900", "gebaut"], [["1900", "wurde", "Das Haus", "gebaut"]]),
+        o("Apesar da chuva, eu venho.", ["Trotz", "des Regens", "komme", "ich"], [["ich", "komme", "Trotz", "des Regens"]])
       ] },
       { id: "de7", t: "C1: estilo formal e expressões", sub: "Konjunktiv I, verbos de apoio, expressões idiomáticas", g: [
-        { t: "Konjunktiv I no discurso indireto", b: "Na imprensa e na escrita formal, a fala relatada vai no Konjunktiv I: er sei, er habe, er komme.", ex: [["Er sagte, er sei krank.", "Ele disse que estava doente."], ["Er sagte, er habe keine Zeit.", "Ele disse que não tinha tempo."]] },
+        { t: "Konjunktiv I no discurso indireto", b: "Na imprensa e na escrita formal, a fala relatada vai no Konjunktiv I: er sei, er habe, er komme. Quando a forma do Konjunktiv I coincide com o indicativo (ex.: sie kommen, sie haben), usa-se o Konjunktiv II: sie kämen, sie hätten.", ex: [["Er sagte, er sei krank.", "Ele disse que estava doente."], ["Er sagte, er habe keine Zeit.", "Ele disse que não tinha tempo."]] },
         { t: "Verbos de apoio", b: "O estilo formal prefere substantivo + verbo: eine Entscheidung treffen (tomar uma decisão), in Frage stellen (pôr em dúvida), zur Verfügung stehen (estar à disposição).", ex: [["Wir müssen eine Entscheidung treffen.", "Precisamos tomar uma decisão."]] },
         { t: "Expressões idiomáticas", b: "Ich verstehe nur Bahnhof: não entendo nada. die Daumen drücken: torcer por alguém. den Nagel auf den Kopf treffen: acertar em cheio.", ex: [["Ich drücke dir die Daumen.", "Estou torcendo por você."]] }
       ], q: [

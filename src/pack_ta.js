@@ -1,7 +1,7 @@
 /* Kanmon - pacote de tâmil (dravídica). Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.ta = {
     name: "Tâmil", native: "தமிழ்", tts: "ta-IN", goal: "CEFR B1", gate: "வாசல்", group: "ot", sub: "dravídica", re: "[\\u0B80-\\u0BFF]",
     menu: { alfabeto: "Escrita tâmil", trilha: "Trilha A1 a B1", escrita: "Escrita tâmil" },
@@ -29,13 +29,13 @@
         o("Aquilo é uma casa.", ["அது", "வீடு"])
       ] },
       { id: "ta2", t: "Casos, posse e plural", sub: "Lugar em -இல், posse, dativo, ter, plural -கள்", g: [
-        { t: "Lugar", b: "O sufixo -இல் indica onde. மேல் depois do nome quer dizer em cima de.", ex: [["நான் வீட்டில் இருக்கிறேன்.", "Estou em casa.", "Nan vittil irukkiren."], ["புத்தகம் மேசை மேல் இருக்கிறது.", "O livro está em cima da mesa.", "Puttagam mesai mel irukkiradu."]] },
+        { t: "Lugar", b: "O sufixo -இல் indica onde (depois de vogal ele toma a forma -யில்: மேசை → மேசையில்). மேல் depois do nome quer dizer em cima de.", ex: [["நான் வீட்டில் இருக்கிறேன்.", "Estou em casa.", "Nan vittil irukkiren."], ["புத்தகம் மேசை மேல் இருக்கிறது.", "O livro está em cima da mesa.", "Puttagam mesai mel irukkiradu."]] },
         { t: "Posse e ter", b: "என் (meu), உங்கள் (seu). Para ter algo consigo, usa-se -இடம் com இருக்கிறது; para parentes, usa-se o dativo (எனக்கு), visto a seguir.", ex: [["என் வீடு", "minha casa", "en vidu"], ["என்னிடம் புத்தகம் இருக்கிறது.", "Tenho um livro.", "Ennidam puttagam irukkiradu."]] },
         { t: "Plural e dativo", b: "O plural leva -கள்; o -ம் final vira -ங்: புத்தகம், புத்தகங்கள். O dativo, -க்கு, marca para quem: எனக்கு (a mim).", ex: [["புத்தகங்கள்", "livros", "puttagangal"], ["எனக்கு", "a mim, para mim", "enakku"]] }
       ], q: [
         m("Estou em casa: நான் （　） இருக்கிறேன்.", ["வீட்டில்", "வீடு", "வீடுகள்", "வீட்டுக்கு"]),
         m("Minha casa: （　） வீடு", ["என்", "நான்", "எனக்கு", "என்னிடம்"]),
-        m("Tenho um livro: （　） புத்தகம் இருக்கிறது.", ["என்னிடம்", "என்", "நான்", "எனக்கு"]),
+        m("Tenho um livro: （　） புத்தகம் இருக்கிறது.", ["என்னிடம்", "என்", "நான்", "என்னை"]),
         m("Livros:", ["புத்தகங்கள்", "புத்தகம்", "புத்தகத்தில்", "புத்தகத்துக்கு"]),
         m("A mim:", ["எனக்கு", "என்", "நான்", "என்னிடம்"]),
         m("Em cima da mesa: மேசை （　）", ["மேல்", "இல்லை", "என்", "அது"]),
@@ -68,7 +68,7 @@
         m("Li: நான் （　）.", ["படித்தேன்", "படிப்பேன்", "போனேன்", "போவேன்"]),
         m("Lerei: நான் （　）.", ["படிப்பேன்", "படித்தேன்", "போவேன்", "போனேன்"]),
         m("Ontem:", ["நேற்று", "நாளை", "இன்று", "இன்னும்"]),
-        o("Irei amanhã.", ["நான்", "நாளை", "போவேன்"]),
+        o("Irei amanhã.", ["நான்", "நாளை", "போவேன்"], [["நாளை", "நான்", "போவேன்"]]),
         o("Não fui.", ["நான்", "போகவில்லை"])
       ] },
       { id: "ta5", t: "B1: poder, dever e condição", sub: "முடியும், வேண்டும், -ஆல், conectores", g: [

@@ -9,7 +9,7 @@
   U("ja", { id: "ja5", t: "Lições 5 a 25", sub: "O restante do N5: movimento, adjetivos, existência, forma て", g: [
     { t: "Ir, vir e voltar", b: "Lugar + へ + いきます, きます ou かえります. O meio de transporte leva で e a companhia leva と.", ex: [["バスで がっこうへ いきます。", "Vou à escola de ônibus."]] },
     { t: "Objeto e lugar da ação", b: "を marca o objeto direto e で marca o lugar onde a ação acontece. Convite: ～ませんか; proposta: ～ましょう.", ex: [["としょかんで ほんを よみます。", "Leio um livro na biblioteca."]] },
-    { t: "Adjetivos em い e em な", b: "Os em い negam com くない (たかくない). Os em な pedem な antes de substantivo (しずかな まち) e negam com じゃ ありません.", ex: [["この ほんは おもしろい です。", "Este livro é interessante."]] },
+    { t: "Adjetivos em い e em な", b: "Os em い negam com くない (たかくない). Exceção: いい nega como よくない (e かっこいい → かっこよくない). Os em な pedem な antes de substantivo (しずかな まち) e negam com じゃ ありません.", ex: [["この ほんは おもしろい です。", "Este livro é interessante."]] },
     { t: "Existência: あります e います", b: "あります para coisas, います para pessoas e animais. O lugar leva に e o que existe leva が.", ex: [["つくえの うえに ほんが あります。", "Há um livro em cima da mesa."]] },
     { t: "Desejo e a forma て", b: "Radical + たい expressa vontade. A forma て pede (～て ください), descreve ação em curso (～て います) e liga ações em sequência.", ex: [["みずを のみたい です。", "Quero beber água."], ["ちょっと まって ください。", "Espere um pouco, por favor."]] },
     { t: "Formas ない, dicionário e た", b: "ない: negativa informal e obrigação (～なければ なりません). Dicionário: habilidade (～ことが できます). た: experiência (～た ことが あります).", ex: [["にほんへ いった ことが あります。", "Já fui ao Japão."]] }
@@ -47,9 +47,9 @@
   ] });
   U("ja", { id: "ja8", t: "N2", sub: "Concessão, inevitabilidade, probabilidade e escrita formal", g: [
     { t: "Concessão", b: "～にもかかわらず: apesar de (formal). ～ものの: embora. ～くせに: apesar de, com tom de crítica.", ex: [["雨にもかかわらず、試合は行われた。", "Apesar da chuva, o jogo aconteceu."]] },
-    { t: "Sem alternativa", b: "～ざるを得ない: não ter escolha senão. ～わけにはいかない: não poder, por dever social. ～ないわけにはいかない: ter de.", ex: [["行かざるを得ない。", "Não tenho escolha senão ir."]] },
+    { t: "Sem alternativa", b: "～ざるを得ない: não ter escolha senão (liga-se à forma ない: 行かざるを得ない; する → せざるを得ない). ～わけにはいかない: não poder, por dever social. ～ないわけにはいかない: ter de.", ex: [["行かざるを得ない。", "Não tenho escolha senão ir."]] },
     { t: "Probabilidade e risco", b: "～に違いない: com certeza. ～かねない: é bem capaz de (algo ruim). ～おそれがある: há risco de.", ex: [["彼は知っているに違いない。", "Ele com certeza sabe."]] },
-    { t: "Base, alcance e ponto de partida", b: "～に基づいて: com base em. ～にわたって: ao longo de. ～を通じて: por meio de. ～をきっかけに: a partir de.", ex: [["データに基づいて判断する。", "Decidir com base nos dados."]] },
+    { t: "Base, alcance e ponto de partida", b: "～に基づいて: com base em. ～にわたって: ao longo de. ～を通じて: por meio de; também durante todo o período (一年を通じて). ～をきっかけに: a partir de.", ex: [["データに基づいて判断する。", "Decidir com base nos dados."]] },
     { t: "Tendência e processo", b: "～つつある: estar em processo de. ～一方だ: só faz (aumentar, piorar). ～次第: assim que; depende de.", ex: [["人口が増えつつある。", "A população está aumentando."]] }
   ], q: [
     { k: "m", q: "Apesar da chuva, o jogo aconteceu: 雨（　）、試合は行われた。", o: ["にもかかわらず", "に基づいて", "をきっかけに", "にわたって"], e: "" },
@@ -61,7 +61,7 @@
     { t: "Ênfase extrema", b: "～たりとも: nem sequer. ～すら: até mesmo. ～極まりない: ao extremo.", ex: [["一秒たりとも無駄にできない。", "Não posso desperdiçar nem um segundo."]] },
     { t: "Exclusividade e condição especial", b: "～ならでは: só possível em ou para. ～ともなると: quando se chega a. ～とあって: por ser.", ex: [["この店ならではの味だ。", "É um sabor que só esta casa tem."]] },
     { t: "Emoção incontida", b: "～を禁じ得ない: não conseguir conter. ～てやまない: desejar sem cessar. ～ずにはおかない: não deixar de provocar.", ex: [["涙を禁じ得ない。", "Não consigo conter as lágrimas."]] },
-    { t: "Marcos formais", b: "～をもって: por meio de; com isto. ～を皮切りに: começando por. ～に至って: ao chegar ao ponto de.", ex: [["本日をもって閉店いたします。", "Encerramos as atividades na data de hoje."]] },
+    { t: "Marcos formais", b: "～をもって: por meio de; com isto; a partir de (data), na data de (em avisos formais). ～を皮切りに: começando por. ～に至って: ao chegar ao ponto de.", ex: [["本日をもって閉店いたします。", "Encerramos as atividades na data de hoje."]] },
     { t: "Heranças do japonês clássico", b: "～ごとく (como), ～まじき (inadmissível em), ～べからず (não se deve), ～ゆえに (por causa de) aparecem em textos formais e avisos.", ex: [["立ち入るべからず。", "Proibida a entrada."]] }
   ], q: [
     { k: "m", q: "Não posso desperdiçar nem um segundo: 一秒（　）無駄にできない。", o: ["たりとも", "ならでは", "とあって", "をもって"], e: "" },
@@ -106,7 +106,7 @@
   ] });
   U("zh", { id: "zh7", t: "HSK 5", sub: "Escolha, condição extrema e chinês escrito", g: [
     { t: "Preferência: 宁可 e 与其", b: "宁可 A 也不 B: prefiro A a B. 与其 A 不如 B: em vez de A, melhor B.", ex: [["与其等他，不如自己去。", "Em vez de esperar por ele, melhor ir sozinho.", "Yǔqí děng tā, bùrú zìjǐ qù."]] },
-    { t: "Condição: 哪怕, 除非, 一旦", b: "哪怕…也: nem que. 除非…否则: a menos que, senão. 一旦…就: uma vez que.", ex: [["除非他道歉，否则我不原谅他。", "A menos que ele peça desculpas, não o perdoo.", "Chúfēi tā dàoqiàn, fǒuzé wǒ bù yuánliàng tā."]] },
+    { t: "Condição: 哪怕, 除非, 一旦", b: "哪怕…也: nem que. 除非…否则: a menos que, senão. 一旦…就: assim que…, logo que…", ex: [["除非他道歉，否则我不原谅他。", "A menos que ele peça desculpas, não o perdoo.", "Chúfēi tā dàoqiàn, fǒuzé wǒ bù yuánliàng tā."]] },
     { t: "之所以…是因为", b: "Apresenta primeiro o resultado e depois a causa.", ex: [["我之所以来，是因为想见你。", "Se vim, foi porque queria ver você.", "Wǒ zhī suǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ."]] },
     { t: "Advérbios de avaliação", b: "未必: não necessariamente. 何必: para quê. 简直: simplesmente. 倒: ao contrário do esperado.", ex: [["他未必知道这件事。", "Ele não necessariamente sabe disso.", "Tā wèibì zhīdào zhè jiàn shì."]] },
     { t: "Marcas do chinês escrito", b: "将 no lugar de 把, 于 para lugar e tempo (位于, 成立于), 以…为…: tomar algo como.", ex: [["公司成立于2001年。", "A empresa foi fundada em 2001.", "Gōngsī chénglì yú èr líng líng yī nián."]] }
@@ -133,7 +133,7 @@
     { t: "Dupla negação e totalidade", b: "非…不可: tem de ser. 无不 e 莫不: sem exceção. 凡是…皆: todo aquele que.", ex: [["在场的人无不称赞。", "Todos os presentes, sem exceção, elogiaram.", "Zàichǎng de rén wú bù chēngzàn."]] },
     { t: "Conectores de alto registro", b: "何况: quanto mais. 况且: além do mais. 诚然: é certo que. 姑且: por ora. 反之: do contrário.", ex: [["大人都搬不动，何况孩子呢？", "Nem um adulto consegue carregar, quanto mais uma criança.", "Dàrén dōu bān bu dòng, hékuàng háizi ne?"]] },
     { t: "Figuras de retórica", b: "排比 (paralelismo de três ou mais membros), 对偶 (pares simétricos) e 反问 (pergunta retórica) estruturam discursos e ensaios.", ex: [["读万卷书，行万里路。", "Ler dez mil livros, viajar dez mil li.", "Dú wàn juàn shū, xíng wàn lǐ lù."]] },
-    { t: "Três registros", b: "口语 (fala), 书面语 (escrita) e 公文 (documento oficial) usam vocabulário diferente para a mesma ideia: 买 e 购买, 给 e 给予, 看 e 阅览.", ex: [["请予以批准。", "Solicita-se aprovação (documento oficial).", "Qǐng yǔyǐ pīzhǔn."]] }
+    { t: "Três registros", b: "口语 (fala), 书面语 (escrita) e 公文 (documento oficial) usam vocabulário diferente para a mesma ideia: 买 e 购买, 给 e 给予, 看 e 阅读.", ex: [["请予以批准。", "Solicita-se aprovação (documento oficial).", "Qǐng yǔyǐ pīzhǔn."]] }
   ], q: [
     { k: "m", q: "Todos os presentes, sem exceção, elogiaram: 在场的人（　）称赞。", o: ["无不", "姑且", "况且", "反之"], e: "" },
     { k: "m", q: "Tem de ser você: 这件事非你去（　）。", o: ["不可", "不免", "不如", "不仅"], e: "非…不可 é dupla negação." },
@@ -167,7 +167,7 @@
   ] });
   U("ko", { id: "ko6", t: "TOPIK 3", sub: "Orações que qualificam, conjectura, decisão e discurso indireto", g: [
     { t: "Orações antes do substantivo", b: "Verbo no passado: -(으)ㄴ. No presente: -는. No futuro: -(으)ㄹ. Adjetivo no presente: -(으)ㄴ.", ex: [["어제 읽은 책", "o livro que li ontem"], ["지금 읽는 책", "o livro que estou lendo"]] },
-    { t: "Conjectura", b: "-는 것 같다: parece que. -나 보다 e -(으)ㄴ가 보다: pelo que vejo, deve ser.", ex: [["비가 오는 것 같아요.", "Parece que está chovendo."]] },
+    { t: "Conjectura", b: "-는 것 같다 (verbo no presente) e -(으)ㄴ 것 같다 (adjetivo ou passado): parece que. -나 보다 (depois de verbo) e -(으)ㄴ가 보다 (depois de adjetivo): pelo que vejo, deve ser.", ex: [["비가 오는 것 같아요.", "Parece que está chovendo."]] },
     { t: "Mudança e decisão", b: "-게 되다: acabar por, passar a. -기로 하다: decidir. -도록: de modo que.", ex: [["운동하기로 했어요.", "Decidi fazer exercício."]] },
     { t: "Discurso indireto", b: "Afirmação: -다고 하다. Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },
     { t: "Passiva e causativa", b: "Os sufixos -이-, -히-, -리-, -기- formam passivas (보다 vira 보이다) e causativas (먹다 vira 먹이다).", ex: [["산이 보여요.", "A montanha está visível."]] }

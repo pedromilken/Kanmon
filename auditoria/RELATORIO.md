@@ -1,18 +1,18 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-31 por `node tools/auditar.js`. Versão d3079cdd15, commit 69ef059.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão 4a06d68eb6, commit eacd2f1.
 
 ## Resumo
 
 - Idiomas: 20
-- Portões: 145; perguntas escritas: 1229; exercícios: 8571
+- Portões: 145; perguntas escritas: 1229; exercícios: 8569
 - Linhas de revisão: 4990
 - Testes: 433 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
 - Auditoria por modelos: 12 idiomas com resposta, 170 linhas apontadas, 9 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 102
-- Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 8
+- Correções registradas: 252
+- Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 13
 
 ## Estado por idioma
 
@@ -26,7 +26,7 @@ Gerado em 2026-12-31 por `node tools/auditar.js`. Versão d3079cdd15, commit 69e
 | Espanhol | CEFR A1 até C1 | 7 | 370 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Francês | CEFR A1 até C1 | 7 | 364 | 215 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
 | Alemão | CEFR A1 até C1 | 7 | 369 | 218 | 0 | 0 | nenhum | 0 | 0 | só auditoria automática |
-| Russo | CEFR A1 até C1 | 7 | 445 | 235 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
+| Russo | CEFR A1 até C1 | 7 | 443 | 235 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
 | Hindi | CEFR A1 até C1 | 7 | 473 | 247 | 0 | 0 | gemini | 7 | 0 | auditado por modelos |
 | Urdu | CEFR A1 até B1 | 5 | 328 | 167 | 0 | 0 | gemini | 6 | 0 | auditado por modelos |
 | Bengali | CEFR A1 até B1 | 5 | 336 | 166 | 0 | 0 | chatgpt, deepseek, gemini, grok, qwen | 14 | 0 | auditado por modelos |
@@ -45,18 +45,18 @@ Cada apontamento recebe uma decisão em `triagem/decisoes.csv` (`node tools/deci
 
 | Idioma | Apontamentos | Aplicados | Sem mudança | Rejeitados | Para o especialista | Pendentes |
 |---|---|---|---|---|---|---|
-| Russo | 7 | 5 | 2 | 0 | 0 | 0 |
+| Russo | 7 | 6 | 1 | 0 | 0 | 0 |
 | Hindi | 7 | 3 | 4 | 0 | 0 | 0 |
 | Urdu | 6 | 3 | 2 | 1 | 0 | 0 |
-| Bengali | 21 | 7 | 6 | 3 | 5 | 0 |
+| Bengali | 21 | 6 | 7 | 3 | 5 | 0 |
 | Marati | 7 | 4 | 2 | 0 | 1 | 0 |
 | Punjabi | 6 | 2 | 2 | 0 | 2 | 0 |
 | Turco | 6 | 5 | 1 | 0 | 0 | 0 |
 | Indonésio | 6 | 5 | 1 | 0 | 0 | 0 |
 | Vietnamita | 5 | 5 | 0 | 0 | 0 | 0 |
-| Árabe | 34 | 34 | 0 | 0 | 0 | 0 |
-| Tâmil | 57 | 53 | 4 | 0 | 0 | 0 |
-| Télugo | 22 | 22 | 0 | 0 | 0 | 0 |
+| Árabe | 34 | 30 | 2 | 2 | 0 | 0 |
+| Tâmil | 57 | 50 | 3 | 1 | 3 | 0 |
+| Télugo | 22 | 19 | 0 | 1 | 2 | 0 |
 
 ## Cobertura das execuções automáticas
 
@@ -76,7 +76,6 @@ Os avisos estão em `automatica/problemas.csv`.
 
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
 | 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
 | 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |
@@ -88,3 +87,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-31 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
 | 2026-12-31 | c6104ab796 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
 | 2026-12-31 | 983e2b57ac | 20 | 145 | 8571 | 433 | 0 | 0 | 170 | 0 | 102 |
+| 2026-12-31 | 4a06d68eb6 | 20 | 145 | 8569 | 433 | 0 | 0 | 170 | 0 | 252 |

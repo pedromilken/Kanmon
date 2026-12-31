@@ -1,7 +1,7 @@
 /* Kanmon - pacote de indonésio (austronésia). Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.id = {
     name: "Indonésio", native: "Bahasa Indonesia", tts: "id-ID", goal: "CEFR B1 (UKBI)", gate: "gerbang", group: "ea", sub: "austronésia", latin: true,
     menu: { alfabeto: "Alfabeto e afixos", trilha: "Trilha A1 a B1", escrita: "Escrita" },
@@ -72,7 +72,7 @@
         m("Já estive em Bali: Saya （　） ke Bali.", ["pernah", "akan", "sedang", "bukan"]),
         m("Ontem:", ["kemarin", "besok", "hari ini", "nanti"]),
         o("Já comi.", ["Saya", "sudah", "makan"]),
-        o("Irei amanhã.", ["Saya", "akan", "pergi", "besok"])
+        o("Irei amanhã.", ["Saya", "akan", "pergi", "besok"], [["besok", "Saya", "akan", "pergi"]])
       ] },
       { id: "id5", t: "B1: poder, dever, condição e passiva", sub: "bisa, harus, kalau, di-, yang", g: [
         { t: "Poder, dever e querer", b: "bisa (poder), harus (ter de), mau ou ingin (querer).", ex: [["Saya bisa datang.", "Posso vir."], ["Saya harus pergi.", "Tenho de ir."]] },
@@ -87,7 +87,7 @@
         m("A pessoa que mora aqui: orang （　） tinggal di sini", ["yang", "apa", "siapa", "di"]),
         m("Quero ir: Saya （　） pergi.", ["mau", "bukan", "kalau", "yang"]),
         o("Tenho de ir.", ["Saya", "harus", "pergi"]),
-        o("Se chover, não vou.", ["Kalau", "hujan", "saya", "tidak", "pergi"])
+        o("Se chover, não vou.", ["Kalau", "hujan", "saya", "tidak", "pergi"], [["saya", "tidak", "pergi", "Kalau", "hujan"]])
       ] }
     ],
     dialogs: [

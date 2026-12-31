@@ -7,7 +7,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
   ["प", "pa", "consoante"], ["फ", "pha", "aspirada"], ["ब", "ba", "consoante"], ["भ", "bha", "aspirada"], ["म", "ma", "consoante"],
   ["य", "ya", "consoante"], ["र", "ra", "consoante"], ["ल", "la", "consoante"], ["व", "va", "consoante"], ["श", "sha", "consoante"], ["स", "sa", "consoante"], ["ह", "ha", "consoante"]];
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.hi = {
     name: "Hindi", native: "हिन्दी", tts: "hi-IN", goal: "CEFR C1", gate: "द्वार", group: "ie", sub: "indo-árica", re: "[\\u0900-\\u097F]",
     menu: { alfabeto: "Devanágari", trilha: "Trilha A1 a C1", escrita: "Escrita: devanágari" },
@@ -52,7 +52,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Esta é a casa de Ram.", ["यह", "राम", "का", "घर", "है"])
       ] },
       { id: "hi3", t: "Presente habitual e perguntas", sub: "-ता e -ती, नहीं, palavras interrogativas, gostar", g: [
-        { t: "Presente habitual", b: "Radical + ता (homem), ती (mulher) ou ते (plural e respeito), mais होना.", ex: [["मैं हिंदी बोलता हूँ।", "Falo hindi (homem).", "Main Hindi bolta hun."], ["मैं हिंदी बोलती हूँ।", "Falo hindi (mulher).", "Main Hindi bolti hun."]] },
+        { t: "Presente habitual", b: "Radical + ता (masculino singular), ती (feminino, singular ou plural) ou ते (masculino plural e respeito), mais होना.", ex: [["मैं हिंदी बोलता हूँ।", "Falo hindi (homem).", "Main Hindi bolta hun."], ["मैं हिंदी बोलती हूँ।", "Falo hindi (mulher).", "Main Hindi bolti hun."]] },
         { t: "Perguntas e negação", b: "क्या no início faz pergunta de sim ou não. कौन (quem), कहाँ (onde), कब (quando), क्यों (por quê), कैसे (como). नहीं vem antes do verbo, e o auxiliar costuma cair.", ex: [["आप कहाँ रहते हैं?", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["मैं नहीं समझता।", "Não entendo.", "Main nahin samajhta."]] },
         { t: "Gostar", b: "Quem gosta leva को: मुझे é a forma de मैं.", ex: [["मुझे चाय पसंद है।", "Gosto de chá.", "Mujhe chay pasand hai."]] }
       ], q: [
@@ -67,7 +67,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi4", t: "A2: agora, passado e futuro", sub: "रहा है, passado com ने, futuro", g: [
         { t: "Ação em curso", b: "Radical + रहा, रही ou रहे, mais होना.", ex: [["मैं पढ़ रहा हूँ।", "Estou lendo (homem).", "Main parh raha hun."]] },
-        { t: "Passado e a partícula ने", b: "Com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto; se o objeto leva को, o verbo fica no masculino singular. Com intransitivo, concorda com o sujeito.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
+        { t: "Passado e a partícula ने", b: "No passado perfectivo (ação concluída), com verbo transitivo, o sujeito leva ने e o verbo concorda com o objeto; se o objeto leva को, o verbo fica no masculino singular. Com intransitivo, concorda com o sujeito. No passado habitual (imperfeito), não se usa ने: मैं किताब पढ़ता था.", ex: [["मैंने किताब पढ़ी।", "Li o livro.", "Mainne kitab parhi."], ["मैं गया। मैं गई।", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
         { t: "Futuro", b: "मैं जाऊँगा (homem), जाऊँगी (mulher); वह जाएगा, जाएगी.", ex: [["मैं कल जाऊँगा।", "Irei amanhã.", "Main kal jaunga."]] }
       ], q: [
         m("Estou lendo (homem): मैं पढ़ （　） हूँ।", ["रहा", "रही", "रहे", "रहता"]),
@@ -77,10 +77,10 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         m("Irei (homem): मैं （　）।", ["जाऊँगा", "जाऊँगी", "जाएगा", "जाएँगे"]),
         m("Ela irá: वह （　）।", ["जाएगी", "जाएगा", "जाऊँगी", "जाएँगे"]),
         o("Li o livro.", ["मैंने", "किताब", "पढ़ी"]),
-        o("Irei amanhã.", ["मैं", "कल", "जाऊँगा"])
+        o("Irei amanhã.", ["मैं", "कल", "जाऊँगा"], [["कल", "मैं", "जाऊँगा"]])
       ] },
       { id: "hi5", t: "B1: poder, dever e condição", sub: "सकना, चाहिए, पड़ना, अगर … तो", g: [
-        { t: "Poder", b: "Radical + सकना.", ex: [["मैं आ सकता हूँ।", "Posso vir.", "Main a sakta hun."]] },
+        { t: "Poder", b: "O verbo principal fica na forma de radical (sem -ना) e सकना é conjugado conforme o sujeito: सकता/सकती/सकते + होना. Ex.: मैं आ सकता हूँ; वह आ सकती है.", ex: [["मैं आ सकता हूँ।", "Posso vir.", "Main a sakta hun."]] },
         { t: "Dever e precisar", b: "चाहिए com infinitivo: deveria. चाहिए com substantivo: precisar de. पड़ना: ser obrigado a.", ex: [["मुझे जाना चाहिए।", "Eu deveria ir.", "Mujhe jana chahie."], ["मुझे जाना पड़ेगा।", "Terei de ir.", "Mujhe jana parega."]] },
         { t: "Condição", b: "अगर abre a condição e तो abre a consequência.", ex: [["अगर बारिश हुई, तो मैं नहीं जाऊँगा।", "Se chover, não irei.", "Agar barish hui, to main nahin jaunga."]] }
       ], q: [
@@ -95,7 +95,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi6", t: "B2: passiva, causativos e subjuntivo", sub: "जाना como passiva, कराना, subjuntivo, conectores", g: [
         { t: "Voz passiva", b: "Particípio + जाना.", ex: [["यह काम किया गया।", "Este trabalho foi feito.", "Yah kam kiya gaya."]] },
-        { t: "Causativos", b: "सीखना (aprender) dá सिखाना (ensinar). करना (fazer) dá करवाना (mandar fazer).", ex: [["वह मुझे हिंदी सिखाता है।", "Ele me ensina hindi.", "Vah mujhe Hindi sikhata hai."]] },
+        { t: "Causativos", b: "सीखना (aprender) dá सिखाना (ensinar). करना (fazer) dá कराना ou करवाना (mandar fazer).", ex: [["वह मुझे हिंदी सिखाता है।", "Ele me ensina hindi.", "Vah mujhe Hindi sikhata hai."]] },
         { t: "Subjuntivo e conectores", b: "Depois de चाहना कि, o verbo vai no subjuntivo. हालाँकि (embora), फिर भी (mesmo assim), इसलिए (por isso).", ex: [["मैं चाहता हूँ कि तुम आओ।", "Quero que você venha.", "Main chahta hun ki tum ao."]] }
       ], q: [
         m("Este trabalho foi feito: यह काम किया （　）।", ["गया", "गई", "गए", "जाना"]),

@@ -1,7 +1,7 @@
 /* Kanmon - pacote de turco (túrquica). Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.tr = {
     name: "Turco", native: "Türkçe", tts: "tr-TR", goal: "CEFR B1", gate: "kapı", group: "ot", sub: "túrquica", latin: true,
     menu: { alfabeto: "Alfabeto e harmonia vocálica", trilha: "Trilha A1 a B1", escrita: "Escrita" },
@@ -18,7 +18,7 @@
     units: [
       { id: "tr1", t: "Cumprimentos e o verbo ser como sufixo", sub: "Saudações, sufixos de pessoa, plural", g: [
         { t: "Cumprimentos e apresentação", b: "Merhaba serve a qualquer hora. Nasılsınız? é formal; Nasılsın? é entre amigos.", ex: [["Merhaba! Nasılsınız?", "Olá! Como vai o senhor?"], ["Benim adım Ana.", "Meu nome é Ana."]] },
-        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz. O y só entra depois de vogal; depois de consoante, vai só -im: öğretmenim (sou professor).", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
+        { t: "Ser como sufixo", b: "Não há verbo ser separado: a pessoa vai colada ao fim. Ben öğrenciyim, sen öğrencisin, o öğrenci, biz öğrenciyiz, siz öğrencisiniz. O y só entra depois de vogal; depois de consoante vai só o sufixo, seguindo a harmonia (-ım/-im/-um/-üm): öğretmenim (sou professor), doktorum (sou médico).", ex: [["Ben öğrenciyim.", "Sou estudante."], ["Biz Brezilyalıyız.", "Somos brasileiros."]] },
         { t: "Plural", b: "-ler depois de e, i, ö, ü; -lar depois de a, ı, o, u. Não há gênero nem artigo definido.", ex: [["evler, kitaplar", "casas, livros"]] }
       ], q: [
         m("Eu sou estudante: Ben （　）.", ["öğrenciyim", "öğrencisin", "öğrenci", "öğrenciyiz"]),
@@ -47,8 +47,8 @@
       ] },
       { id: "tr3", t: "Presente e casos", sub: "-iyor, negação, acusativo, dativo, perguntas", g: [
         { t: "Presente com -iyor", b: "geliyorum (venho), geliyorsun, geliyor, geliyoruz. O verbo fica no fim da frase. A negação entra antes: gelmiyorum.", ex: [["Türkçe konuşuyorum.", "Falo turco."], ["Anlamıyorum.", "Não entendo."]] },
-        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan). As vogais seguem a harmonia (-ı, -u, -ü; -a; -dan), e p, ç, t, k finais se abrandam antes de vogal: kitap, kitabı.", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
-        { t: "Perguntas", b: "kim (quem), ne (o quê), nerede (onde), ne zaman (quando), neden (por quê).", ex: [["Nerede oturuyorsunuz?", "Onde o senhor mora?"], ["Çayı seviyorum.", "Gosto de chá."]] }
+        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan), que vira -tan/-ten depois de consoante surda (sokaktan, işten). As vogais seguem a harmonia: -ı/-i/-u/-ü, -a/-e, -dan/-den. Antes de terminação que começa por vogal, p, ç, t, k finais viram b, c, d, ğ: kitap, kitabı; çocuk, çocuğu (mas muitos monossílabos não mudam: süt, sütü; et, eti; top, topu).", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
+        { t: "Perguntas", b: "kim (quem), ne (o quê), nerede (onde), ne zaman (quando), neden (por quê).", ex: [["Nerede oturuyorsunuz?", "Onde o senhor mora?"], ["Ne zaman geliyorsun?", "Quando você vem?"]] }
       ], q: [
         m("Falo turco: Türkçe （　）.", ["konuşuyorum", "konuşuyorsun", "konuşuyor", "konuşmak"]),
         m("Não entendo:", ["Anlamıyorum", "Anlıyorum", "Anlamak", "Anlıyorsun"]),
@@ -62,7 +62,7 @@
       ] },
       { id: "tr4", t: "A2: passado e futuro", sub: "-di, -ecek, -miş", g: [
         { t: "Passado visto", b: "-di, com harmonia, e -ti depois de consoante surda: geldim (vim), gittin (você foi), okudu (ele leu).", ex: [["Dün okula gittim.", "Ontem fui à escola."]] },
-        { t: "Futuro", b: "-ecek ou -acak: geleceğim (virei), gidecek (ele irá).", ex: [["Yarın geleceğim.", "Virei amanhã."]] },
+        { t: "Futuro", b: "-ecek ou -acak: gelecek (ele virá), geleceğim (virei), gidecek (ele irá). Antes de terminação que começa por vogal, o k final vira ğ: gelecek, mas geleceğim e geleceğiz.", ex: [["Yarın geleceğim.", "Virei amanhã."]] },
         { t: "Passado ouvido", b: "-miş indica o que a pessoa não presenciou: soube por outros ou deduziu.", ex: [["Ali gelmiş.", "Parece que Ali veio."]] }
       ], q: [
         m("Ontem fui à escola: Dün okula （　）.", ["gittim", "gidiyorum", "gideceğim", "gitmiş"]),
@@ -101,7 +101,7 @@
       { id: "tr-c1", lv: 0, cat: "lingua", t: "Uma língua de sufixos", b: "O turco pertence à família túrquica, como o azerbaijano, o uzbeque e o cazaque. Em 1928, a reforma de Atatürk trocou a escrita de base árabe pelo alfabeto latino, e nos anos seguintes muitas palavras árabes e persas foram substituídas por formas turcas." },
       { id: "tr-c2", lv: 0, cat: "regioes", t: "Istambul e a Anatólia", b: "O padrão se baseia na fala de Istambul. Na Anatólia há sotaques regionais marcados, como o do mar Negro e o do leste. No sudeste fala-se também o curdo, e há comunidades de língua turca nos Bálcãs, em Chipre e na Alemanha." },
       { id: "tr-c3", lv: 0, cat: "folclore", t: "Nasreddin Hoca e o teatro de sombras", b: "As anedotas de Nasreddin Hoca, sábio que responde com humor a qualquer aperto, são contadas de geração em geração. No teatro de sombras, Karagöz, homem do povo, discute com o pedante Hacivat." },
-      { id: "tr-c4", lv: 0, cat: "religiao", t: "Maioria muçulmana, Estado laico", b: "A maior parte da população é muçulmana, com uma minoria alevita expressiva. As festas maiores são a do fim do Ramadã, chamada Ramazan Bayramı ou Şeker Bayramı, e a do Sacrifício, Kurban Bayramı. A república se define como laica desde os anos 1920." },
+      { id: "tr-c4", lv: 0, cat: "religiao", t: "Maioria muçulmana, Estado laico", b: "A maior parte da população é muçulmana, com uma minoria alevita expressiva. As festas maiores são a do fim do Ramadã, chamada Ramazan Bayramı ou Şeker Bayramı, e a do Sacrifício, Kurban Bayramı. O islã deixou de ser religião de Estado em 1928, e a laicidade entrou na constituição em 1937." },
       { id: "tr-c5", lv: 0, cat: "historia", t: "Do Império Otomano à república", b: "Os otomanos tomaram Constantinopla em 1453 e governaram por mais de seis séculos um império que ia dos Bálcãs à Arábia. A república foi proclamada em 29 de outubro de 1923, com capital em Ancara." }
     ]
   };

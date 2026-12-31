@@ -6,7 +6,7 @@
     ja5: [
       { k: "m", q: "Já fui ao Japão: にほんへ いった（　）が あります。", o: ["こと", "もの", "とき", "ところ"], e: "～た ことが あります: experiência." },
       { k: "m", q: "Espere um pouco, por favor: ちょっと まって（　）。", o: ["ください", "います", "あります", "ましょう"], e: "" },
-      { k: "o", q: "Há um livro em cima da mesa.", w: ["つくえの うえ", "に", "ほん", "が", "あります"] }
+      { k: "o", q: "Há um livro em cima da mesa.", w: ["つくえの うえ", "に", "ほん", "が", "あります"], a: [["ほん", "が", "つくえの うえ", "に", "あります"]] }
     ],
     ja6: [
       { k: "m", q: "Deixei a passagem comprada com antecedência: 切符を買って（　）。", o: ["おきました", "みました", "くれました", "もらいました"], e: "～ておく: deixar preparado." },
@@ -20,12 +20,12 @@
       { k: "m", q: "Toda vez que vejo esta foto, eu me lembro: この写真を見る（　）、思い出します。", o: ["たびに", "ほど", "はずに", "ことに"], e: "" },
       { k: "m", q: "Decidi parar de fumar: たばこをやめる（　）しました。", o: ["ことに", "ことが", "はずに", "わけに"], e: "ことにする: decisão própria." },
       { k: "o", q: "Pesquisei sobre a cultura japonesa.", w: ["日本の文化", "について", "調べました"] },
-      { k: "o", q: "Ele já deve ter chegado.", w: ["彼は", "もう", "着いた", "はずです"] }
+      { k: "o", q: "Ele já deve ter chegado.", w: ["彼は", "もう", "着いた", "はずです"], a: [["もう", "彼は", "着いた", "はずです"]] }
     ],
     ja8: [
       { k: "m", q: "Ele com certeza sabe: 彼は知っている（　）。", o: ["に違いない", "にわたる", "に基づく", "次第だ"], e: "" },
       { k: "m", q: "Há risco de vir um tufão: 台風が来る（　）がある。", o: ["おそれ", "つつ", "ものの", "くせ"], e: "" },
-      { k: "m", q: "Aviso assim que souber: わかり（　）、ご連絡します。", o: ["次第", "一方", "かねて", "ものの"], e: "Radical + 次第: assim que." },
+      { k: "m", q: "Aviso assim que souber: わかり（　）、ご連絡します。", o: ["次第", "一方", "かねて", "ものの"], e: "Forma ます sem o ます + 次第: assim que." },
       { k: "o", q: "Não tenho escolha senão ir.", w: ["行か", "ざるを", "得ない"] },
       { k: "o", q: "Decidir com base nos dados.", w: ["データ", "に基づいて", "判断する"] }
     ],
@@ -39,7 +39,7 @@
     zh5: [
       { k: "m", q: "Ele só chegou às dez, tarde: 他十点（　）来。", o: ["才", "就", "也", "都"], e: "才 marca o que acontece tarde." },
       { k: "m", q: "Ele estuda ouvindo música: 他（　）学习（　）听音乐。", o: ["一边 … 一边", "越 … 越", "因为 … 所以", "虽然 … 但是"], e: "" },
-      { k: "o", q: "Coloquei o livro na mesa.", w: ["我", "把", "书", "放在", "桌子上", "了"] }
+      { k: "o", q: "Coloquei o livro na mesa.", w: ["我", "把", "书", "放在", "桌子上", "了"], a: [["我", "把", "书", "放在", "了", "桌子上"]] }
     ],
     zh6: [
       { k: "m", q: "Ele não só fala chinês como escreve: 他（　）会说中文，而且会写。", o: ["不但", "尽管", "即使", "无论"], e: "" },

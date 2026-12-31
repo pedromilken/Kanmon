@@ -1,13 +1,13 @@
 /* Kanmon - pacote de inglês (indo-europeia, germânica). Escada: CEFR A1 a C1 (exames de Cambridge, IELTS e TOEFL).
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.en = {
     name: "Inglês", native: "English", tts: "en-US", goal: "CEFR C1 (Cambridge, IELTS)", gate: "gate", group: "ie", latin: true,
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O inglês usa o alfabeto latino, mas a escrita não indica o som com segurança: a mesma letra tem vários sons. A alfabetização aqui treina os sons que não existem em português e as letras mudas mais comuns.",
     alpha: [
-      ["son1", "Sons que não existem em português", "O th tem dois sons, ambos com a ponta da língua entre os dentes.", [["th de think", "língua entre os dentes, só com sopro", "think: pensar", "think"], ["th de this", "língua entre os dentes, com voz", "this: este", "this"], ["r", "língua enrolada para trás, sem vibrar", "red: vermelho", "red"], ["h", "sopro leve, como o r de rato", "house: casa", "house"], ["w", "u breve", "water: água", "water"], ["ng", "nasal no fundo da boca, sem soltar o g", "sing: cantar", "sing"]]],
+      ["son1", "Sons que não existem em português", "O th tem dois sons, ambos com a ponta da língua entre os dentes.", [["th de think", "língua entre os dentes, só com sopro", "think: pensar", "think"], ["th de this", "língua entre os dentes, com voz", "this: este", "this"], ["r", "língua enrolada para trás, sem vibrar", "red: vermelho", "red"], ["h", "sopro leve, como o r de rato na maior parte do Brasil", "house: casa", "house"], ["w", "u breve", "water: água", "water"], ["ng", "nasal no fundo da boca, sem soltar o g", "sing: cantar", "sing"]]],
       ["son2", "Vogais e letras mudas", "Vogal longa e vogal curta mudam a palavra: sheep é ovelha; ship é navio.", [["ee, ea", "i longo", "see: ver", "see"], ["i de sit", "entre i e ê, breve", "sit: sentar", "sit"], ["a de cat", "entre a e é", "cat: gato", "cat"], ["u de cup", "â breve", "cup: xícara", "cup"], ["-ed", "t, d ou id, conforme o som anterior", "worked: trabalhou", "worked"], ["kn-", "o k não soa", "know: saber", "know"]]]
     ],
     decks: [
@@ -21,7 +21,7 @@
       { id: "en1", t: "Cumprimentos e to be", sub: "Saudações, verbo to be, a, an e the, plural", g: [
         { t: "Cumprimentos e apresentação", b: "Hello e Hi a qualquer hora; Good morning, Good afternoon e Good evening seguem a hora do dia.", ex: [["Hello! How are you?", "Olá! Como você está?"], ["My name is Ana.", "Meu nome é Ana."]] },
         { t: "Verbo to be", b: "I am, you are, he ou she ou it is, we are, they are. O sujeito é obrigatório; para chuva e horas, usa-se it.", ex: [["I am a student.", "Sou estudante."], ["It is raining.", "Está chovendo."]] },
-        { t: "Artigos e plural", b: "a antes de som de consoante; an antes de som de vogal; the é o artigo definido. O plural recebe -s.", ex: [["a book, an apple", "um livro, uma maçã"], ["two books", "dois livros"]] }
+        { t: "Artigos e plural", b: "a antes de som de consoante; an antes de som de vogal; the é o artigo definido. O plural leva -s na maioria dos casos; palavras terminadas em -s, -sh, -ch, -x e -o levam -es (box, boxes; watch, watches) e as terminadas em consoante + y trocam o y por -ies (city, cities).", ex: [["a book, an apple", "um livro, uma maçã"], ["two books", "dois livros"]] }
       ], q: [
         m("Eu sou estudante: I （　） a student.", ["am", "is", "are", "be"]),
         m("Ela é brasileira: She （　） Brazilian.", ["is", "are", "am", "be"]),
@@ -34,9 +34,9 @@
         o("Ela é professora.", ["She", "is", "a", "teacher"])
       ] },
       { id: "en2", t: "Presente simples", sub: "Terceira pessoa com -s, do e does, have, there is", g: [
-        { t: "Present simple", b: "Hábitos e fatos. Na terceira pessoa do singular, o verbo recebe -s.", ex: [["I work here.", "Trabalho aqui."], ["She works here.", "Ela trabalha aqui."]] },
+        { t: "Present simple", b: "Hábitos e fatos. Na terceira pessoa do singular, o verbo recebe -s (ou -es depois de -s, -sh, -ch, -x e -o: go, goes; watch, watches); have vira has e do vira does.", ex: [["I work here.", "Trabalho aqui."], ["She works here.", "Ela trabalha aqui."]] },
         { t: "do e does", b: "Perguntas e negativas usam do ou does, e o verbo principal volta à forma base.", ex: [["Do you live here?", "Você mora aqui?"], ["He doesn't speak Portuguese.", "Ele não fala português."]] },
-        { t: "have, there is e frequência", b: "have, has. there is (singular), there are (plural). always, usually, often, sometimes e never vêm antes do verbo.", ex: [["There are two books.", "Há dois livros."], ["I always drink coffee.", "Sempre tomo café."]] }
+        { t: "have, there is e frequência", b: "have, has. there is (singular), there are (plural). always, usually, often, sometimes e never vêm antes do verbo principal, mas depois de to be (He is always late); sometimes, usually e often também podem abrir a frase (Sometimes I drink coffee).", ex: [["There are two books.", "Há dois livros."], ["I always drink coffee.", "Sempre tomo café."]] }
       ], q: [
         m("Ela trabalha aqui: She （　） here.", ["works", "work", "working", "is work"]),
         m("Você mora aqui? （　） you live here?", ["Do", "Does", "Are", "Is"]),
@@ -50,7 +50,7 @@
       { id: "en3", t: "Agora, capacidade e perguntas", sub: "Present continuous, can, perguntas com wh-, possessivos", g: [
         { t: "Present continuous e can", b: "am, is ou are + verbo com -ing: ação em curso. can + verbo base: saber, poder.", ex: [["I am studying now.", "Estou estudando agora."], ["She can swim.", "Ela sabe nadar."]] },
         { t: "Perguntas com wh-", b: "what (o quê), where (onde), when (quando), who (quem), why (por quê), how (como).", ex: [["Where do you live?", "Onde você mora?"], ["What are you doing?", "O que você está fazendo?"]] },
-        { t: "Posse", b: "my, your, his, her, our, their. Com nomes: 's.", ex: [["Ana's book", "o livro da Ana"], ["his car, her car", "o carro dele, o carro dela"]] }
+        { t: "Posse", b: "my, your, his, her, its, our, their. Com nomes: 's.", ex: [["Ana's book", "o livro da Ana"], ["his car, her car", "o carro dele, o carro dela"]] }
       ], q: [
         m("Estou estudando agora: I （　） studying now.", ["am", "is", "do", "are"]),
         m("Ela sabe nadar: She （　） swim.", ["can", "cans", "can to", "is can"]),
@@ -58,7 +58,7 @@
         m("O livro da Ana: （　） book", ["Ana's", "Ana", "Anas", "of Ana"]),
         m("O carro dele: （　） car", ["his", "her", "he", "him"]),
         m("O que você está fazendo? What are you （　）?", ["doing", "do", "does", "to do"]),
-        o("Estou estudando agora.", ["I", "am", "studying", "now"]),
+        o("Estou estudando agora.", ["I", "am", "studying", "now"], [["now", "I", "am", "studying"]]),
         o("Onde você mora?", ["Where", "do", "you", "live"])
       ] },
       { id: "en4", t: "A2: passado, futuro e comparação", sub: "Past simple, going to e will, comparativos, much e many", g: [
@@ -73,8 +73,8 @@
         m("Maior que: （　） than", ["bigger", "more big", "biggest", "big"]),
         m("Quantos livros? How （　） books?", ["many", "much", "more", "any"]),
         m("O melhor: the （　）", ["best", "better", "goodest", "most good"]),
-        o("Não trabalhei ontem.", ["I", "didn't", "work", "yesterday"]),
-        o("Vou viajar amanhã.", ["I'm", "going to", "travel", "tomorrow"])
+        o("Não trabalhei ontem.", ["I", "didn't", "work", "yesterday"], [["yesterday", "I", "didn't", "work"]]),
+        o("Vou viajar amanhã.", ["I'm", "going to", "travel", "tomorrow"], [["tomorrow", "I'm", "going to", "travel"]])
       ] },
       { id: "en5", t: "B1: experiência, condição e conselho", sub: "Present perfect, condicionais, modais, phrasal verbs", g: [
         { t: "Present perfect", b: "have ou has + particípio: experiência e ação que começou no passado e continua. for indica duração; since, o início.", ex: [["I have lived here for five years.", "Moro aqui há cinco anos."], ["Have you ever been to London?", "Você já esteve em Londres?"]] },
@@ -89,11 +89,11 @@
         m("Desistir:", ["give up", "get up", "look for", "find out"]),
         m("Procurar:", ["look for", "look at", "give up", "find out"]),
         o("Moro aqui há cinco anos.", ["I", "have", "lived", "here", "for", "five", "years"]),
-        o("Se eu tivesse tempo, viajaria.", ["If", "I", "had", "time", "I", "would", "travel"])
+        o("Se eu tivesse tempo, viajaria.", ["If", "I", "had", "time", "I", "would", "travel"], [["I", "would", "travel", "If", "I", "had", "time"]])
       ] },
       { id: "en6", t: "B2: passiva, relato e relativas", sub: "Passive, reported speech, third conditional, conectores", g: [
         { t: "Voz passiva", b: "be + particípio: is made, was built, has been done.", ex: [["The house was built in 1900.", "A casa foi construída em 1900."]] },
-        { t: "Reported speech e third conditional", b: "Ao relatar, o verbo recua no tempo. Hipótese no passado: if + had + particípio, would have + particípio.", ex: [["He said he was tired.", "Ele disse que estava cansado."], ["If I had studied, I would have passed.", "Se eu tivesse estudado, teria passado."]] },
+        { t: "Reported speech e third conditional", b: "Ao relatar com verbo no passado (said), o verbo costuma recuar no tempo. Hipótese no passado: if + had + particípio, would have + particípio.", ex: [["He said he was tired.", "Ele disse que estava cansado."], ["If I had studied, I would have passed.", "Se eu tivesse estudado, teria passado."]] },
         { t: "Relativas e conectores", b: "who (pessoas), which (coisas), whose (cujo). although (embora), despite (apesar de), however (no entanto), therefore (portanto).", ex: [["the woman whose car was stolen", "a mulher cujo carro foi roubado"], ["Although it was raining, we went out.", "Embora estivesse chovendo, saímos."]] }
       ], q: [
         m("A casa foi construída em 1900: The house （　） built in 1900.", ["was", "is", "has", "were"]),
@@ -107,19 +107,19 @@
         o("Ele disse que estava cansado.", ["He", "said", "he", "was", "tired"])
       ] },
       { id: "en7", t: "C1: ênfase e expressões", sub: "Inversão, frases clivadas, expressões idiomáticas", g: [
-        { t: "Inversão", b: "Depois de never, not only e em condicionais formais, o auxiliar vem antes do sujeito.", ex: [["Never have I seen such a thing.", "Nunca vi tal coisa."], ["Had I known, I would have come.", "Se eu soubesse, teria vindo."]] },
+        { t: "Inversão", b: "Com never ou not only no início da oração, e em condicionais formais sem if, o auxiliar vem antes do sujeito.", ex: [["Never have I seen such a thing.", "Nunca vi tal coisa."], ["Had I known, I would have come.", "Se eu tivesse sabido, teria vindo."]] },
         { t: "Frases clivadas", b: "what … is e it was … who destacam uma parte da frase.", ex: [["What I need is time.", "O que eu preciso é de tempo."], ["It was Ana who called.", "Foi a Ana que ligou."]] },
         { t: "Expressões idiomáticas", b: "a piece of cake: muito fácil. once in a blue moon: muito raramente. under the weather: indisposto. break the ice: quebrar o gelo.", ex: [["The test was a piece of cake.", "A prova foi muito fácil."]] }
       ], q: [
         m("Nunca vi tal coisa: Never （　） I seen such a thing.", ["have", "am", "do", "was"]),
-        m("Se eu soubesse (formal): （　） I known", ["Had", "Have", "If", "Did"]),
+        m("Se eu tivesse sabido (formal): （　） I known", ["Had", "Have", "If", "Did"]),
         m("A piece of cake significa", ["muito fácil", "um pedaço pequeno", "uma sobremesa", "um problema"]),
         m("Once in a blue moon significa", ["muito raramente", "à noite", "uma vez por mês", "com tristeza"]),
         m("Under the weather significa", ["indisposto", "debaixo de chuva", "mal informado", "com frio"]),
         m("O que eu preciso é de tempo: （　） I need is time.", ["What", "That", "Which", "It"]),
         m("Foi a Ana que ligou: It was Ana （　） called.", ["who", "what", "whose", "which"]),
-        o("Nunca vi tal coisa.", ["Never", "have", "I", "seen", "such a thing"]),
-        o("O que eu preciso é de tempo.", ["What", "I", "need", "is", "time"])
+        o("Nunca vi tal coisa (com inversão, formal).", ["Never", "have", "I", "seen", "such a thing"]),
+        o("O que eu preciso é de tempo.", ["What", "I", "need", "is", "time"], [["time", "is", "What", "I", "need"]])
       ] }
     ],
     dialogs: [
@@ -138,8 +138,8 @@
       { id: "en-c2", lv: 0, cat: "lingua", t: "Polidez e falsos amigos", b: "Pedidos diretos soam rudes: usa-se please, could you e would you mind. Falsos amigos para o brasileiro: actually é na verdade, pretend é fingir, push é empurrar, parents são os pais e college é faculdade." },
       { id: "en-c3", lv: 0, cat: "regioes", t: "Britânico, americano e os outros", b: "As diferenças aparecem na grafia (colour e color), no vocabulário (lift e elevator, flat e apartment) e na pronúncia do r. Austrália, Irlanda, Índia, Nigéria e África do Sul têm variedades próprias, todas legítimas." },
       { id: "en-c4", lv: 0, cat: "folclore", t: "Lendas e festas", b: "O rei Arthur e Robin Hood são as lendas inglesas mais conhecidas. O Halloween vem da festa celta de Samhain. Nos Estados Unidos, o Thanksgiving, na quarta quinta-feira de novembro, reúne as famílias; no Reino Unido, em 5 de novembro, a Noite de Guy Fawkes tem fogueiras e fogos." },
-      { id: "en-c5", lv: 0, cat: "religiao", t: "A Reforma inglesa e a Bíblia do rei Jaime", b: "Em 1534, Henrique VIII rompeu com Roma e criou a Igreja Anglicana. A Bíblia do rei Jaime, de 1611, deixou no inglês expressões usadas até hoje, como the salt of the earth." },
-      { id: "en-c6", lv: 0, cat: "historia", t: "De 1066 ao mundo", b: "Os anglo-saxões levaram a língua à Grã-Bretanha a partir do século V. A conquista normanda de 1066 trouxe o francês para a corte e a justiça. Shakespeare escreveu por volta de 1600. O Império Britânico e, depois, a independência dos Estados Unidos, em 1776, espalharam o inglês pelo mundo." }
+      { id: "en-c5", lv: 0, cat: "religiao", t: "A Reforma inglesa e a Bíblia do rei Jaime", b: "Em 1534, Henrique VIII rompeu com Roma e se declarou chefe da Igreja na Inglaterra, origem da Igreja Anglicana. A Bíblia do rei Jaime, de 1611, deixou no inglês expressões usadas até hoje, como the salt of the earth." },
+      { id: "en-c6", lv: 0, cat: "historia", t: "De 1066 ao mundo", b: "Os anglo-saxões levaram a língua à Grã-Bretanha a partir do século V. A conquista normanda de 1066 trouxe o francês para a corte e a justiça. Shakespeare escreveu por volta de 1600. O Império Britânico e a independência dos Estados Unidos, em 1776, espalharam o inglês pelo mundo." }
     ]
   };
 })();

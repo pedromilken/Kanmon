@@ -1,7 +1,7 @@
 /* Kanmon - pacote de vietnamita (austro-asiática). Escada: CEFR A1 a B1 nesta primeira versão.
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.vi = {
     name: "Vietnamita", native: "Tiếng Việt", tts: "vi-VN", goal: "CEFR B1", gate: "cổng", group: "ea", sub: "austro-asiática", latin: true,
     menu: { alfabeto: "Alfabeto e tons", trilha: "Trilha A1 a B1", escrita: "Escrita" },
@@ -19,16 +19,16 @@
       { id: "vi1", t: "Cumprimentos e là", sub: "Saudações, verbo ser com nomes, pronomes de parentesco", g: [
         { t: "Cumprimentos", b: "Xin chào serve a qualquer hora. Para perguntar como vai, usa-se khỏe không?", ex: [["Xin chào! Bạn khỏe không?", "Olá! Você está bem?"], ["Tôi khỏe, cảm ơn.", "Estou bem, obrigado."]] },
         { t: "là liga dois nomes", b: "là faz o papel de ser entre substantivos. Com adjetivo não se usa: Tôi khỏe.", ex: [["Tôi là sinh viên.", "Sou estudante."], ["Đây là sách.", "Isto é um livro."]] },
-        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade). Entre conhecidos, esses mesmos pronomes servem também para dizer eu.", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
+        { t: "Pronomes de parentesco", b: "tôi é eu neutro. Para você, escolhe-se pela idade e pelo sexo: anh (homem um pouco mais velho), chị (mulher um pouco mais velha), em (mais jovem), bạn (amigo, da mesma idade). Entre conhecidos, anh, chị e em servem também para dizer eu.", ex: [["Tôi tên là Ana.", "Eu me chamo Ana."]] }
       ], q: [
         m("Sou estudante: Tôi （　） sinh viên.", ["là", "có", "ở", "không"]),
         m("Eu me chamo Ana: Tôi （　） là Ana.", ["tên", "là", "khỏe", "bạn"]),
         m("Isto é um livro: （　） là sách.", ["Đây", "Tôi", "Bạn", "Gì"]),
         m("Estou bem: Tôi （　）.", ["khỏe", "là khỏe", "có khỏe", "ở khỏe"]),
-        m("Para falar com uma mulher um pouco mais velha, você é", ["chị", "anh", "em", "tôi"]),
-        m("Para falar com alguém mais jovem, você é", ["em", "chị", "anh", "ông"]),
+        m("Para falar com uma mulher um pouco mais velha, você usa", ["chị", "anh", "em", "tôi"]),
+        m("Para falar com alguém mais jovem, você usa", ["em", "chị", "anh", "ông"]),
         o("Sou estudante.", ["Tôi", "là", "sinh viên"]),
-        o("Eu me chamo Ana.", ["Tôi", "tên", "là", "Ana"])
+        o("Eu me chamo Ana.", ["Tôi", "tên", "là", "Ana"], [["tên", "Tôi", "là", "Ana"]])
       ] },
       { id: "vi2", t: "Negação, posse e classificadores", sub: "không, có, của, ordem das palavras, cái, con, quyển", g: [
         { t: "Negação", b: "không vem antes do verbo ou do adjetivo. Com substantivo, usa-se không phải là.", ex: [["Tôi không biết.", "Não sei."], ["Tôi không phải là giáo viên.", "Não sou professor."]] },
@@ -72,11 +72,11 @@
         m("Ontem:", ["hôm qua", "hôm nay", "ngày mai", "bây giờ"]),
         m("A palavra que indica já, no fim da frase:", ["rồi", "chưa", "sẽ", "đang"]),
         o("Ainda não comi.", ["Tôi", "chưa", "ăn"]),
-        o("Amanhã eu irei.", ["Ngày mai", "tôi", "sẽ", "đi"])
+        o("Amanhã eu irei.", ["Ngày mai", "tôi", "sẽ", "đi"], [["tôi", "sẽ", "đi", "Ngày mai"]])
       ] },
       { id: "vi5", t: "B1: poder, dever e condição", sub: "có thể, phải, muốn, nên, nếu … thì", g: [
         { t: "Poder e querer", b: "có thể (poder), muốn (querer).", ex: [["Tôi có thể đến.", "Posso vir."], ["Tôi muốn đi.", "Quero ir."]] },
-        { t: "Dever", b: "phải (ter de), nên (deveria).", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
+        { t: "Dever", b: "phải (ter de), nên (dever, como conselho). Atenção: không phải quer dizer não é; para não precisar, usa-se không cần.", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
         { t: "Condição e conectores", b: "nếu (se) … thì (então); na fala, um dos dois pode cair. vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
       ], q: [
         m("Posso vir: Tôi （　） đến.", ["có thể", "phải", "nếu", "vì"]),

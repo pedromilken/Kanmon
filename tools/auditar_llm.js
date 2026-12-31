@@ -41,6 +41,9 @@ Regras:
 - Variedade regional aceita não é erro; se a forma é regional, diga de onde.
 - Não invente linhas nem identificadores. Copie o id sem alterar.
 - Em perguntas de montar a frase, só aponte outra ordem se ela for natural e neutra, sem ênfase especial, e ainda não estiver entre as aceitas.
+- Algumas perguntas pedem um significado ou um fato: nelas a resposta certa pode estar em português e o enunciado pode ser só uma palavra. Isso não é problema.
+- As peças de montar a frase não trazem pontuação nem ajuste de maiúsculas. Isso não é problema.
+- Nos sinais da escrita, a leitura mostra o som da letra, não o nome dela.
 - Linha correta fica fora da resposta. Nunca inclua uma linha para dizer que ela está correta, que "pode variar regionalmente" ou que "convém verificar" sem dizer o quê e por quê.
 - Em perguntas, o campo texto é a resposta certa e o contexto traz as opções erradas: não aponte a linha por a resposta certa ser diferente das erradas.
 - A correção precisa ser diferente do texto original. Se você não tem outra forma a propor, deixe a correção vazia.

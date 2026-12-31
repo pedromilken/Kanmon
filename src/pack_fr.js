@@ -1,7 +1,7 @@
 /* Kanmon - pacote de francês (indo-europeia, românica). Escada: CEFR A1 a C1 (exames DELF e DALF).
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.fr = {
     name: "Francês", native: "Français", tts: "fr-FR", goal: "CEFR C1 (DALF)", gate: "porte", group: "ie", latin: true,
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
@@ -15,13 +15,13 @@
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["petit-déjeuner", "café da manhã"], ["dîner", "jantar"], ["quartier", "bairro"], ["magasin", "loja"], ["billet", "passagem, bilhete"], ["voyage", "viagem"], ["vacances", "férias"], ["cuisine", "cozinha"], ["gauche", "esquerda"], ["droite", "direita"], ["près", "perto"], ["loin", "longe"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["développement", "desenvolvimento"], ["entreprise", "empresa"], ["salaire", "salário"], ["outil", "ferramenta"], ["conseil", "conselho"], ["réussite", "sucesso"], ["échec", "fracasso"], ["économiser", "economizar"], ["réussir", "conseguir, ter êxito"], ["peut-être", "talvez"], ["encore", "ainda"], ["d'ailleurs", "aliás"]] },
       { id: "voc-B2", t: "Vocabulário B2", word: true, lv: 3, c: [["défi", "desafio"], ["délai", "prazo"], ["domaine", "área, âmbito"], ["durable", "sustentável, duradouro"], ["profiter", "aproveitar"], ["souligner", "destacar"], ["soulever", "levantar (uma questão)"], ["rejeter", "rejeitar"], ["indispensable", "indispensável"], ["néanmoins", "não obstante"], ["à peine", "mal, quase não"], ["souvent", "com frequência"]] },
-      { id: "voc-C1", t: "Vocabulário C1", word: true, lv: 4, c: [["nuance", "nuance"], ["enjeu", "o que está em jogo"], ["essor", "expansão, ascensão"], ["tâche", "tarefa"], ["contourner", "contornar"], ["entraver", "entravar"], ["pressant", "premente"], ["anodin", "banal, inofensivo"], ["jadis", "outrora"], ["à la suite de", "em consequência de"], ["au profit de", "em prol de"], ["par conséquent", "portanto"]] }
+      { id: "voc-C1", t: "Vocabulário C1", word: true, lv: 4, c: [["nuance", "nuance"], ["enjeu", "o que está em jogo"], ["essor", "expansão, ascensão"], ["tâche", "tarefa"], ["contourner", "contornar"], ["entraver", "entravar"], ["pressant", "premente"], ["anodin", "banal, inofensivo"], ["jadis", "outrora"], ["à la suite de", "na sequência de, em consequência de"], ["au profit de", "em prol de"], ["par conséquent", "portanto"]] }
     ],
     units: [
       { id: "fr1", t: "Cumprimentos e être", sub: "Saudações, verbo être, artigos, tu e vous", g: [
-        { t: "Cumprimentos e apresentação", b: "Bonjour vale para o dia todo; Bonsoir, para a noite; Salut é informal.", ex: [["Bonjour ! Comment ça va ?", "Olá! Como vai?"], ["Je m'appelle Ana.", "Eu me chamo Ana."]] },
+        { t: "Cumprimentos e apresentação", b: "Bonjour vale da manhã ao fim da tarde; Bonsoir, para a noite; Salut é informal.", ex: [["Bonjour ! Comment ça va ?", "Olá! Como vai?"], ["Je m'appelle Ana.", "Eu me chamo Ana."]] },
         { t: "Verbo être", b: "je suis, tu es, il ou elle est, nous sommes, vous êtes, ils ou elles sont. O pronome é obrigatório.", ex: [["Je suis étudiant.", "Sou estudante."], ["Nous sommes brésiliens.", "Somos brasileiros."]] },
-        { t: "Artigos, tu e vous", b: "le, la, l' (antes de vogal), les; un, une, des. tu é informal; vous é formal ou plural.", ex: [["le livre, la maison, l'école", "o livro, a casa, a escola"], ["Vous êtes professeur ?", "O senhor é professor?"]] }
+        { t: "Artigos, tu e vous", b: "le, la, l' (antes de vogal ou h mudo), les; un, une, des. tu é informal; vous é formal ou plural.", ex: [["le livre, la maison, l'école", "o livro, a casa, a escola"], ["Vous êtes professeur ?", "O senhor é professor?"]] }
       ], q: [
         m("Eu sou estudante: Je （　） étudiant.", ["suis", "es", "est", "sommes"]),
         m("Nós somos brasileiros: Nous （　） brésiliens.", ["sommes", "sont", "êtes", "suis"]),
@@ -35,7 +35,7 @@
       { id: "fr2", t: "Presente, avoir e negação", sub: "avoir, verbos em -er, ne … pas, aller", g: [
         { t: "Verbo avoir", b: "j'ai, tu as, il a, nous avons, vous avez, ils ont. A idade se diz com avoir.", ex: [["J'ai vingt ans.", "Tenho vinte anos."], ["Ils ont un chien.", "Eles têm um cachorro."]] },
         { t: "Verbos em -er e negação", b: "je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. A negação envolve o verbo: ne … pas.", ex: [["Nous parlons français.", "Falamos francês."], ["Je ne parle pas allemand.", "Não falo alemão."]] },
-        { t: "aller e as contrações com à", b: "je vais, tu vas, il va. à + le = au; à + les = aux.", ex: [["Je vais au cinéma.", "Vou ao cinema."], ["Elle va à la plage.", "Ela vai à praia."]] }
+        { t: "aller e as contrações com à", b: "je vais, tu vas, il ou elle va, nous allons, vous allez, ils ou elles vont. à + le = au; à + les = aux.", ex: [["Je vais au cinéma.", "Vou ao cinema."], ["Elle va à la plage.", "Ela vai à praia."]] }
       ], q: [
         m("Tenho vinte anos: J'（　） vingt ans.", ["ai", "suis", "as", "a"]),
         m("Nós falamos francês: Nous （　） français.", ["parlons", "parlez", "parlent", "parle"]),
@@ -48,7 +48,7 @@
       ] },
       { id: "fr3", t: "Perguntas, gostos e partitivos", sub: "est-ce que, aimer, du e de la, possessivos", g: [
         { t: "Perguntas", b: "est-ce que abre a pergunta de sim ou não. où (onde), quand (quando), comment (como), pourquoi (por que), combien (quanto).", ex: [["Est-ce que tu parles français ?", "Você fala francês?"], ["Où habites-tu ?", "Onde você mora?"]] },
-        { t: "Gostar e o partitivo", b: "aimer pede artigo definido. Quantidade indefinida pede du, de la, de l', des; na negação, tudo vira de.", ex: [["J'aime le café.", "Gosto de café."], ["Je bois de l'eau. Je ne bois pas de café.", "Bebo água. Não bebo café."]] },
+        { t: "Gostar e o partitivo", b: "aimer pede artigo definido. Quantidade indefinida pede du, de la, de l', des; na negação, o partitivo normalmente vira de (je ne bois pas de café), mas continua du, de la, de l' depois de être (ce n'est pas du café).", ex: [["J'aime le café.", "Gosto de café."], ["Je bois de l'eau. Je ne bois pas de café.", "Bebo água. Não bebo café."]] },
         { t: "Possessivos", b: "mon, ma, mes; ton, ta, tes; son, sa, ses. Antes de feminino que começa por vogal usa-se mon, ton, son.", ex: [["ma sœur, mon ami, mon amie", "minha irmã, meu amigo, minha amiga"]] }
       ], q: [
         m("Onde você mora? （　） habites-tu ?", ["Où", "Quand", "Comment", "Combien"]),
@@ -61,7 +61,7 @@
         o("Gosto de café.", ["J'aime", "le", "café"])
       ] },
       { id: "fr4", t: "A2: passado e futuro próximo", sub: "Passé composé, imparfait e futur proche", g: [
-        { t: "Passé composé", b: "avoir + particípio: j'ai mangé. Verbos de movimento e reflexivos usam être, e o particípio concorda: elle est allée.", ex: [["Hier, j'ai mangé une pizza.", "Ontem comi uma pizza."], ["Elle est allée à Paris.", "Ela foi a Paris."]] },
+        { t: "Passé composé", b: "avoir + particípio: j'ai mangé. Os verbos de movimento do grupo aller, venir, arriver, partir, entrer, sortir, etc. e os reflexivos usam être, e o particípio concorda: elle est allée. Outros verbos de movimento, como courir, voyager e nager, usam avoir.", ex: [["Hier, j'ai mangé une pizza.", "Ontem comi uma pizza."], ["Elle est allée à Paris.", "Ela foi a Paris."]] },
         { t: "Imparfait", b: "Descrição e hábito no passado: je parlais, j'étais, j'avais.", ex: [["Quand j'étais petit, je jouais dans la rue.", "Quando eu era pequeno, brincava na rua."]] },
         { t: "Futur proche", b: "aller + infinitivo.", ex: [["Je vais partir demain.", "Vou partir amanhã."]] }
       ], q: [
@@ -71,8 +71,8 @@
         m("Vou partir amanhã: Je （　） partir demain.", ["vais", "suis", "ai", "irai"]),
         m("Fizemos os deveres: Nous avons （　） les devoirs.", ["fait", "faire", "faisons", "fais"]),
         m("Eles chegaram: Ils （　） arrivés.", ["sont", "ont", "est", "avons"]),
-        o("Ontem comi uma pizza.", ["Hier", "j'ai", "mangé", "une pizza"]),
-        o("Vou partir amanhã.", ["Je", "vais", "partir", "demain"])
+        o("Ontem comi uma pizza.", ["Hier", "j'ai", "mangé", "une pizza"], [["j'ai", "mangé", "une pizza", "Hier"]]),
+        o("Vou partir amanhã.", ["Je", "vais", "partir", "demain"], [["demain", "Je", "vais", "partir"]])
       ] },
       { id: "fr5", t: "B1: futuro, hipótese e subjuntivo", sub: "Futur simple, conditionnel, y e en, subjonctif", g: [
         { t: "Futur simple e conditionnel", b: "je parlerai, j'irai, je serai. Condicional: je voudrais, j'aimerais. Hipótese: si + imparfait + conditionnel.", ex: [["Demain, j'irai à Lyon.", "Amanhã irei a Lyon."], ["Si j'avais le temps, je voyagerais.", "Se eu tivesse tempo, viajaria."]] },
@@ -100,7 +100,7 @@
         m("Embora esteja cansado: （　） il soit fatigué", ["Bien qu'", "Parce qu'", "Puisqu'", "Dès qu'"]),
         m("Aprendo trabalhando: J'apprends （　）.", ["en travaillant", "à travailler", "travaillé", "pour travaille"]),
         m("No entanto:", ["cependant", "donc", "parce que", "puisque"]),
-        o("Se eu soubesse, teria vindo.", ["Si", "j'avais", "su", "je serais venu"]),
+        o("Se eu soubesse, teria vindo.", ["Si", "j'avais", "su", "je serais venu"], [["je serais venu", "Si", "j'avais", "su"]]),
         o("É o livro de que te falei.", ["C'est", "le livre", "dont", "je t'ai parlé"])
       ] },
       { id: "fr7", t: "C1: registros e expressões", sub: "Passé simple, ne expletivo, expressões idiomáticas, fala informal", g: [
@@ -134,8 +134,8 @@
       { id: "fr-c1", lv: 0, cat: "lingua", t: "A francofonia", b: "O francês é língua oficial em cerca de trinta países, na Europa, na África, na América e na Oceania. A maior parte dos seus falantes vive hoje na África. A Organização Internacional da Francofonia reúne os Estados que o têm como língua de uso ou de ensino." },
       { id: "fr-c2", lv: 0, cat: "lingua", t: "Tu, vous e falsos amigos", b: "Passar de vous a tu é uma decisão social, que costuma partir da pessoa mais velha. Alguns falsos amigos para o brasileiro: attendre é esperar, entendre é ouvir, quitter é deixar, monnaie é troco e sale é sujo." },
       { id: "fr-c3", lv: 0, cat: "regioes", t: "Francês da Bélgica, da Suíça e do Québec", b: "Na Bélgica e na Suíça, setenta e noventa são septante e nonante; na França, soixante-dix e quatre-vingt-dix. No Québec, o francês conserva pronúncias e palavras próprias e evita anglicismos comuns na França. Dentro da França sobrevivem línguas regionais, como o bretão, o occitano, o alsaciano e o corso." },
-      { id: "fr-c4", lv: 0, cat: "folclore", t: "Fábulas e festas", b: "As fábulas de La Fontaine, do século XVII, são aprendidas de cor na escola. No dia 6 de janeiro come-se a galette des rois, com uma prenda escondida. Em 21 de junho, a Fête de la musique leva músicos às ruas, e em 1º de abril as crianças colam peixes de papel nas costas dos outros: é o poisson d'avril." },
-      { id: "fr-c5", lv: 0, cat: "religiao", t: "Laicidade", b: "A lei de 1905 separou as Igrejas do Estado na França, e a laïcité tornou-se princípio da República: o Estado não reconhece nem financia cultos. A tradição católica segue visível no calendário de feriados e nas catedrais góticas, como as de Chartres e de Reims." },
+      { id: "fr-c4", lv: 0, cat: "folclore", t: "Fábulas e festas", b: "As fábulas de La Fontaine, do século XVII, são aprendidas de cor na escola. No dia 6 de janeiro come-se a galette des rois, com uma fève escondida, a figurinha que dá a coroa a quem a encontra. Em 21 de junho, a Fête de la musique leva músicos às ruas, e em 1º de abril as crianças colam peixes de papel nas costas dos outros: é o poisson d'avril." },
+      { id: "fr-c5", lv: 0, cat: "religiao", t: "Laicidade", b: "A lei de 1905 separou as Igrejas do Estado na França, e a laïcité tornou-se princípio da República: o Estado não reconhece nem financia cultos, com exceções como a Alsácia-Mosela. A tradição católica segue visível no calendário de feriados e nas catedrais góticas, como as de Chartres e de Reims." },
       { id: "fr-c6", lv: 0, cat: "historia", t: "A língua e o Estado", b: "Em 1539, a Ordenança de Villers-Cotterêts impôs o francês, em lugar do latim, nos atos da justiça e da administração. A Academia Francesa foi fundada em 1635 para fixar a língua. A Revolução de 1789 fez do francês a língua da nação, e a expansão colonial dos séculos XIX e XX levou-o à África e à Ásia." }
     ]
   };

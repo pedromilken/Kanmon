@@ -1,7 +1,7 @@
 /* Kanmon - pacote de urdu (indo-europeia, indo-árica). Escrita da direita para a esquerda. Escada: CEFR A1 a B1 nesta primeira versão.
    A gramática básica é a mesma do hindi. Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.ur = {
     name: "Urdu", native: "اردو", tts: "ur-PK", goal: "CEFR B1", gate: "دروازہ", group: "ie", sub: "indo-árica", rtl: true, re: "[\\u0600-\\u06FF]",
     menu: { alfabeto: "Alfabeto urdu", trilha: "Trilha A1 a B1", escrita: "Escrita: alfabeto urdu" },
@@ -19,7 +19,7 @@
         { t: "Três níveis de você", b: "تو: íntimo. تم: informal. آپ: respeitoso, com o verbo no plural.", ex: [["آپ ڈاکٹر ہیں۔", "O senhor é médico.", "Ap daktar hain."]] }
       ], q: [
         m("Eu sou estudante: میں طالب علم （　）۔", ["ہوں", "ہے", "ہیں", "ہو"]),
-        m("Ele é professor: وہ استاد （　）۔", ["ہے", "ہوں", "ہو", "ہیں"]),
+        m("Ele é professor: وہ استاد （　）۔", ["ہے", "ہوں", "ہو", "کا"]),
         m("O senhor é médico: آپ ڈاکٹر （　）۔", ["ہیں", "ہے", "ہوں", "ہو"]),
         m("Meu nome é Ana: （　） نام انا ہے۔", ["میرا", "میں", "مجھے", "میری"]),
         m("Tratamento respeitoso:", ["آپ", "تم", "تو", "وہ"]),
@@ -45,7 +45,7 @@
       { id: "ur3", t: "Presente habitual e perguntas", sub: "تا e تی, نہیں, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + تا (homem), تی (mulher) ou تے (plural e respeito), mais ہونا.", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
         { t: "Perguntas e negação", b: "کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo, e o auxiliar costuma cair: میں نہیں سمجھتا.", ex: [["آپ کہاں رہتے ہیں؟", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["میں نہیں سمجھتا۔", "Não entendo.", "Main nahin samajhta."]] },
-        { t: "Gostar", b: "Quem gosta vai na forma مجھے.", ex: [["مجھے چائے پسند ہے۔", "Gosto de chá.", "Mujhe chae pasand hai."]] }
+        { t: "Gostar", b: "Quem gosta vai na forma com کو: مجھے (eu), تجھے (tu), اسے (ele, ela), آپ کو (o senhor).", ex: [["مجھے چائے پسند ہے۔", "Gosto de chá.", "Mujhe chae pasand hai."]] }
       ], q: [
         m("Falo urdu (homem): میں اردو （　） ہوں۔", ["بولتا", "بولتی", "بولتے", "بولنا"]),
         m("Falo urdu (mulher): میں اردو （　） ہوں۔", ["بولتی", "بولتا", "بولتے", "بولو"]),
@@ -68,10 +68,10 @@
         m("Irei (homem): میں （　）۔", ["جاؤں گا", "جاؤں گی", "جائے گا", "جائیں گے"]),
         m("Ela irá: وہ （　）۔", ["جائے گی", "جائے گا", "جاؤں گی", "جائیں گے"]),
         o("Li o livro.", ["میں نے", "کتاب", "پڑھی"]),
-        o("Irei amanhã.", ["میں", "کل", "جاؤں گا"])
+        o("Irei amanhã.", ["میں", "کل", "جاؤں گا"], [["کل", "میں", "جاؤں گا"]])
       ] },
       { id: "ur5", t: "B1: poder, dever e condição", sub: "سکنا، چاہیے، پڑنا، اگر … تو", g: [
-        { t: "Poder", b: "Radical + سکنا.", ex: [["میں آ سکتا ہوں۔", "Posso vir.", "Main a sakta hun."]] },
+        { t: "Poder", b: "Radical + سکتا، سکتی ou سکتے (formas de سکنا), mais ہونا (ہوں، ہے، ہیں).", ex: [["میں آ سکتا ہوں۔", "Posso vir.", "Main a sakta hun."]] },
         { t: "Dever e precisar", b: "چاہیے com infinitivo: deveria; com substantivo: precisar de. پڑنا: ser obrigado a.", ex: [["مجھے جانا چاہیے۔", "Eu deveria ir.", "Mujhe jana chahie."], ["مجھے جانا پڑے گا۔", "Terei de ir.", "Mujhe jana parega."]] },
         { t: "Condição", b: "اگر abre a condição e تو abre a consequência.", ex: [["اگر بارش ہوئی تو میں نہیں جاؤں گا۔", "Se chover, não irei.", "Agar barish hui to main nahin jaunga."]] }
       ], q: [

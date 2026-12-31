@@ -1,14 +1,14 @@
 /* Kanmon - pacote de espanhol (indo-europeia, românica). Escada: CEFR A1 a C1 (exames DELE e SIELE).
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.es = {
     name: "Espanhol", native: "Español", tts: "es-ES", goal: "CEFR C1 (DELE)", gate: "puerta", group: "ie", latin: true,
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O espanhol usa o alfabeto latino e se lê quase como se escreve, então você já decifra boa parte. A alfabetização aqui cobre os sons que diferem do português: j, ll, ñ, z, h e rr, e as vogais, que são sempre fechadas.",
     alpha: [
-      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "rr forte de carro", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
-      ["son2", "Combinações e vogais", "Não há vogais abertas nem nasais: e e o são sempre fechados.", [["ch", "tch", "chico: menino", "chico"], ["rr", "r vibrante forte", "perro: cachorro", "perro"], ["ge, gi", "g com som de j", "gente: gente", "gente"], ["gue, gui", "g duro, com u mudo", "guitarra: violão", "guitarra"], ["qu", "k, com u mudo", "queso: queijo", "queso"], ["e, o", "sempre fechados", "café: café", "café"]]]
+      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "aspirado, como o rr de carro no Rio de Janeiro; na Espanha, mais raspado", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região; na Argentina e no Uruguai, como j ou ch de chá", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
+      ["son2", "Combinações e vogais", "Não há vogais abertas nem nasais: e e o são sempre fechados.", [["ch", "tch", "chico: menino", "chico"], ["rr", "r vibrante forte", "perro: cachorro", "perro"], ["ge, gi", "g com som de j", "gente: gente", "gente"], ["gue, gui", "g duro, com u mudo", "guitarra: violão", "guitarra"], ["qu", "k, com u mudo", "queso: queijo", "queso"], ["e, o", "sempre fechados, nunca como em pé e pó", "café: café", "café"]]]
     ],
     decks: [
       { id: "voc", t: "Primeiras palavras", word: true, c: [["hola", "olá"], ["gracias", "obrigado"], ["sí", "sim"], ["no", "não"], ["casa", "casa"], ["agua", "água"], ["comida", "comida"], ["amigo", "amigo"], ["trabajo", "trabalho"], ["escuela", "escola"], ["hoy", "hoje"], ["mañana", "amanhã; manhã"], ["ayer", "ontem"], ["calle", "rua"], ["dinero", "dinheiro"], ["tiempo", "tempo"], ["niño", "criança, menino"], ["mujer", "mulher"], ["hombre", "homem"], ["ciudad", "cidade"], ["libro", "livro"], ["coche", "carro"], ["pero", "mas"], ["también", "também"]] },
@@ -34,8 +34,8 @@
       ] },
       { id: "es2", t: "Presente e estar", sub: "estar, presente regular, hay, tener e ir", g: [
         { t: "Verbo estar e hay", b: "estoy, estás, está, estamos, estáis, están. hay indica existência: há.", ex: [["Estoy en casa.", "Estou em casa."], ["Hay un libro en la mesa.", "Há um livro na mesa."]] },
-        { t: "Presente regular", b: "-ar: hablo, hablas, habla, hablamos. -er: como, comes, come, comemos. -ir: vivo, vives, vive, vivimos.", ex: [["Hablo español.", "Falo espanhol."], ["Vivimos en Madrid.", "Moramos em Madri."]] },
-        { t: "tener e ir", b: "tengo, tienes, tiene; voy, vas, va. A idade se diz com tener.", ex: [["Tengo veinte años.", "Tenho vinte anos."], ["Voy a la escuela.", "Vou à escola."]] }
+        { t: "Presente regular", b: "-ar: hablo, hablas, habla, hablamos, habláis, hablan. -er: como, comes, come, comemos, coméis, comen. -ir: vivo, vives, vive, vivimos, vivís, viven.", ex: [["Hablo español.", "Falo espanhol."], ["Vivimos en Madrid.", "Moramos em Madri."]] },
+        { t: "tener e ir", b: "tengo, tienes, tiene, tenemos, tenéis, tienen; voy, vas, va, vamos, vais, van. A idade se diz com tener.", ex: [["Tengo veinte años.", "Tenho vinte anos."], ["Voy a la escuela.", "Vou à escola."]] }
       ], q: [
         m("Estou em casa: （　） en casa.", ["Estoy", "Soy", "Está", "Hay"]),
         m("Eu falo espanhol: Yo （　） español.", ["hablo", "habla", "hablas", "hablamos"]),
@@ -48,7 +48,7 @@
       ] },
       { id: "es3", t: "Gostos, perguntas e falsos amigos", sub: "gustar, interrogativos, muy e mucho, falsos amigos", g: [
         { t: "gustar", b: "O verbo concorda com a coisa de que se gosta: me gusta (singular), me gustan (plural).", ex: [["Me gusta la música.", "Gosto de música."], ["Me gustan los libros.", "Gosto dos livros."]] },
-        { t: "Interrogativos e muy, mucho", b: "qué, quién, dónde, cuándo, cómo, cuánto. muy vem antes de adjetivo e advérbio; mucho acompanha verbo e substantivo.", ex: [["¿Dónde vives?", "Onde você mora?"], ["Es muy bonito. Trabajo mucho.", "É muito bonito. Trabalho muito."]] },
+        { t: "Interrogativos e muy, mucho", b: "qué, quién, dónde, cuándo, cómo, cuánto. muy vem antes de adjetivo e advérbio; mucho acompanha verbo e, antes de substantivo, concorda com ele (muchos libros, mucha gente).", ex: [["¿Dónde vives?", "Onde você mora?"], ["Es muy bonito. Trabajo mucho.", "É muito bonito. Trabalho muito."]] },
         { t: "Falsos amigos", b: "apellido: sobrenome. embarazada: grávida. exquisito: delicioso. oficina: escritório. vaso: copo. largo: comprido. rato: momento.", ex: [["Un vaso de agua, por favor.", "Um copo de água, por favor."], ["¿Cuál es tu apellido?", "Qual é o seu sobrenome?"]] }
       ], q: [
         m("Gosto de música: Me （　） la música.", ["gusta", "gusto", "gustan", "gustas"]),
@@ -59,7 +59,7 @@
         m("Muito bonito: （　） bonito", ["muy", "mucho", "mucha", "más"]),
         m("Trabalho muito: Trabajo （　）.", ["mucho", "muy", "muchos", "más"]),
         o("Gosto de música.", ["Me", "gusta", "la", "música"]),
-        o("Um copo de água, por favor.", ["Un", "vaso", "de", "agua", "por favor"])
+        o("Um copo de água, por favor.", ["Un", "vaso", "de", "agua", "por favor"], [["por favor", "Un", "vaso", "de", "agua"]])
       ] },
       { id: "es4", t: "A2: passado e planos", sub: "Indefinido, perfecto, imperfecto e ir a", g: [
         { t: "Pretérito indefinido", b: "Ação concluída: hablé, comí, viví. Irregulares: fui, tuve, hice, estuve.", ex: [["Ayer comí paella.", "Ontem comi paella."], ["Fui al cine.", "Fui ao cinema."]] },
@@ -72,13 +72,13 @@
         m("Fiz os deveres: （　） los deberes.", ["Hice", "Hací", "Hizo", "Hago"]),
         m("Vou viajar amanhã: （　） a viajar mañana.", ["Voy", "Fui", "Iba", "Ir"]),
         m("Estive em casa: （　） en casa.", ["Estuve", "Estaré", "Estoy", "Estar"]),
-        o("Ontem fui ao cinema.", ["Ayer", "fui", "al", "cine"]),
+        o("Ontem fui ao cinema.", ["Ayer", "fui", "al", "cine"], [["fui", "al", "cine", "Ayer"]]),
         o("Vou estudar espanhol.", ["Voy", "a", "estudiar", "español"])
       ] },
       { id: "es5", t: "B1: desejo, ordem e futuro", sub: "Subjuntivo presente, imperativo, futuro e condicional, pronomes", g: [
         { t: "Subjuntivo presente", b: "hable, coma, viva. Vem depois de querer que, esperar que e ojalá.", ex: [["Quiero que vengas mañana.", "Quero que você venha amanhã."], ["Ojalá llueva.", "Tomara que chova."]] },
         { t: "Imperativo", b: "Afirmativo: habla, come. Negativo, com as formas do subjuntivo: no hables, no comas.", ex: [["No hables tan alto.", "Não fale tão alto."]] },
-        { t: "Futuro, condicional e pronomes", b: "hablaré, hablaría. Pronomes de objeto: lo, la, le; le vira se antes de lo e la.", ex: [["Mañana hablaré con él.", "Amanhã falarei com ele."], ["Se lo doy.", "Eu o dou a ele."]] }
+        { t: "Futuro, condicional e pronomes", b: "hablaré, hablaría. Pronomes de objeto: lo, la, le; le e les viram se antes de lo, la, los e las.", ex: [["Mañana hablaré con él.", "Amanhã falarei com ele."], ["Se lo doy.", "Eu o dou a ele."]] }
       ], q: [
         m("Quero que você venha: Quiero que （　）.", ["vengas", "vienes", "vendrás", "venir"]),
         m("Tomara que chova: Ojalá （　）.", ["llueva", "llueve", "lloverá", "llover"]),
@@ -91,7 +91,7 @@
       ] },
       { id: "es6", t: "B2: hipótese e relato", sub: "Condicionais, discurso indireto e conectores", g: [
         { t: "Hipótese no presente e no passado", b: "Si + imperfeito do subjuntivo + condicional. Si + hubiera + particípio + habría + particípio.", ex: [["Si tuviera tiempo, viajaría.", "Se eu tivesse tempo, viajaria."], ["Si hubiera estudiado, habría aprobado.", "Se eu tivesse estudado, teria passado."]] },
-        { t: "Discurso indireto", b: "O verbo recua no tempo: vendrá passa a vendría.", ex: [["Dijo que vendría mañana.", "Ele disse que viria amanhã."]] },
+        { t: "Discurso indireto", b: "Quando o relato é feito no passado (dijo que), o verbo recua no tempo: vendrá passa a vendría.", ex: [["Dijo que vendría mañana.", "Ele disse que viria amanhã."]] },
         { t: "Conectores", b: "aunque (embora), sin embargo (no entanto), a pesar de (apesar de), por lo tanto (portanto).", ex: [["Aunque llueva, voy a salir.", "Mesmo que chova, vou sair."]] }
       ], q: [
         m("Se eu tivesse tempo, viajaria: Si （　） tiempo, viajaría.", ["tuviera", "tengo", "tendría", "tuve"]),
@@ -100,12 +100,12 @@
         m("Ele disse que viria: Dijo que （　）.", ["vendría", "vendrá", "viene", "venga"]),
         m("Mesmo que chova, vou sair: （　） llueva, voy a salir.", ["Aunque", "Sin embargo", "Por lo tanto", "A pesar"]),
         m("No entanto:", ["sin embargo", "por lo tanto", "aunque", "mientras"]),
-        o("Se eu tivesse tempo, viajaria.", ["Si", "tuviera", "tiempo", "viajaría"]),
-        o("Ele disse que viria amanhã.", ["Dijo", "que", "vendría", "mañana"])
+        o("Se eu tivesse tempo, viajaria.", ["Si", "tuviera", "tiempo", "viajaría"], [["viajaría", "Si", "tuviera", "tiempo"]]),
+        o("Ele disse que viria amanhã.", ["Dijo", "que", "vendría", "mañana"], [["Dijo", "que", "mañana", "vendría"]])
       ] },
       { id: "es7", t: "C1: perífrases e expressões", sub: "Perífrases verbais, se impessoal, expressões idiomáticas e voseo", g: [
         { t: "Perífrases", b: "llevar + gerúndio: fazer algo há certo tempo. dejar de: parar de. volver a: fazer de novo. acabar de: ter acabado de.", ex: [["Llevo tres años estudiando español.", "Estudo espanhol há três anos."], ["Dejé de fumar.", "Parei de fumar."]] },
-        { t: "se impessoal e passiva reflexa", b: "O verbo concorda com o que vem depois.", ex: [["Se venden casas.", "Vendem-se casas."], ["Se dice que lloverá.", "Dizem que vai chover."]] },
+        { t: "se impessoal e passiva reflexa", b: "Na passiva reflexa, o verbo concorda com o substantivo que vem depois: se venden casas, se vende una casa. Com o se impessoal, o verbo fica sempre na 3ª pessoa do singular: se dice que lloverá, se vive bien, se recibió a los invitados.", ex: [["Se venden casas.", "Vendem-se casas."], ["Se dice que lloverá.", "Dizem que vai chover."]] },
         { t: "Expressões e variação", b: "tomar el pelo: zombar de alguém. costar un ojo de la cara: custar muito caro. no tener pelos en la lengua: falar sem rodeios. No Rio da Prata usa-se vos: vos tenés.", ex: [["Me estás tomando el pelo.", "Você está zombando de mim."]] }
       ], q: [
         m("Estudo espanhol há três anos: （　） tres años estudiando español.", ["Llevo", "Hago", "Tengo", "Dejo"]),

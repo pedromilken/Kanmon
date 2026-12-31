@@ -69,7 +69,7 @@
 "te4.q3","A2","A2: passado, futuro e ação em curso","completar","చదివాను","","Li: నేను （　）.","erradas: చదువుతున్నాను | వెళ్ళాను | వెళ్తాను","","","","","","","",""
 "te4.q4","A2","A2: passado, futuro e ação em curso","completar","చదువుతున్నాను","","Estou lendo: నేను （　）.","erradas: చదివాను | వెళ్ళాను | వెళ్ళలేదు","","","","","","","",""
 "te4.q5","A2","A2: passado, futuro e ação em curso","completar","నిన్న","","Ontem:","erradas: రేపు | ఈరోజు | ఇంకా","","","","","","","",""
-"te4.q6","A2","A2: passado, futuro e ação em curso","montar a frase","నేను రేపు వెళ్తాను","","Irei amanhã.","há outra ordem aceitável?","","","","","","","",""
+"te4.q6","A2","A2: passado, futuro e ação em curso","montar a frase","నేను రేపు వెళ్తాను","","Irei amanhã.","há outra ordem aceitável? · já aceitas também: రేపు నేను వెళ్తాను","","","","","","","",""
 "te4.q7","A2","A2: passado, futuro e ação em curso","montar a frase","నేను వెళ్ళలేదు","","Não fui.","há outra ordem aceitável?","","","","","","","",""
 "te4.g0.ex0","A2","A2: passado, futuro e ação em curso","exemplo","నేను నిన్న బడికి వెళ్ళాను.","Neenu ninna baḍiki veḷḷaanu.","Ontem fui à escola.","Passado","","","","","","","",""
 "te4.g0","A2","A2: passado, futuro e ação em curso","explicação","Passado","","నేను వెళ్ళాను (fui), నేను చదివాను (li).","","","","","","","","",""

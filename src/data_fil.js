@@ -26,7 +26,7 @@ DATA.fil = {
     { id: "fil2", t: "A frase básica", sub: "Predicado primeiro; ang, ng, sa; si, ni, kay; ligadura", g: [
       { t: "O predicado vem primeiro", b: "A ordem normal é predicado e depois tópico: bonita a casa. Não há verbo ser. Na escrita formal, ay inverte a ordem.", ex: [["Maganda ang bahay.", "A casa é bonita."], ["Ang bahay ay maganda.", "A casa é bonita (formal)."]] },
       { t: "Três marcadores", b: "ang marca o tópico, aquilo de que se fala. ng (lê-se nang) marca posse, objeto fora de foco ou agente. sa marca lugar, direção e destinatário. Com nomes de pessoa, usam-se si, ni e kay.", ex: [["Guro si Maria.", "Maria é professora."], ["aklat ni Pedro", "livro de Pedro"], ["Pupunta ako sa paaralan.", "Vou à escola."]] },
-      { t: "A ligadura", b: "Entre o adjetivo e o substantivo entra uma ligadura: -ng depois de vogal, na depois de consoante.", ex: [["magandang bahay", "casa bonita"], ["mabait na bata", "criança bondosa"]] },
+      { t: "A ligadura", b: "Entre o adjetivo e o substantivo entra uma ligadura: -ng depois de vogal (magandang bahay); depois de n, a ligadura é -g (bayang magiliw, de bayan 'pátria'); depois das demais consoantes, na (mabait na bata).", ex: [["magandang bahay", "casa bonita"], ["mabait na bata", "criança bondosa"]] },
       { t: "Negar, perguntar, ter", b: "hindi nega predicados. ba marca pergunta de sim ou não. may e mayroon indicam ter ou haver; wala indica não ter.", ex: [["Hindi ako guro.", "Não sou professor."], ["Estudyante ka ba?", "Você é estudante?"], ["Wala akong pera.", "Não tenho dinheiro."]] }
     ], q: [
       { k: "m", q: "A casa é bonita: Maganda （　） bahay.", o: ["ang", "ng", "sa", "si"], e: "" },
@@ -66,13 +66,13 @@ DATA.fil = {
       { k: "m", q: "Ele vai sair:", o: ["Aalis siya", "Umalis siya", "Umaalis siya", "Alis siya"], e: "" },
       { k: "m", q: "Maria comprou um livro: Bumili （　） Maria ng aklat.", o: ["si", "ni", "kay", "ang"], e: "O agente em foco leva si." },
       { k: "o", q: "Estou comendo arroz.", w: ["Kumakain", "ako", "ng", "kanin"] },
-      { k: "o", q: "Maria vai comprar peixe.", w: ["Bibili", "si Maria", "ng", "isda"] }
+      { k: "o", q: "Maria vai comprar peixe.", w: ["Bibili", "si Maria", "ng", "isda"], a: [["Bibili", "ng", "isda", "si Maria"]] }
     ] },
     { id: "fil5", t: "A2", sub: "Verbos em mag-, foco no objeto, querer e ter, números", g: [
       { t: "Verbos em mag-", b: "Concluído: nag-. Em curso: nag- mais repetição. Por começar: mag- mais repetição.", ex: [["mag-aral: nag-aral, nag-aaral, mag-aaral", "estudar: estudou, está estudando, vai estudar"]] },
       { t: "Foco no objeto: -in", b: "Quando o objeto é específico, ele vira o tópico e leva ang; o agente passa para a série ng. Concluído: infixo -in-. Em curso: -in- mais repetição. Por começar: repetição mais -in.", ex: [["Kinain ko ang mangga.", "Comi a manga."], ["Kakainin ko ang mangga.", "Vou comer a manga."]] },
       { t: "i- e -an", b: "i- põe em foco a coisa transferida; -an põe em foco o lugar ou quem recebe.", ex: [["Ibinigay ko ang aklat.", "Dei o livro."], ["Binigyan ko siya ng aklat.", "Dei um livro a ele."]] },
-      { t: "Querer, precisar, ter", b: "gusto (querer), ayaw (não querer) e kailangan (precisar) pedem o agente na série ng. mayroon e wala levam ligadura quando vêm antes do pronome.", ex: [["Gusto ko ng kape.", "Quero café."], ["Mayroon akong kotse.", "Tenho um carro."]] },
+      { t: "Querer, precisar, ter", b: "gusto (querer), ayaw (não querer) e kailangan (precisar) pedem o agente na série ng. Em mayroon e wala, o pronome que vem logo depois recebe a ligadura -ng antes do substantivo: mayroon akong kotse, wala akong pera.", ex: [["Gusto ko ng kape.", "Quero café."], ["Mayroon akong kotse.", "Tenho um carro."]] },
       { t: "Dois sistemas de números", b: "Os números nativos (isa, dalawa, tatlo) contam coisas. Os de origem espanhola (uno, dos, tres) dizem horas, datas e, muitas vezes, preços.", ex: [["alas dos", "duas horas (no relógio)"], ["dalawang oras", "duas horas (de duração)"]] }
     ], q: [
       { k: "m", q: "Estudei (mag-aral):", o: ["nag-aral", "mag-aaral", "nag-aaral", "aralin"], e: "" },
@@ -85,9 +85,9 @@ DATA.fil = {
       { k: "o", q: "Estou estudando tagalo.", w: ["Nag-aaral", "ako", "ng", "Tagalog"] }
     ] },
     { id: "fil6", t: "B1", sub: "Verbos em ma-, causativo, partículas de atitude, comparação", g: [
-      { t: "ma-, maka- e naka-", b: "Indicam estado, capacidade ou ação sem intenção.", ex: [["Natulog ako.", "Dormi."], ["Nakalimutan ko.", "Esqueci (sem querer)."], ["Nakakita ako ng ibon.", "Consegui ver um pássaro."]] },
+      { t: "ma-, maka- e naka-", b: "ma-, maka- e naka-: ma- forma verbos de estado ou de ação involuntária (mawala, masira) e também verbos de ação como matulog; maka-/naka- indicam capacidade, oportunidade ou ação acidental (nakakita, nakalimutan).", ex: [["Natulog ako.", "Dormi."], ["Nakalimutan ko.", "Esqueci (sem querer)."], ["Nakakita ako ng ibon.", "Consegui ver um pássaro."]] },
       { t: "Causativo", b: "magpa- e ipa- indicam mandar ou deixar fazer.", ex: [["Magpapagupit ako.", "Vou cortar o cabelo (mandar cortar)."]] },
-      { t: "Partículas de atitude", b: "Vêm logo depois da primeira palavra da frase, em ordem fixa: na (já), pa (ainda), nga (de fato), daw ou raw (dizem que), pala (ah, então), lang (só), din ou rin (também), naman (por sua vez), kasi (é que).", ex: [["Uulan daw.", "Dizem que vai chover."], ["Hindi pa ako kumakain.", "Ainda não comi."]] },
+      { t: "Partículas de atitude", b: "Vêm depois da primeira palavra do predicado, em ordem fixa; em frases com ay, contam a partir do predicado, não do começo da frase. daw e din viram raw e rin depois de vogal.", ex: [["Uulan daw.", "Dizem que vai chover."], ["Hindi pa ako kumakain.", "Ainda não comi."]] },
       { t: "Comparação", b: "mas … kaysa sa: mais que. pinaka-: o mais. kasing-: tão quanto.", ex: [["Mas matangkad siya kaysa sa akin.", "Ele é mais alto que eu."], ["pinakamaganda", "a mais bonita"]] },
       { t: "Conectores", b: "dahil (porque), kaya (por isso), pero e ngunit (mas), kung (se), kapag (quando, sempre que), habang (enquanto).", ex: [["Hindi ako pumunta dahil umulan.", "Não fui porque choveu."]] }
     ], q: [
@@ -106,7 +106,7 @@ DATA.fil = {
       { t: "Acabar de", b: "ka- mais a primeira sílaba repetida indica ação recém-concluída; o agente vai para a série ng e costuma vir lang.", ex: [["Kakakain ko lang.", "Acabei de comer."], ["Kararating ko lang.", "Acabei de chegar."]] },
       { t: "Intensidade", b: "napaka- mais a raiz: muito. A raiz repetida depois de ang exprime admiração.", ex: [["Napakaganda ng dagat.", "O mar é muito bonito."], ["Ang ganda-ganda!", "Que lindo!"]] },
       { t: "Condição, concessão, desejo", b: "kung (se), kahit (mesmo que), bagaman (embora, formal), sana (tomara), baka (talvez).", ex: [["Kahit umulan, pupunta ako.", "Mesmo que chova, eu vou."], ["Sana dumating ka.", "Tomara que você venha."]] },
-      { t: "Nomes de ação", b: "pag- mais a raiz forma o nome da ação; pagka- indica logo depois de.", ex: [["pag-aaral", "o estudo"], ["Pagkakain, umalis siya.", "Depois de comer, ele saiu."]] }
+      { t: "Nomes de ação", b: "pag- mais a raiz forma o nome da ação; pagka- indica logo depois de.", ex: [["pag-aaral", "o estudo"], ["Pagkakain niya, umalis siya.", "Depois de comer, ele saiu."]] }
     ], q: [
       { k: "m", q: "O livro que comprei: ang aklat （　） binili ko", o: ["na", "ng", "ang", "sa"], e: "Depois de consoante, a ligadura é na." },
       { k: "m", q: "O homem que está comendo:", o: ["ang lalaking kumakain", "ang lalaki sa kumakain", "ang lalaki ay ng kumakain", "ang lalaki ni kumakain"], e: "" },
@@ -116,7 +116,7 @@ DATA.fil = {
       { k: "m", q: "Tomara que você venha: （　） dumating ka.", o: ["Sana", "Baka", "Kahit", "Daw"], e: "" },
       { k: "m", q: "Talvez chova: （　） umulan.", o: ["Baka", "Sana", "Kasi", "Pala"], e: "" },
       { k: "o", q: "Acabei de chegar.", w: ["Kararating", "ko", "lang"] },
-      { k: "o", q: "Mesmo que chova, eu vou.", w: ["Kahit", "umulan", "pupunta", "ako"] }
+      { k: "o", q: "Mesmo que chova, eu vou.", w: ["Kahit", "umulan", "pupunta", "ako"], a: [["pupunta", "ako", "Kahit", "umulan"]] }
     ] },
     { id: "fil8", t: "C1", sub: "Registro formal, afixos de alto registro, expressões e provérbios", g: [
       { t: "Três registros", b: "O filipino formal de textos e discursos usa ngunit e subalit (mas), sapagkat (porque) e a inversão com ay. A fala comum usa pero e kasi. Nas cidades, mistura-se com inglês: é o Taglish.", ex: [["Mahirap siya ngunit masaya.", "Ele é pobre, mas feliz (formal)."]] },
@@ -153,9 +153,9 @@ DATA.fil = {
     { id: "f3", lv: 0, cat: "lingua", t: "Baybayin ontem e hoje", b: "O Baybayin pertence à família das escritas da Índia. A Doctrina Christiana, de 1593, um dos primeiros livros impressos nas Filipinas, traz o texto em espanhol, em tagalo com letras latinas e em Baybayin. A escrita caiu em desuso no período colonial e hoje volta em cédulas, logotipos e tatuagens." },
     { id: "f4", lv: 0, cat: "folclore", t: "Aswang, kapre e companhia", b: "O aswang é o ser que muda de forma e ataca à noite; a manananggal separa o tronco das pernas e voa. O kapre é um gigante que fuma charuto no alto das árvores, o tikbalang tem cabeça de cavalo e faz o viajante se perder, e os duwende vivem em montículos de terra: ao passar, pede-se licença com tabi-tabi po. Maria Makiling é a diwata, a fada protetora do monte Makiling." },
     { id: "f5", lv: 0, cat: "folclore", t: "Mitos de origem e epopeias", b: "No mito tagalo, o primeiro homem e a primeira mulher, Malakas (forte) e Maganda (bela), saem de um bambu partido por um pássaro. Bathala era a divindade suprema. Cada povo tem a sua epopeia cantada: Biag ni Lam-ang entre os ilocanos, Hinilawod em Panay e Darangen entre os maranaos, este reconhecido pela Unesco." },
-    { id: "f6", lv: 0, cat: "folclore", t: "Fiestas e o Natal mais longo", b: "Cada cidade tem a festa do seu padroeiro. As mais conhecidas são o Sinulog, em Cebu, e o Ati-Atihan, em Kalibo, ambas em janeiro, e o Pahiyas, em Lucban, em maio. O Natal começa em setembro, o primeiro dos meses terminados em ber, e culmina no Simbang Gabi, nove missas de madrugada antes do dia 25." },
+    { id: "f6", lv: 0, cat: "folclore", t: "Fiestas e o Natal mais longo", b: "Cada cidade tem a festa do seu padroeiro. As mais conhecidas são o Sinulog, em Cebu, e o Ati-Atihan, em Kalibo, ambas em janeiro, e o Pahiyas, em Lucban, em maio. O Natal começa em setembro, o primeiro dos meses cujo nome em inglês termina em ber, e culmina no Simbang Gabi, nove missas de madrugada antes do dia 25." },
     { id: "f7", lv: 0, cat: "regioes", t: "Luzon, Visayas e Mindanao", b: "São mais de 7.600 ilhas em três grupos. Luzon, ao norte, tem Manila e a área tagala. As Visayas, no centro, falam sobretudo cebuano, hiligaynon e waray. Mindanao, ao sul, reúne cebuano, línguas de povos muçulmanos e muitas outras. Bom dia é Magandang umaga em tagalo, Maayong buntag em cebuano e Naimbag a bigat em ilocano." },
-    { id: "f8", lv: 0, cat: "regioes", t: "Sotaques do tagalo e o chavacano", b: "O tagalo de Manila é a referência. O de Batangas é conhecido pela entonação forte e pela expressão ala e; o de Bulacan é tido como o mais tradicional. Em Zamboanga, em Mindanao, fala-se chavacano, um crioulo de base espanhola que um falante de português entende em boa parte." },
+    { id: "f8", lv: 0, cat: "regioes", t: "Sotaques do tagalo e o chavacano", b: "O tagalo de Manila é a referência. O de Batangas é conhecido pela entonação forte e pela expressão ala eh; o de Bulacan é tido como o mais tradicional. Em Zamboanga, em Mindanao, fala-se chavacano, um crioulo de base espanhola que um falante de português entende em boa parte." },
     { id: "f9", lv: 0, cat: "regioes", t: "Bangsamoro e Cordillera", b: "No sul de Mindanao fica a Região Autônoma de Bangsamoro, de maioria muçulmana, criada em 2019. No norte de Luzon, os povos da Cordillera construíram os terraços de arroz de Banaue, patrimônio da Unesco, e resistiram em grande parte à colonização espanhola." },
     { id: "f10", lv: 0, cat: "religiao", t: "O maior país católico da Ásia", b: "No censo de 2020, cerca de 79% dos filipinos se declararam católicos e 6% muçulmanos. O catolicismo chegou com os espanhóis: a imagem do Santo Niño de Cebu foi um presente de Magalhães, em 1521. A procissão do Nazareno Negro, em Manila, reúne multidões em janeiro. O islã é anterior: chegou ao arquipélago de Sulu no século XIV." },
     { id: "f11", lv: 0, cat: "religiao", t: "Anitos e babaylan", b: "Antes dos espanhóis, cultuavam-se os anito, espíritos dos antepassados e da natureza, e a babaylan, quase sempre mulher, conduzia os rituais de cura. Essas crenças se misturaram ao catolicismo popular: amuletos (anting-anting), promessas e curandeiros seguem presentes." },

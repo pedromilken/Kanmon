@@ -1,7 +1,7 @@
 /* Kanmon - pacote de árabe padrão moderno (afro-asiática, semítica). Escrita da direita para a esquerda.
    Escada: CEFR A1 a B1 nesta primeira versão. Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.ar = {
     name: "Árabe", native: "العربية", tts: "ar-SA", goal: "CEFR B1", gate: "باب", group: "ot", sub: "afro-asiática", rtl: true, re: "[\\u0600-\\u06FF]",
     menu: { alfabeto: "Alfabeto árabe", trilha: "Trilha A1 a B1", escrita: "Escrita: alfabeto árabe" },
@@ -44,7 +44,7 @@
         o("A casa do professor.", ["بيت", "المعلم"])
       ] },
       { id: "ar3", t: "Presente e perguntas", sub: "Conjugação por prefixo, لا, palavras interrogativas, gostar", g: [
-        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos). No feminino e no plural entram também sufixos: تدرسين (você, mulher), يدرسون (eles).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-ʿarabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
+        { t: "Presente", b: "A pessoa aparece no prefixo: أدرس (eu estudo), تدرس (você estuda; ela estuda), يدرس (ele estuda), ندرس (nós estudamos). Na 2ª pessoa do feminino e no plural entram também sufixos: تدرسين (você, mulher), يدرسون (eles).", ex: [["أتكلم العربية.", "Falo árabe.", "Atakallam al-ʿarabiyya."], ["هو يدرس.", "Ele estuda.", "Huwa yadrus."]] },
         { t: "Negação e perguntas", b: "لا nega o presente. هل abre a pergunta de sim ou não. من (quem), ماذا (o quê), أين (onde), متى (quando), لماذا (por quê).", ex: [["لا أفهم.", "Não entendo.", "Laa afham."], ["أين تسكن؟", "Onde você mora?", "Ayna taskun?"]] },
         { t: "Gostar", b: "أحب: eu gosto de, eu amo.", ex: [["أحب الشاي.", "Gosto de chá.", "Uḥibb ash-shaay."]] }
       ], q: [
@@ -69,7 +69,7 @@
         m("Irei amanhã: （　） غدًا.", ["سأذهب", "ذهبت", "لم أذهب", "يذهب"]),
         m("A palavra que, antes do verbo, indica futuro:", ["سوف", "لم", "هل", "في"]),
         m("Ontem:", ["أمس", "غدًا", "اليوم", "الآن"]),
-        o("Irei amanhã.", ["سأذهب", "غدًا"]),
+        o("Irei amanhã.", ["سأذهب", "غدًا"], [["غدًا", "سأذهب"]]),
         o("Fui à escola.", ["ذهبت", "إلى", "المدرسة"])
       ] },
       { id: "ar5", t: "B1: querer, dever, poder e condição", sub: "أن, يجب, أستطيع, لن, إذا, conectores", g: [
@@ -97,7 +97,7 @@
     ],
     culture: [
       { id: "ar-c1", lv: 0, cat: "lingua", t: "Duas formas da mesma língua", b: "O árabe padrão é o da escrita, da escola e dos noticiários, e é praticamente o mesmo do Marrocos ao Iraque. Em casa e na rua, cada região fala o seu dialeto. Quem aprende só o padrão lê qualquer jornal, mas estranha a conversa do dia a dia; por isso se costuma somar um dialeto depois." },
-      { id: "ar-c2", lv: 0, cat: "regioes", t: "Os grandes grupos de dialetos", b: "Uma divisão comum fala em cinco grupos: o egípcio, o levantino (Síria, Líbano, Jordânia e Palestina), o mesopotâmico (Iraque), o do Golfo e o magrebino (Marrocos, Argélia e Tunísia); o Sudão e o Iêmen têm falares próprios. O egípcio é o mais entendido fora do seu país, por causa do cinema e da música. O magrebino é o mais distante dos demais." },
+      { id: "ar-c2", lv: 0, cat: "regioes", t: "Os grandes grupos de dialetos", b: "Uma divisão comum fala em cinco grupos: o egípcio, o levantino (Síria, Líbano, Jordânia e Palestina), o mesopotâmico (Iraque), o do Golfo e o magrebino (Marrocos, Argélia, Tunísia e Líbia); o Sudão e o Iêmen têm falares próprios. O egípcio é o mais entendido fora do seu país, por causa do cinema e da música. O magrebino é o mais distante dos demais." },
       { id: "ar-c3", lv: 0, cat: "folclore", t: "As Mil e Uma Noites e a caligrafia", b: "As Mil e Uma Noites reúnem contos de origem persa, indiana e árabe, amarrados pela história de Xerazade. A poesia tem lugar de honra desde antes do islã, e a caligrafia é uma das artes visuais de maior prestígio, presente em mesquitas, livros e objetos." },
       { id: "ar-c4", lv: 0, cat: "religiao", t: "A língua do Alcorão", b: "O árabe é a língua do Alcorão, e por isso é estudado por muçulmanos de todo o mundo. Expressões como إن شاء الله (se Deus quiser) e الحمد لله (graças a Deus) fazem parte da fala comum, também entre os cristãos árabes, numerosos no Egito e no Líbano." },
       { id: "ar-c5", lv: 0, cat: "historia", t: "Expansão e herança", b: "A partir do século VII, o árabe se espalhou da Península Arábica ao norte da África e à Península Ibérica. Em Bagdá, sobretudo entre os séculos VIII e X, traduziram-se e ampliaram-se obras gregas, persas e indianas. O português guarda centenas de palavras dessa herança, como açúcar, alface, almofada e oxalá." }

@@ -1,13 +1,13 @@
 /* Kanmon - pacote de russo (indo-europeia, balto-eslava). Escada: CEFR A1 a C1 (exame TORFL, ТРКИ).
    Conteúdo ainda sem revisão de falante nativo. */
 (() => {
-  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w) => ({ k: "o", q, w });
+  const m = (q, o, e) => ({ k: "m", q, o, e: e || "" }), o = (q, w, a) => Object.assign({ k: "o", q, w }, a ? { a } : {});
   DATA.ru = {
     name: "Russo", native: "Русский", tts: "ru-RU", goal: "CEFR C1 (TORFL)", gate: "ворота", group: "ie", sub: "balto-eslava", re: "[\\u0400-\\u04FF]",
     menu: { alfabeto: "Alfabeto cirílico", trilha: "Trilha A1 a C1", escrita: "Escrita: cirílico" },
     alphaIntro: "O russo usa o alfabeto cirílico, com 33 letras. Algumas são iguais às latinas (А, К, М, О, Т), outras enganam: В soa v, Н soa n, Р soa r, С soa s, У soa u, Х soa como o rr de carro. O o sem acento tônico soa a. Os sinais ъ e ь não têm som próprio: o segundo abranda a consoante anterior.",
     decks: [
-      { id: "cyr", t: "Alfabeto cirílico", c: [["А", "a", "vogal"], ["Б", "b", "consoante"], ["В", "v", "consoante"], ["Г", "g", "consoante"], ["Д", "d", "consoante"], ["Е", "ye", "vogal"], ["Ё", "yo", "vogal"], ["Ж", "zh", "consoante: j de janela"], ["З", "z", "consoante"], ["И", "i", "vogal"], ["Й", "j", "consoante: i breve"], ["К", "k", "consoante"], ["Л", "l", "consoante"], ["М", "m", "consoante"], ["Н", "n", "consoante"], ["О", "o", "vogal"], ["П", "p", "consoante"], ["Р", "r", "consoante: r vibrante"], ["С", "s", "consoante"], ["Т", "t", "consoante"], ["У", "u", "vogal"], ["Ф", "f", "consoante"], ["Х", "kh", "consoante: rr de carro"], ["Ц", "ts", "consoante"], ["Ч", "ch", "consoante: tch"], ["Ш", "sh", "consoante: x de xícara"], ["Щ", "shch", "consoante: x longo e brando"], ["Ы", "y", "vogal: i feito no fundo da boca"], ["Э", "e", "vogal: é aberto"], ["Ю", "yu", "vogal"], ["Я", "ya", "vogal"]] },
+      { id: "cyr", t: "Alfabeto cirílico", c: [["А", "a", "vogal"], ["Б", "b", "consoante"], ["В", "v", "consoante"], ["Г", "g", "consoante"], ["Д", "d", "consoante"], ["Е", "ye", "vogal"], ["Ё", "yo", "vogal"], ["Ж", "zh", "consoante: j de janela"], ["З", "z", "consoante"], ["И", "i", "vogal"], ["Й", "y breve", "consoante: i breve"], ["К", "k", "consoante"], ["Л", "l", "consoante"], ["М", "m", "consoante"], ["Н", "n", "consoante"], ["О", "o", "vogal"], ["П", "p", "consoante"], ["Р", "r", "consoante: r vibrante"], ["С", "s", "consoante"], ["Т", "t", "consoante"], ["У", "u", "vogal"], ["Ф", "f", "consoante"], ["Х", "kh", "consoante: rr de carro"], ["Ц", "ts", "consoante"], ["Ч", "ch", "consoante: tch"], ["Ш", "sh", "consoante: x de xícara"], ["Щ", "shch", "consoante: x longo e brando"], ["Ы", "y", "vogal: i feito no fundo da boca"], ["Э", "e", "vogal: é aberto"], ["Ю", "yu", "vogal"], ["Я", "ya", "vogal"]] },
       { id: "voc", t: "Primeiras palavras", word: true, c: [["привет", "olá", "privet"], ["спасибо", "obrigado", "spasibo"], ["пожалуйста", "por favor; de nada", "pozhaluysta"], ["да", "sim", "da"], ["нет", "não", "net"], ["дом", "casa", "dom"], ["вода", "água", "voda"], ["хлеб", "pão", "khleb"], ["друг", "amigo", "drug"], ["работа", "trabalho", "rabota"], ["школа", "escola", "shkola"], ["сегодня", "hoje (o г soa v)", "sevodnya"], ["завтра", "amanhã", "zavtra"], ["вчера", "ontem", "vchera"], ["улица", "rua", "ulitsa"], ["деньги", "dinheiro", "dengi"], ["время", "tempo", "vremya"], ["ребёнок", "criança", "rebyonok"], ["женщина", "mulher", "zhenshchina"], ["мужчина", "homem", "muzhchina"], ["город", "cidade", "gorod"], ["книга", "livro", "kniga"], ["машина", "carro", "mashina"], ["но", "mas", "no"]] },
       { id: "voc-A2", t: "Vocabulário A2", word: true, lv: 1, c: [["завтрак", "café da manhã", "zavtrak"], ["ужин", "jantar", "uzhin"], ["магазин", "loja", "magazin"], ["билет", "passagem, ingresso", "bilet"], ["поездка", "viagem", "poyezdka"], ["отпуск", "férias", "otpusk"], ["кухня", "cozinha", "kukhnya"], ["квартира", "apartamento", "kvartira"], ["слева", "à esquerda", "sleva"], ["справа", "à direita", "sprava"], ["близко", "perto", "blizko"], ["далеко", "longe", "daleko"]] },
       { id: "voc-B1", t: "Vocabulário B1", word: true, lv: 2, c: [["развитие", "desenvolvimento", "razvitiye"], ["компания", "empresa", "kompaniya"], ["зарплата", "salário", "zarplata"], ["инструмент", "ferramenta", "instrument"], ["совет", "conselho", "sovet"], ["успех", "sucesso", "uspekh"], ["неудача", "fracasso", "neudacha"], ["экономить", "economizar", "ekonomit"], ["добиться", "conseguir, alcançar", "dobitsya"], ["может быть", "talvez", "mozhet byt"], ["ещё", "ainda", "yeshcho"], ["кроме того", "além disso", "krome togo"]] },
@@ -31,7 +31,7 @@
         o("Esta é a minha casa.", ["Это", "мой", "дом"])
       ] },
       { id: "ru2", t: "Presente, negação e posse", sub: "Conjugação, не, perguntas, у меня есть", g: [
-        { t: "Presente", b: "читать: читаю, читаешь, читает, читаем, читаете, читают. говорить: говорю, говоришь, говорит.", ex: [["Я читаю.", "Eu leio.", "Ya chitayu."], ["Ты говоришь по-русски?", "Você fala russo?", "Ty govorish po-russki?"]] },
+        { t: "Presente", b: "читать: читаю, читаешь, читает, читаем, читаете, читают. говорить: говорю, говоришь, говорит, говорим, говорите, говорят.", ex: [["Я читаю.", "Eu leio.", "Ya chitayu."], ["Ты говоришь по-русски?", "Você fala russo?", "Ty govorish po-russki?"]] },
         { t: "Negação e perguntas", b: "не vem antes do verbo. кто (quem), что (o quê), где (onde), когда (quando), как (como), почему (por quê).", ex: [["Я не понимаю.", "Não entendo.", "Ya ne ponimayu."], ["Где ты живёшь?", "Onde você mora?", "Gde ty zhivyosh?"]] },
         { t: "Ter", b: "у меня есть: em mim há. Na negação, нет pede genitivo.", ex: [["У меня есть машина.", "Tenho um carro.", "U menya yest mashina."]] }
       ], q: [
@@ -45,7 +45,7 @@
         o("Tenho um carro.", ["У", "меня", "есть", "машина"])
       ] },
       { id: "ru3", t: "Primeiros casos", sub: "Prepositivo de lugar, acusativo, verbos de movimento", g: [
-        { t: "Prepositivo: onde", b: "Depois de в (em) e на (sobre, em), o substantivo termina em -е; as palavras em -ия e -ие terminam em -ии: в России (na Rússia).", ex: [["Я живу в Москве.", "Moro em Moscou.", "Ya zhivu v Moskve."], ["Я на работе.", "Estou no trabalho.", "Ya na rabote."]] },
+        { t: "Prepositivo: onde", b: "Depois de в (em) e на (sobre, em), o substantivo termina em -е; as palavras em -ия, -ие e -ий terminam em -ии: в России (na Rússia), в санатории (no sanatório); as em -ь feminino terminam em -и: в тетради (no caderno).", ex: [["Я живу в Москве.", "Moro em Moscou.", "Ya zhivu v Moskve."], ["Я на работе.", "Estou no trabalho.", "Ya na rabote."]] },
         { t: "Acusativo: objeto direto", b: "O feminino em -а passa a -у; o masculino inanimado não muda; o de pessoas e animais fica como o genitivo: я вижу брата (vejo o irmão).", ex: [["Я читаю книгу.", "Leio um livro.", "Ya chitayu knigu."]] },
         { t: "Ir", b: "идти: ir a pé. ехать: ir de transporte. Com в + acusativo, indicam o destino.", ex: [["Я иду в школу.", "Vou à escola.", "Ya idu v shkolu."]] }
       ], q: [
@@ -73,7 +73,7 @@
         o("Vou ler.", ["Я", "буду", "читать"])
       ] },
       { id: "ru5", t: "B1: genitivo, instrumental e prefixos", sub: "нет + genitivo, с + instrumental, verbos de movimento com prefixo", g: [
-        { t: "Genitivo", b: "Ausência (нет), posse e números: 2 a 4 pedem genitivo singular; de 5 em diante, genitivo plural.", ex: [["У меня нет времени.", "Não tenho tempo.", "U menya net vremeni."], ["книга брата", "o livro do irmão", "kniga brata"]] },
+        { t: "Genitivo", b: "Ausência (нет), posse e números: 2 a 4 pedem genitivo singular; de 5 em diante, genitivo plural — mas os números terminados em 1 pedem nominativo singular (двадцать один год) e os terminados em 2, 3, 4, genitivo singular (двадцать два года, двадцать три года).", ex: [["У меня нет времени.", "Não tenho tempo.", "U menya net vremeni."], ["книга брата", "o livro do irmão", "kniga brata"]] },
         { t: "Instrumental", b: "Companhia, com с, e profissão.", ex: [["Я иду с другом.", "Vou com um amigo.", "Ya idu s drugom."], ["Я работаю врачом.", "Trabalho como médico.", "Ya rabotayu vrachom."]] },
         { t: "Prefixos de movimento", b: "при-: chegar. у-: ir embora. в-: entrar. вы-: sair.", ex: [["Он пришёл.", "Ele chegou.", "On prishyol."], ["Он ушёл.", "Ele foi embora.", "On ushyol."]] }
       ], q: [
@@ -99,8 +99,8 @@
         m("O estudante que lê: （　） студент", ["читающий", "читая", "читал", "читать"]),
         m("Tendo lido o livro: （　） книгу", ["Прочитав", "Читающий", "Прочитал", "Читать"]),
         m("Por isso:", ["поэтому", "хотя", "однако", "если"]),
-        o("O homem que mora aqui.", ["Человек", "который", "живёт", "здесь"]),
-        o("Embora chovesse, passeamos.", ["Хотя", "шёл", "дождь", "мы", "гуляли"])
+        o("O homem que mora aqui.", ["Человек", "который", "живёт", "здесь"], [["Человек", "который", "здесь", "живёт"]]),
+        o("Embora chovesse, passeamos.", ["Хотя", "шёл", "дождь", "мы", "гуляли"], [["мы", "гуляли", "Хотя", "шёл", "дождь"]])
       ] },
       { id: "ru7", t: "C1: registro e expressões", sub: "Frases impessoais, diminutivos, estilo oficial, expressões idiomáticas", g: [
         { t: "Frases impessoais", b: "O estado vai no dativo, sem sujeito.", ex: [["Мне холодно.", "Estou com frio.", "Mne kholodno."], ["Мне не спится.", "Não consigo dormir.", "Mne ne spitsya."]] },

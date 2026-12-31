@@ -32,8 +32,8 @@ const DATA = {
       { id: "ja1", t: "Kana", sub: "Os dois silabários e seus sinais derivados", g: [
         { t: "Três escritas em uma frase", b: "Hiragana escreve a gramática (partículas e terminações), katakana escreve o que é estrangeiro e kanji carrega o significado. Hiragana e katakana têm os mesmos sons.", ex: [["わたしは ブラジルの がくせい です。", "Eu sou um estudante do Brasil."]] },
         { t: "Sons sonoros e contraídos", b: "Dois tracinhos tornam a consoante sonora (か vira が). O círculo só existe na linha do h e faz p (は vira ぱ). Um sinal da coluna i mais や, ゆ ou よ pequeno forma uma sílaba só.", ex: [["きょう", "hoje (kyō)"], ["びょういん", "hospital (byōin)"]] },
-        { t: "Consoante dupla e vogal longa", b: "O っ pequeno é uma pausa de um tempo que dobra a consoante seguinte. A vogal longa dura dois tempos: ō se escreve おう e ē se escreve えい. No katakana, toda vogal longa é ー.", ex: [["ざっし", "revista (zasshi)"], ["せんせい", "professor (sensē)"], ["コーヒー", "café"]] },
-        { t: "は, へ e を como partículas", b: "Como partícula, は se lê wa, へ se lê e, e を se lê o.", ex: [["こんにちは。", "Olá. (konnichiwa)"]] }
+        { t: "Consoante dupla e vogal longa", b: "O っ pequeno é uma pausa de um tempo que dobra a consoante seguinte. A vogal longa dura dois tempos: em hiragana, em geral ō se escreve おう e ē se escreve えい, mas há também おお (おおきい) e ええ (おねえさん). No katakana, a vogal longa é geralmente escrita com ー.", ex: [["ざっし", "revista (zasshi)"], ["せんせい", "professor (sensē)"], ["コーヒー", "café"]] },
+        { t: "は, へ e を como partículas", b: "Como partícula, は se lê wa, へ se lê e, e を se lê o. Em こんにちは, o は também se lê wa, mas é uma saudação fixa, não uma partícula.", ex: [["こんにちは。", "Olá. (konnichiwa)"]] }
       ], q: [
         { k: "m", q: "Qual destes é o katakana de shi?", o: ["シ", "ツ", "ソ", "ン"], e: "Em シ os tracinhos ficam deitados e o traço longo sobe. Em ツ eles ficam em pé e o traço desce." },
         { k: "m", q: "Como se lê は em わたしは?", o: ["wa", "ha", "ba", "e"], e: "É a partícula de tópico." },
@@ -48,7 +48,7 @@ const DATA = {
         { t: "N1 は N2 です", b: "は marca o tópico e です fecha a frase em estilo polido. Não há flexão de pessoa. Negação: じゃ ありません. Pergunta: acrescente か.", ex: [["わたしは がくせい です。", "Eu sou estudante."], ["サントスさんは がくせい じゃ ありません。", "O Sr. Santos não é estudante."], ["あの ひとは だれ ですか。", "Quem é aquela pessoa?"]] },
         { t: "も (também)", b: "も substitui は quando a informação se repete.", ex: [["ミラーさんも かいしゃいん です。", "O Sr. Miller também é funcionário de empresa."]] },
         { t: "N1 の N2", b: "O que especifica vem antes: empresa の funcionário.", ex: [["ミラーさんは IMCの しゃいん です。", "O Sr. Miller é funcionário da IMC."]] },
-        { t: "さん, idade e origem", b: "さん acompanha o nome dos outros, nunca o seu. Idade: número + さい. Nacionalidade: país + じん.", ex: [["ブラジルから きました。", "Vim do Brasil."], ["なんさい ですか。", "Quantos anos você tem?"]] }
+        { t: "さん, idade e origem", b: "さん acompanha o nome dos outros, nunca o seu. Idade: número + さい (mas 20 anos é はたち). Nacionalidade: país + じん.", ex: [["ブラジルから きました。", "Vim do Brasil."], ["なんさい ですか。", "Quantos anos você tem?"]] }
       ], q: [
         { k: "m", q: "わたし（　）ブラジルじん です。", o: ["は", "の", "か", "を"], e: "は marca o tópico." },
         { k: "m", q: "サントスさん（　）かいしゃいん です。 [ele também]", o: ["も", "は", "の", "か"], e: "" },
@@ -116,10 +116,10 @@ const DATA = {
         { k: "m", q: "三（　）书", o: ["本", "个", "杯", "块"], e: "本 conta livros." },
         { k: "m", q: "Como se diz dois filhos?", o: ["两个孩子", "二个孩子", "两孩子", "二孩子个"], e: "Antes de classificador usa-se 两." },
         { k: "o", q: "Eu não sou professor.", w: ["我", "不", "是", "老师"] },
-        { k: "o", q: "Como você se chama?", w: ["你", "叫", "什么", "名字"] }
+        { k: "o", q: "Como você se chama?", w: ["你", "叫", "什么", "名字"], a: [["你", "名字", "叫", "什么"]] }
       ] },
       { id: "zh2", t: "HSK 1: tempo, lugar e vontade", sub: "Ordem dos advérbios, 在, verbos modais, 了", g: [
-        { t: "Tempo e lugar antes do verbo", b: "A ordem é sujeito, tempo, lugar, verbo. Tempo e lugar nunca vão para o fim.", ex: [["我明天上午在学校学习。", "Amanhã de manhã estudo na escola.", "Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí."]] },
+        { t: "Tempo e lugar antes do verbo", b: "A ordem básica é sujeito + tempo + lugar + verbo, mas o tempo também pode abrir a frase, antes do sujeito (ex.: 明天我在学校学习). Tempo e lugar normalmente vêm antes do verbo; há exceções, como 住 + 在 + lugar (ex.: 我住在北京).", ex: [["我明天上午在学校学习。", "Amanhã de manhã estudo na escola.", "Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí."]] },
         { t: "会, 想, 能, 要, 可以", b: "会: saber fazer, porque aprendeu. 想: ter vontade. 能: ter condição. 要: querer com decisão; pedir. 可以: ser permitido.", ex: [["我会说中文。", "Sei falar chinês.", "Wǒ huì shuō Zhōngwén."], ["这儿可以打电话吗？", "Pode telefonar aqui?", "Zhèr kěyǐ dǎ diànhuà ma?"]] },
         { t: "了", b: "No fim da frase, 了 marca mudança de situação. Depois do verbo, marca ação concluída. 太…了 intensifica.", ex: [["昨天下雪了。", "Ontem nevou.", "Zuótiān xià xuě le."], ["我看了一个电影。", "Assisti a um filme.", "Wǒ kàn le yí ge diànyǐng."], ["太贵了！", "Caro demais!", "Tài guì le!"]] },
         { t: "在 e 正在", b: "在 + lugar localiza. 在 ou 正在 antes do verbo indica ação em andamento.", ex: [["我爸爸在医院工作。", "Meu pai trabalha no hospital.", "Wǒ bàba zài yīyuàn gōngzuò."], ["我在看书呢。", "Estou lendo.", "Wǒ zài kàn shū ne."]] }
@@ -129,13 +129,13 @@ const DATA = {
         { k: "m", q: "太贵（　）！", o: ["了", "吗", "的", "呢"], e: "" },
         { k: "m", q: "Qual ordem está correta?", o: ["我明天在学校学习。", "我学习在学校明天。", "我在学校学习明天。", "明天学习我在学校。"], e: "Tempo e lugar vêm antes do verbo." },
         { k: "m", q: "我们（　）是学生。 [todos]", o: ["都", "也", "很", "太"], e: "也 seria também." },
-        { k: "o", q: "Saio do trabalho às 6h30 da noite.", w: ["我", "晚上", "六点半", "下班"] },
+        { k: "o", q: "Saio do trabalho às 6h30 da noite.", w: ["我", "晚上", "六点半", "下班"], a: [["晚上", "我", "六点半", "下班"]] },
         { k: "o", q: "Meu pai também trabalha no hospital.", w: ["我爸爸", "也", "在", "医院", "工作"] },
         { k: "o", q: "Assisti a um filme.", w: ["我", "看", "了", "一个", "电影"] }
       ] },
       { id: "zh3", t: "HSK 2: experiência e comparação", sub: "过, 比, 没有, 最, 离, conectores", g: [
         { t: "过: já fiz alguma vez", b: "Verbo + 过 fala de experiência. A negação é 没 + verbo + 过.", ex: [["我去过北京。", "Já fui a Pequim.", "Wǒ qù guo Běijīng."], ["我没吃过北京烤鸭。", "Nunca comi pato de Pequim.", "Wǒ méi chī guo Běijīng kǎoyā."]] },
-        { t: "Comparação", b: "A 比 B + adjetivo: A é mais que B. Para muito mais, adjetivo + 多了. A 没有 B + adjetivo: A não é tão quanto B. 最 é o superlativo.", ex: [["今天比昨天冷。", "Hoje está mais frio que ontem.", "Jīntiān bǐ zuótiān lěng."], ["这里比北京冷多了。", "Aqui é muito mais frio que em Pequim.", "Zhèlǐ bǐ Běijīng lěng duō le."], ["他没有我高。", "Ele não é tão alto quanto eu.", "Tā méiyǒu wǒ gāo."]] },
+        { t: "Comparação", b: "A 比 B + adjetivo: A é mais que B (sem 很, 非常 ou 太 antes do adjetivo). Para muito mais, adjetivo + 多了. A 没有 B + adjetivo: A não é tão quanto B. 最 é o superlativo.", ex: [["今天比昨天冷。", "Hoje está mais frio que ontem.", "Jīntiān bǐ zuótiān lěng."], ["这里比北京冷多了。", "Aqui é muito mais frio que em Pequim.", "Zhèlǐ bǐ Běijīng lěng duō le."], ["他没有我高。", "Ele não é tão alto quanto eu.", "Tā méiyǒu wǒ gāo."]] },
         { t: "离: distância", b: "A 离 B + 近 ou 远.", ex: [["我家离大学很近。", "Minha casa fica perto da universidade.", "Wǒ jiā lí dàxué hěn jìn."]] },
         { t: "因为…所以 e 虽然…但是", b: "Causa e consequência; concessão e contraste. Os dois membros de cada par costumam aparecer juntos.", ex: [["因为下雨，所以我没去。", "Como choveu, não fui.", "Yīnwèi xià yǔ, suǒyǐ wǒ méi qù."], ["虽然中文很难，但是我很喜欢。", "Embora o chinês seja difícil, eu gosto muito.", "Suīrán Zhōngwén hěn nán, dànshì wǒ hěn xǐhuan."]] }
       ], q: [
@@ -160,7 +160,7 @@ const DATA = {
         { k: "m", q: "我（　）去年开始学中文（　）。", o: ["是 … 的", "一 … 就", "要 … 了", "比 … 多"], e: "" },
         { k: "m", q: "Entendi (ao ouvir):", o: ["我听懂了。", "我懂听了。", "我听了懂。", "我听得了。"], e: "O resultado vem logo depois do verbo." },
         { k: "o", q: "Estudei chinês por um ano.", w: ["我", "学", "了", "一年", "中文"] },
-        { k: "o", q: "Quero ir à China mais uma vez.", w: ["我", "想", "再", "去", "一次", "中国"] },
+        { k: "o", q: "Quero ir à China mais uma vez.", w: ["我", "想", "再", "去", "一次", "中国"], a: [["我", "想", "再", "去", "中国", "一次"]] },
         { k: "o", q: "Ele joga basquete muito bem.", w: ["他", "篮球", "打", "得", "很好"] }
       ] }
     ],
@@ -181,7 +181,7 @@ const DATA = {
       { id: "ko1", t: "Hangul: letras e sílabas", sub: "Vogais, consoantes e montagem do bloco", g: [
         { t: "Peças de montar", b: "Cada letra é uma peça, e cada sílaba é um bloco quadrado de 2 a 4 peças. Toda sílaba começa por consoante; quando o som começa por vogal, entra o ㅇ mudo.", ex: [["ㅎ + ㅏ + ㄴ = 한", "han"], ["ㅇ + ㅏ = 아", "a"]] },
         { t: "Onde a vogal fica", b: "Vogais em pé (ㅏ, ㅓ, ㅣ) ficam à direita da consoante. Vogais deitadas (ㅗ, ㅜ, ㅡ) ficam embaixo.", ex: [["가, 너, 미", "ga, neo, mi"], ["고, 누, 므", "go, nu, meu"]] },
-        { t: "Três séries de consoantes", b: "Simples (ㄱ, ㄷ, ㅂ, ㅈ), aspiradas com sopro (ㅋ, ㅌ, ㅍ, ㅊ) e tensas, sem sopro e com a garganta presa (ㄲ, ㄸ, ㅃ, ㅉ, ㅆ).", ex: [["가, 카, 까", "ga, ka com sopro, kka tenso"]] },
+        { t: "Três séries de consoantes", b: "Simples (ㄱ, ㄷ, ㅂ, ㅅ, ㅈ), aspiradas com sopro (ㅋ, ㅌ, ㅍ, ㅊ) e tensas, sem sopro e com a garganta presa (ㄲ, ㄸ, ㅃ, ㅉ, ㅆ).", ex: [["가, 카, 까", "ga, ka com sopro, kka tenso"]] },
         { t: "Sem romanização", b: "Ler pela romanização é como aprender a nadar sem soltar a borda. Desde o primeiro dia, leia só o hangul; use a leitura em letras latinas apenas para conferir.", ex: [] }
       ], q: [
         { k: "m", q: "ㄱ + ㅏ =", o: ["가", "거", "고", "구"], e: "" },
@@ -194,14 +194,14 @@ const DATA = {
         { k: "m", q: "ㅈ + ㅜ =", o: ["주", "자", "저", "조"], e: "" }
       ] },
       { id: "ko2", t: "Consoante final e ligação", sub: "받침, os 7 sons finais e a leitura contínua", g: [
-        { t: "A consoante final (받침)", b: "A terceira peça fica embaixo do bloco. No fim da sílaba só existem 7 sons: ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ e ㅇ. Por isso ㅅ, ㅈ, ㅊ e ㅌ finais soam todos como ㄷ.", ex: [["옷 soa [옫]", "roupa"], ["꽃 soa [꼳]", "flor"], ["밖 soa [박]", "fora"]] },
+        { t: "A consoante final (받침)", b: "No fim da sílaba só existem 7 sons: ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ e ㅇ. Por isso ㅅ, ㅆ, ㅈ, ㅊ e ㅌ finais soam todos como ㄷ.", ex: [["옷 soa [옫]", "roupa"], ["꽃 soa [꼳]", "flor"], ["밖 soa [박]", "fora"]] },
         { t: "Ligação", b: "Quando a sílaba seguinte começa com ㅇ mudo, a consoante final escorrega para o lugar dele.", ex: [["책은 soa [채근]", "o livro (tópico)"], ["이름이 soa [이르미]", "o nome (sujeito)"], ["한국어 soa [한구거]", "língua coreana"]] },
         { t: "O ㅇ final não migra", b: "No fim da sílaba o ㅇ soa ng e fica onde está.", ex: [["학생이에요", "é estudante"]] }
       ], q: [
         { k: "m", q: "Como soa 옷?", o: ["[옫]", "[옷스]", "[오]", "[옥]"], e: "ㅅ final soa como ㄷ." },
         { k: "m", q: "Como soa 책은?", o: ["[채근]", "[책근]", "[채은]", "[책은]"], e: "" },
         { k: "m", q: "Como soa 이름이?", o: ["[이르미]", "[이름미]", "[이르이]", "[이믈이]"], e: "" },
-        { k: "m", q: "Como soa 꽃?", o: ["[꼳]", "[꼬츠]", "[꼿]", "[꼭]"], e: "" },
+        { k: "m", q: "Como soa 꽃?", o: ["[꼳]", "[꼬츠]", "[꼬]", "[꼭]"], e: "" },
         { k: "m", q: "O que significa 한국?", o: ["Coreia", "China", "Japão", "Brasil"], e: "" },
         { k: "m", q: "O que significa 물?", o: ["água", "arroz", "livro", "casa"], e: "" },
         { k: "m", q: "Como soa 한국어?", o: ["[한구거]", "[한국거]", "[한구어]", "[항구거]"], e: "" },
@@ -217,20 +217,20 @@ const DATA = {
         { k: "m", q: "저（　）브라질 사람이에요.", o: ["는", "은", "를", "이"], e: "" },
         { k: "m", q: "이름（　）민수예요.", o: ["은", "는", "가", "를"], e: "" },
         { k: "m", q: "이것은 커피（　）.", o: ["예요", "이에요", "는", "가"], e: "" },
-        { k: "o", q: "Eu sou brasileiro.", w: ["저는", "브라질", "사람", "이에요"] },
-        { k: "o", q: "Eu sou estudante.", w: ["저는", "학생", "이에요"] },
+        { k: "o", q: "Eu sou brasileiro.", w: ["저는", "브라질", "사람이에요"] },
+        { k: "o", q: "Eu sou estudante.", w: ["저는", "학생이에요"] },
         { k: "m", q: "Prazer em conhecer:", o: ["만나서 반가워요.", "감사합니다.", "안녕히 가세요.", "얼마예요?"], e: "" }
       ] },
       { id: "ko4", t: "Sujeito, objeto e presente", sub: "이/가, 을/를, 있어요 e -아요/-어요", g: [
         { t: "이 e 가 (sujeito)", b: "Depois de consoante final, 이; depois de vogal, 가. Marca quem faz ou o que existe. Corresponde ao が do japonês.", ex: [["친구가 와요.", "O amigo vem."], ["선생님이 책을 읽어요.", "O professor lê um livro."]] },
         { t: "을 e 를 (objeto)", b: "Depois de consoante final, 을; depois de vogal, 를. Corresponde ao を do japonês.", ex: [["물을 마셔요.", "Bebo água."], ["커피를 마셔요.", "Bebo café."]] },
         { t: "있어요 e 없어요", b: "Ter ou existir, e não ter ou não existir. O que se tem leva 이 ou 가.", ex: [["시간이 있어요.", "Tenho tempo."], ["돈이 없어요.", "Não tenho dinheiro."]] },
-        { t: "Presente polido", b: "Se a última vogal do radical é ㅏ ou ㅗ, acrescenta-se 아요; nos outros casos, 어요. 하다 vira 해요.", ex: [["가다 → 가요", "ir"], ["먹다 → 먹어요", "comer"], ["공부하다 → 공부해요", "estudar"]] }
+        { t: "Presente polido", b: "Se a última vogal do radical é ㅏ ou ㅗ, acrescenta-se 아요; nos outros casos, 어요. 하다 vira 해요. Havendo encontro de vogais, há contração: 오다 → 와요, 보다 → 봐요, 주다 → 줘요. Radicais terminados em ㅡ perdem o ㅡ: 쓰다 → 써요, 아프다 → 아파요.", ex: [["가다 → 가요", "ir"], ["먹다 → 먹어요", "comer"], ["공부하다 → 공부해요", "estudar"]] }
       ], q: [
         { k: "m", q: "친구（　）와요.", o: ["가", "이", "을", "는데"], e: "친구 termina em vogal." },
         { k: "m", q: "선생님（　）책을 읽어요.", o: ["이", "가", "를", "예요"], e: "" },
-        { k: "m", q: "물（　）마셔요.", o: ["을", "를", "이", "는"], e: "" },
-        { k: "m", q: "커피（　）마셔요.", o: ["를", "을", "이", "은"], e: "" },
+        { k: "m", q: "물（　）마셔요.", o: ["을", "를", "이", "에"], e: "" },
+        { k: "m", q: "커피（　）마셔요.", o: ["를", "을", "이", "에"], e: "" },
         { k: "m", q: "Presente polido de 먹다:", o: ["먹어요", "먹아요", "먹해요", "먹요"], e: "A vogal do radical é ㅓ, então 어요." },
         { k: "m", q: "Presente polido de 공부하다:", o: ["공부해요", "공부하요", "공부아요", "공부어요"], e: "" },
         { k: "o", q: "Eu estudo coreano.", w: ["저는", "한국어를", "공부해요"] },
