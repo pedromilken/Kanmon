@@ -1,11 +1,13 @@
 /* Ciclo de auditoria do Kanmon: um comando que confere o conteúdo, atualiza o material de revisão e registra a evolução.
    Uso: node tools/auditar.js            (ciclo completo)
         node tools/auditar.js --sem-historico   (não acrescenta linha ao histórico)
+        node tools/auditar.js --llm             (antes, chama os modelos configurados: node tools/auditar_llm.js)
    O que faz, na ordem:
      1. auditoria automática: regras de consistência sobre todo o conteúdo  -> auditoria/automatica/
      2. planilhas de revisão para especialistas                             -> auditoria/humana/planilhas/
      3. material para auditoria por modelos de linguagem                    -> auditoria/llm/prompts/
      4. triagem: junta as respostas dos modelos que houver                  -> auditoria/triagem/
+        e cruza cada apontamento com as decisões registradas              -> triagem/pendentes.csv, triagem/para-especialista.csv
      5. conta as revisões humanas devolvidas em auditoria/humana/preenchidas/
      6. evolução: estado por idioma e uma linha no histórico                -> auditoria/evolucao/
      7. relatório de leitura rápida                                         -> auditoria/RELATORIO.md
@@ -50,7 +52,7 @@ for (const l of LANGS) { const D = DATA[l], re = D.re ? new RegExp(D.re) : null,
 fs.writeFileSync(path.join(A, "automatica", "problemas.csv"), csv([["idioma", "gravidade", "id", "problema"], ...P]));
 
 /* ---------- 2 a 4. planilhas, material para modelos, triagem ---------- */
-run("node tools/review.js"); run("node tools/auditoria_llm.js"); run("node tools/auditoria_unico.js");
+run("node tools/review.js"); if (process.argv.includes("--llm")) cp.execSync("node tools/auditar_llm.js", { cwd: root, stdio: "inherit" }); run("node tools/auditoria_llm.js"); run("node tools/auditoria_unico.js");
 const respDir = path.join(A, "llm", "respostas"), resp = fs.readdirSync(respDir).filter(f => f.endsWith(".csv"));
 for (const l of LANGS) if (resp.some(f => f.startsWith(l + "-"))) run("node tools/juntar_auditoria.js " + l, { KANMON_QUIET: "1" });
 
@@ -78,6 +80,12 @@ const histFile = path.join(A, "evolucao", "historico.csv"), hist = fs.existsSync
 if (!process.argv.includes("--sem-historico") && !(hist.length > 1 && last.slice(1).join("|") === line.slice(1).map(String).join("|"))) hist.push(line);
 fs.writeFileSync(histFile, csv(hist));
 
+/* ---------- decisões sobre os apontamentos e cobertura dos modelos ---------- */
+const LIB = require("./lib_auditoria.js"), ST = LIB.status(LIB.flags(), LIB.decisions()), cnt = (l, d) => ST.filter(f => f.idioma === l && (!d || f.decisao === d)).length, FH = ["idioma", "id", "modelo", "origem", "veredito", "correcao", "tambem_serve", "comentario", "decisao", "motivo"], frow = f => [f.idioma, f.id, f.modelo, f.origem, f.veredito, f.correcao, f.tambem, f.comentario, f.decisao, f.motivo];
+fs.writeFileSync(path.join(A, "triagem", "pendentes.csv"), csv([FH, ...ST.filter(f => f.decisao === "pendente").map(frow)]));
+fs.writeFileSync(path.join(A, "triagem", "para-especialista.csv"), csv([FH, ...ST.filter(f => f.decisao === "especialista").map(frow)]));
+const COV = LIB.coverage(), pend = ST.filter(f => f.decisao === "pendente").length, desat = COV.filter(c => c.emDia < c.pedacos).length;
+
 /* ---------- 7. relatório ---------- */
 const errs = P.filter(p => p[1] === "erro"), tab = (h, rows) => `| ${h.join(" | ")} |\n|${h.map(() => "---").join("|")}|\n` + rows.map(r => `| ${r.join(" | ")} |`).join("\n");
 const rel = `# Kanmon: relatório de auditoria
@@ -94,10 +102,23 @@ Gerado em ${today} por \`node tools/auditar.js\`. Versão ${version}, commit ${c
 - Auditoria por modelos: ${per.filter(p => p.modelos).length} idiomas com resposta, ${sum("llm")} linhas apontadas, ${sum("llm2")} por dois ou mais modelos
 - Revisão humana: ${per.filter(p => p.humanas).length} idiomas com planilha devolvida, ${sum("humanas")} linhas revistas (${sum("aprovadas")} aprovadas, ${sum("corrigidas")} com correção)
 - Correções registradas: ${corr}
+- Apontamentos dos modelos: ${ST.length}; pendentes de decisão: ${pend}; à espera do especialista: ${ST.filter(f => f.decisao === "especialista").length}
 
 ## Estado por idioma
 
 ${tab(["Idioma", "Níveis", "Portões", "Exercícios", "Linhas", "Erros", "Avisos", "Modelos", "Apontadas", "Humanas", "Etapa"], per.map(p => [p.nome, p.niveis, p.portoes, p.exercicios, p.linhas, p.erros, p.avisos, p.modelos || "nenhum", p.llm, p.humanas, p.etapa]))}
+
+## Apontamentos dos modelos e decisões
+
+Cada apontamento recebe uma decisão em \`triagem/decisoes.csv\` (\`node tools/decidir.js\`). Os pendentes estão em \`triagem/pendentes.csv\`.
+
+${tab(["Idioma", "Apontamentos", "Aplicados", "Sem mudança", "Rejeitados", "Para o especialista", "Pendentes"], per.filter(p => cnt(p.l)).map(p => [p.nome, cnt(p.l), cnt(p.l, "aplicada"), cnt(p.l, "sem_mudanca"), cnt(p.l, "rejeitada"), cnt(p.l, "especialista"), cnt(p.l, "pendente")]))}
+
+## Cobertura das execuções automáticas
+
+${COV.length ? tab(["Modelo", "Nome no provedor", "Idioma", "Pedaços em dia", "Apontamentos", "Última execução"], COV.map(c => [c.modelo, c.nome, c.idioma, c.emDia + " de " + c.pedacos + (c.emDia < c.pedacos ? " (refazer)" : ""), c.apontamentos, c.data.slice(0, 10)])) : "Nenhuma execução automática ainda. Veja \`auditoria/README.md\`."}
+
+As respostas coladas à mão de conversas com modelos não têm controle de versão: valem para o conteúdo da data em que foram dadas.
 
 ## Erros da auditoria automática
 
@@ -110,4 +131,4 @@ Os avisos estão em \`automatica/problemas.csv\`.
 ${tab(["Data", "Versão", "Idiomas", "Portões", "Exercícios", "Testes", "Erros", "Avisos", "Linhas por modelos", "Linhas humanas", "Correções"], hist.slice(1).slice(-12).map(r => [r[0], r[1], r[3], r[4], r[6], r[10], r[13], r[14], r[16], r[18], r[19]]))}
 `;
 fs.writeFileSync(path.join(A, "RELATORIO.md"), rel);
-console.log(`${LANGS.length} idiomas; ${sum("erros")} erros e ${sum("avisos")} avisos automáticos; ${per.filter(p => p.modelos).length} idiomas com auditoria por modelos; ${per.filter(p => p.humanas).length} com revisão humana.\n-> auditoria/RELATORIO.md`);
+console.log(`${LANGS.length} idiomas; ${sum("erros")} erros e ${sum("avisos")} avisos automáticos; ${per.filter(p => p.modelos).length} idiomas com auditoria por modelos; ${per.filter(p => p.humanas).length} com revisão humana.\n${ST.length} apontamentos de modelos; ${pend} pendentes de decisão${desat ? "; " + desat + " execuções automáticas desatualizadas" : ""}.\n-> auditoria/RELATORIO.md`);

@@ -9,3 +9,7 @@ auditoria/uso/*
 !auditoria/uso/.gitkeep
 auditoria/humana/formulario/*
 !auditoria/humana/formulario/.gitkeep
+
+# chaves e contagem de uso dos modelos
+.env
+auditoria/llm/execucoes/_uso.json

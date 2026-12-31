@@ -12,24 +12,82 @@ Ele não altera o conteúdo da ferramenta. As correções são aplicadas à mão
 
 ## O ciclo
 
-1. **Automática.** Regras de consistência sobre todo o conteúdo: opções repetidas, exemplo sem tradução, texto fora da escrita do idioma, baralho com carta repetida, nível sem vocabulário. Sai em `automatica/problemas.csv`.
-2. **Por modelos.** Cada idioma vira um arquivo com instruções e linhas a conferir, em `llm/prompts/`. As respostas dos modelos ficam em `llm/respostas/`.
-3. **Triagem.** As respostas são juntadas à planilha do idioma em `triagem/`, com as linhas apontadas no topo, ordenadas por quantos modelos concordam.
-4. **Humana.** O especialista recebe a planilha de `triagem/` (ou a de `humana/planilhas/`, se não houve auditoria por modelos) e devolve preenchida em `humana/preenchidas/`.
-5. **Correção.** Cada correção aceita é aplicada em `src/` e ganha uma linha em `evolucao/correcoes.csv`.
-6. **Evolução.** A cada rodada, `evolucao/historico.csv` recebe uma linha com os números da ferramenta e da auditoria.
+1. **Automática.** Regras de consistência sobre todo o conteúdo: opções repetidas, exemplo sem tradução, texto fora da escrita do idioma, baralho com carta repetida. Sai em `automatica/problemas.csv`.
+2. **Por modelos.** `node tools/auditar_llm.js` chama cada modelo configurado, linha por linha, valida a resposta e guarda os apontamentos.
+3. **Triagem.** Os apontamentos são juntados à planilha do idioma em `triagem/`, com as linhas apontadas no topo, ordenadas por quantos modelos concordam.
+4. **Decisão.** Cada apontamento recebe uma decisão em `triagem/decisoes.csv`: aplicada, sem mudança, rejeitada ou para o especialista. O que falta decidir fica em `triagem/pendentes.csv`.
+5. **Humana.** O especialista recebe a planilha de `triagem/` e a lista `triagem/para-especialista.csv`, e devolve em `humana/preenchidas/`.
+6. **Correção.** Cada correção aceita é aplicada em `src/` e ganha uma linha em `evolucao/correcoes.csv`.
+7. **Evolução.** A cada rodada, `evolucao/historico.csv` recebe uma linha com os números da ferramenta e da auditoria.
 
 A auditoria por modelos é triagem: diz ao especialista por onde começar. A palavra final sobre a língua é do falante nativo.
+
+## Auditoria automática por modelos
+
+Três comandos, nesta ordem:
+
+```
+node tools/auditar_llm.js --verificar   # diz quais modelos estão prontos
+node tools/auditar_llm.js               # audita o que falta ou mudou
+node tools/auditar.js                   # atualiza triagem, pendentes e relatório
+```
+
+`node tools/auditar.js --llm` faz os dois últimos de uma vez.
+
+**Como funciona.** Cada idioma é cortado em pedaços de poucas linhas, e cada pedaço é um pedido ao modelo. O resultado de cada pedaço é guardado em `llm/execucoes/<modelo>/<idioma>.json`. Se a rodada parar por cota ou queda de rede, a seguinte continua do ponto em que parou. Um pedaço só é auditado de novo quando alguma linha dele muda, então corrigir uma frase refaz um pedido, não o idioma inteiro.
+
+**O que é conferido em cada resposta.** O identificador precisa existir no pedaço enviado (os inventados são descartados e contados), o veredito é normalizado, e resposta fora do formato é pedida de novo. Idioma só conta como auditado quando todos os pedaços voltaram.
+
+**Modelos.** Ficam em `config/modelos.json`. Qualquer serviço que fale o formato de chat da OpenAI serve, o que inclui o Ollama no próprio computador.
+
+| Id | O que é | Chave |
+|---|---|---|
+| `local` | modelo no seu computador, pelo Ollama | nenhuma |
+| `gemini_api` | Gemini, camada gratuita | `GEMINI_API_KEY` |
+| `groq_api` | Groq, camada gratuita | `GROQ_API_KEY` |
+| `openrouter_api` | OpenRouter, modelos com `:free` no nome | `OPENROUTER_API_KEY` |
+| `mistral_api` | Mistral, camada gratuita | `MISTRAL_API_KEY` |
+
+Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `node tools/auditar_llm.js --listar <id>` mostra os nomes que o provedor oferece hoje; ajuste `modelo`, `porMinuto` e `limiteDia` na configuração.
+
+**Modelo local.** Instale o Ollama, baixe um modelo (`ollama pull <nome>`), escreva o nome em `modelo` na entrada `local` e rode. Não sai nada do computador e não há cota; o limite é a memória da máquina. Modelos pequenos erram mais em línguas com menos material, então valem como mais um voto, não como auditor único.
+
+**Chaves.** Copie `.env.example` para `.env` e preencha as que tiver. O `.env` fica fora do repositório. Nunca escreva chave em `config/modelos.json`.
+
+**Sem custo.** Três travas: só roda modelo marcado `"gratuito": true`; há um teto diário de pedidos por modelo (`limiteDia`); e a rodada respeita o intervalo entre pedidos (`porMinuto`). A garantia de fato vem da conta: use chave de conta sem cartão cadastrado, e o provedor recusa o pedido ao esgotar a cota em vez de cobrar.
+
+**Privacidade.** O que é enviado é só o conteúdo didático do Kanmon. Camadas gratuitas costumam poder usar o que recebem para treinar modelos; como o repositório é público, isso não muda nada aqui.
+
+**No GitHub.** `.github/workflows/auditoria.yml` roda a mesma coisa pelo GitHub Actions, à mão ou toda segunda-feira, com as chaves guardadas nos segredos do repositório. Modelo local não roda lá.
+
+## Decisões
+
+```
+node tools/decidir.js --pendentes            # o que falta decidir
+node tools/decidir.js --pendentes bn         # só um idioma
+node tools/decidir.js bn dlg0.3 rejeitada "o tratamento do diálogo está coerente"
+```
+
+| Decisão | Quando usar |
+|---|---|
+| `aplicada` | o conteúdo foi corrigido em `src/` |
+| `sem_mudanca` | a observação procede, mas não cabe mudar agora |
+| `rejeitada` | o modelo errou |
+| `especialista` | fica para o falante nativo |
+
+Uma decisão vale para os apontamentos da linha feitos antes dela. Se um modelo apontar a mesma linha numa rodada posterior, o apontamento novo volta como pendente.
 
 ## Pastas
 
 | Pasta | O que tem | Quem escreve |
 |---|---|---|
 | `RELATORIO.md` | Resumo de leitura rápida do estado atual | o comando |
+| `config/` | `modelos.json`: os modelos auditores | você |
 | `automatica/` | `problemas.csv`: erros e avisos das regras automáticas | o comando |
-| `llm/prompts/` | Um arquivo por idioma e um arquivo único com todos | o comando |
-| `llm/respostas/` | Respostas dos modelos, em CSV | você |
-| `triagem/` | Planilhas com os apontamentos dos modelos juntados | o comando |
+| `llm/execucoes/` | Resultado de cada pedaço, por modelo e idioma | o comando |
+| `llm/respostas/` | Apontamentos por idioma e modelo, em CSV | o comando; você, nas respostas coladas à mão |
+| `llm/prompts/` | Arquivos para enviar a um modelo numa conversa (caminho manual) | o comando |
+| `triagem/` | Planilhas com os apontamentos juntados; `decisoes.csv`, `pendentes.csv`, `para-especialista.csv` | o comando e você |
 | `humana/planilhas/` | Planilhas em branco, uma por idioma | o comando |
 | `humana/preenchidas/` | Planilhas devolvidas pelos especialistas | você |
 | `humana/formulario/` | Exportação das respostas do formulário de avaliação da ferramenta | você |
@@ -44,7 +102,9 @@ A auditoria por modelos é triagem: diz ao especialista por onde começar. A pal
 
 Códigos dos idiomas: `ja zh ko fil en es fr de ru hi ur bn mr pa tr id vi ar ta te`.
 
-## Como enviar a um modelo
+## Caminho manual: enviar a um modelo numa conversa
+
+Serve para modelos sem API gratuita. As respostas coladas à mão entram na mesma triagem, mas não têm controle de versão: valem para o conteúdo do dia em que foram dadas.
 
 Uma conversa nova para cada arquivo de `llm/prompts/`, com esta mensagem:
 

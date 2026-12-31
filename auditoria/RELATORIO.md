@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 4f240e7ce0, commit bb0ca87.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão 4f240e7ce0, commit 4a03cfa.
 
 ## Resumo
 
@@ -12,6 +12,7 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 4f240e7ce0, commit bb0
 - Auditoria por modelos: 12 idiomas com resposta, 170 linhas apontadas, 9 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
 - Correções registradas: 90
+- Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 7
 
 ## Estado por idioma
 
@@ -38,6 +39,31 @@ Gerado em 2026-12-30 por `node tools/auditar.js`. Versão 4f240e7ce0, commit bb0
 | Tâmil | CEFR A1 até B1 | 5 | 334 | 168 | 0 | 0 | chatgpt, deepseek, gemini | 56 | 0 | auditado por modelos |
 | Télugo | CEFR A1 até B1 | 5 | 381 | 177 | 0 | 0 | deepseek, gemini | 19 | 0 | auditado por modelos |
 
+## Apontamentos dos modelos e decisões
+
+Cada apontamento recebe uma decisão em `triagem/decisoes.csv` (`node tools/decidir.js`). Os pendentes estão em `triagem/pendentes.csv`.
+
+| Idioma | Apontamentos | Aplicados | Sem mudança | Rejeitados | Para o especialista | Pendentes |
+|---|---|---|---|---|---|---|
+| Russo | 7 | 5 | 2 | 0 | 0 | 0 |
+| Hindi | 7 | 3 | 4 | 0 | 0 | 0 |
+| Urdu | 6 | 3 | 2 | 1 | 0 | 0 |
+| Bengali | 21 | 14 | 1 | 2 | 4 | 0 |
+| Marati | 7 | 4 | 2 | 0 | 1 | 0 |
+| Punjabi | 6 | 2 | 2 | 0 | 2 | 0 |
+| Turco | 6 | 5 | 1 | 0 | 0 | 0 |
+| Indonésio | 6 | 5 | 1 | 0 | 0 | 0 |
+| Vietnamita | 5 | 5 | 0 | 0 | 0 | 0 |
+| Árabe | 34 | 34 | 0 | 0 | 0 | 0 |
+| Tâmil | 57 | 53 | 4 | 0 | 0 | 0 |
+| Télugo | 22 | 22 | 0 | 0 | 0 | 0 |
+
+## Cobertura das execuções automáticas
+
+Nenhuma execução automática ainda. Veja `auditoria/README.md`.
+
+As respostas coladas à mão de conversas com modelos não têm controle de versão: valem para o conteúdo da data em que foram dadas.
+
 ## Erros da auditoria automática
 
 Nenhum.
@@ -59,3 +85,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 67f540bd08 | 20 | 145 | 8571 | 431 | 0 | 0 | 165 | 0 | 83 |
 | 2026-12-30 | bc4a0e7369 | 20 | 145 | 8571 | 431 | 0 | 0 | 165 | 0 | 84 |
 | 2026-12-30 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
+| 2026-12-31 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
