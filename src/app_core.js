@@ -89,7 +89,7 @@ function ask(it, mode, next) {
 }
 function grade() {
   const it = Q.it; Q.done = true;
-  Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? Q.built.map(t => t.label).join("\u0001") === ENGINE.answerKey(it) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
+  Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? ENGINE.orderOk(it, Q.built.map(t => t.label)) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
   Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, counted: it.src !== "llm" });
   if (RUN) { RUN.n++; if (Q.ok) RUN.ok++; }
   if (Q.res.was < ENGINE.UNLOCK && Q.res.now >= ENGINE.UNLOCK && it.src !== "llm") toast("Portão aberto: o próximo já pode ser praticado.");

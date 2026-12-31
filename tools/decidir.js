@@ -12,6 +12,6 @@ if (a[0] === "--pendentes") { const st = L.status(L.flags(), L.decisions()).filt
   console.log(`${st.length} apontamentos pendentes.`); process.exit(0); }
 const [l, id, dec, ...why] = a;
 if (!l || !id || !L.DECISOES.includes(dec)) { console.log('Uso: node tools/decidir.js <idioma> <id> <' + L.DECISOES.join("|") + '> "motivo"'); process.exit(1); }
-if (!L.sheet(l).some(r => r.id === id)) { console.log(`A linha ${id} não existe na planilha de ${l}.`); process.exit(1); }
-const list = L.decisions(); list.push({ idioma: l, id, decisao: dec, motivo: why.join(" "), data: new Date().toISOString().slice(0, 19), quem: process.env.KANMON_QUEM || "" }); L.saveDecisions(list);
+if (id !== "*" && !L.sheet(l).some(r => r.id === id)) { console.log(`A linha ${id} não existe na planilha de ${l}.`); process.exit(1); }
+const list = L.decisions(); list.push({ idioma: l, id, decisao: dec, motivo: why.join(" "), data: new Date().toISOString().slice(0, 19), quem: process.env.KANMON_QUEM || "", conteudo: L.lineSig(l, id) }); L.saveDecisions(list);
 console.log(`Registrado: ${l} ${id} -> ${dec}`);

@@ -12,6 +12,7 @@ const langs = () => fs.readdirSync(path.join(A, "humana", "planilhas")).map(f =>
 /* Linhas de um idioma, só com o que o auditor precisa ler. */
 function sheet(l) { const rows = parse(fs.readFileSync(path.join(A, "humana", "planilhas", `kanmon-revisao-${l}.csv`), "utf8")), H = rows.shift(), ix = k => H.indexOf(k);
   return rows.map(r => { const o = { id: r[ix("id")], nivel: r[ix("nivel")], licao: r[ix("portao")], tipo: r[ix("tipo")], texto: r[ix("texto_no_idioma")], leitura: r[ix("leitura")], pt: r[ix("portugues")], contexto: r[ix("contexto")] };
+    if (/^explica/.test(o.tipo || "")) { o.titulo = o.texto; o.explicacao = o.pt; delete o.texto; delete o.pt; }
     for (const k of Object.keys(o)) if (!o[k]) delete o[k]; return o; }); }
 const VER = { erro: "erro", error: "erro", duvida: "duvida", "dúvida": "duvida", doubt: "duvida", estilo: "estilo", style: "estilo" };
 /* Todos os apontamentos registrados: respostas coladas à mão (CSV em llm/manual/respostas/) e execuções automáticas (llm/execucoes/). */
@@ -24,13 +25,17 @@ function flags() { const out = [], R = path.join(A, "llm", "manual", "respostas"
     for (const r of rows) { const id = g(r, "id"); if (!id || id === "RESUMO" || id === "INTERROMPIDO" || /campo .*vazio/i.test(r.join(" "))) continue;
       out.push({ idioma: m[1], id, modelo: m[2], origem: "manual", data: "2026-12-30T00:00:00", veredito: VER[g(r, "veredito").toLowerCase()] || g(r, "veredito"), correcao: g(r, "correcao"), tambem: g(r, "tambem_serve"), comentario: g(r, "comentario") }); } }
   return out; }
-const DEC = path.join(A, "triagem", "decisoes.csv"), DH = ["idioma", "id", "decisao", "motivo", "data", "quem"];
-function decisions() { if (!fs.existsSync(DEC)) return []; const rows = parse(fs.readFileSync(DEC, "utf8")); rows.shift(); return rows.map(r => ({ idioma: r[0], id: r[1], decisao: r[2], motivo: r[3], data: r[4], quem: r[5] })); }
-function saveDecisions(list) { list.sort((a, b) => a.idioma.localeCompare(b.idioma) || a.id.localeCompare(b.id) || a.data.localeCompare(b.data)); fs.writeFileSync(DEC, csv([DH, ...list.map(d => [d.idioma, d.id, d.decisao, d.motivo, d.data, d.quem])])); }
-/* Um apontamento está resolvido quando há decisão para a linha tomada depois dele. */
+const DEC = path.join(A, "triagem", "decisoes.csv"), DH = ["idioma", "id", "decisao", "motivo", "data", "quem", "conteudo"];
+function decisions() { if (!fs.existsSync(DEC)) return []; const rows = parse(fs.readFileSync(DEC, "utf8")); rows.shift(); return rows.map(r => ({ idioma: r[0], id: r[1], decisao: r[2], motivo: r[3], data: r[4], quem: r[5], conteudo: r[6] || "" })); }
+function saveDecisions(list) { list.sort((a, b) => a.idioma.localeCompare(b.idioma) || a.id.localeCompare(b.id) || a.data.localeCompare(b.data)); fs.writeFileSync(DEC, csv([DH, ...list.map(d => [d.idioma, d.id, d.decisao, d.motivo, d.data, d.quem, d.conteudo || ""])])); }
+/* Assinatura do conteúdo de uma linha, para saber se ela mudou desde a decisão. */
+const SIG = {}; function lineSig(l, id) { if (!SIG[l]) { SIG[l] = {}; try { for (const r of sheet(l)) SIG[l][r.id] = sha(JSON.stringify(r)); } catch (e) {} } return SIG[l][id] || ""; }
+/* Um apontamento está resolvido quando há decisão para a linha tomada depois dele. Decisão que não mudou o conteúdo (rejeitada, sem mudança, especialista)
+   continua valendo para apontamentos posteriores enquanto a linha estiver igual: o mesmo alarme não volta a cada rodada. */
 function status(fl, decs) { const last = {}; for (const d of decs) { const k = d.idioma + "\t" + d.id; if (!last[k] || d.data > last[k].data) last[k] = d; }
-  return fl.map(f => { const d = last[f.idioma + "\t" + f.id]; return Object.assign({}, f, { decisao: d && d.data >= f.data ? d.decisao : "pendente", motivo: d && d.data >= f.data ? d.motivo : "" }); }); }
-const VERSAO = "2"; /* muda quando as instruções ao modelo mudam: força nova auditoria de tudo */
+  return fl.map(f => { const d = last[f.idioma + "\t" + f.id], antes = d && d.data >= f.data, igual = d && !antes && d.decisao !== "aplicada" && d.conteudo && d.conteudo === lineSig(f.idioma, f.id);
+    return Object.assign({}, f, { decisao: antes || igual ? d.decisao : "pendente", motivo: antes || igual ? d.motivo : "", repetido: !!igual }); }); }
+const VERSAO = "3"; /* muda quando as instruções ao modelo mudam: força nova auditoria de tudo */
 function chunks(m, l, rows) { const n = m.linhasPorPedido || 40, out = []; for (let i = 0; i < rows.length; i += n) { const part = rows.slice(i, i + n); out.push({ part, h: sha(VERSAO + "\n" + m.modelo + "\n" + l + "\n" + JSON.stringify(part)) }); } return out; }
 function config() { return JSON.parse(fs.readFileSync(process.env.KANMON_MODELOS || path.join(A, "config", "modelos.json"), "utf8")).modelos; }
 /* Cobertura das execuções automáticas: por modelo e idioma, quantos pedaços estão em dia com o conteúdo atual. */
@@ -54,4 +59,4 @@ function scanSecrets() { const vals = Object.entries(Object.assign({}, readEnv(p
       if (rel === ".env") { if (/=\s*\S/.test(t.replace(/^#.*$/gm, ""))) hits.push([rel, "arquivo de chaves dentro da pasta do projeto"]); continue; }
       const v = vals.find(([, x]) => t.includes(x)); if (v) hits.push([rel, "contém o valor de " + v[0]]); else if (pats.some(r => r.test(t))) hits.push([rel, "contém texto com formato de chave"]); } };
   walk(root); return hits; }
-module.exports = { KEYFILE, readEnv, loadKeys, writeKeys, mask, scanSecrets, VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };
+module.exports = { lineSig, KEYFILE, readEnv, loadKeys, writeKeys, mask, scanSecrets, VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };

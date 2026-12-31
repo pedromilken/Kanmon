@@ -113,5 +113,7 @@ ok(["en", "es", "fr", "de"].every(l => E.LANGS.includes(l) && DATA[l].group === 
 for (const l of ["en", "es", "fr", "de"]) { const x = E.itemsFor(l + "1", {}).find(i => i.type === "type" && i.p); ok(x && E.typeOk(x, x.card[0]) && E.typeOk(x, x.card[0].toUpperCase()) && !E.typeOk(x, "zzz") && E.prompt(x) === x.card[2], l + ": exercício de escrever a palavra");
   ok(DATA[l].units.every(u => u.q.filter(q => q.k === "m").every(q => q.o.length === 4 && new Set(q.o).size === 4)), l + ": quatro opções distintas em cada questão"); }
 ok(TUTOR.parseItems(gen, "de").length === 0, "portão de forma: questão em japonês recusada no alemão");
+{ const it = E.itemsFor("bn4", {}).find(i => i.type === "order" && i.q.a); ok(it && E.orderOk(it, it.q.w) && E.orderOk(it, it.q.a[0]) && !E.orderOk(it, it.q.w.slice().reverse()), "montar a frase: ordem alternativa declarada é aceita");
+  ok(E.LANGS.every(l => DATA[l].units.every(u => u.q.filter(q => q.a).every(q => q.a.every(a => a.slice().sort().join() === q.w.slice().sort().join())))), "ordens alternativas usam as mesmas palavras da principal"); }
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

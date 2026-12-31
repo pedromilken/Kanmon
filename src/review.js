@@ -9,7 +9,7 @@ const REVIEW = (() => {
     if (CACHE[l]) return CACHE[l];
     const out = [], D = DATA[l], push = (id, k, lv, gate, txt, rd, pt, x) => out.push(Object.assign({ id, k, lv, gate, txt: txt || "", rd: rd || "", pt: pt || (rd ? "sinal da escrita; lê-se " + rd : "") }, x || {}));
     D.levels.forEach(L => L.u.forEach(uid => { const u = ENGINE.UNITS[uid];
-      u.q.forEach((q, i) => q.k === "o" ? push(`${uid}.q${i}`, "order", L.id, u.t, q.w.join(" "), "", q.q, { w: q.w })
+      u.q.forEach((q, i) => q.k === "o" ? push(`${uid}.q${i}`, "order", L.id, u.t, q.w.join(" "), "", q.q, { w: q.w, a: q.a })
         : push(`${uid}.q${i}`, "gap", L.id, u.t, q.o[0], "", q.q, { wrong: q.o.slice(1), note: q.e || "" }));
       u.g.forEach((g, i) => { g.ex.forEach((e, j) => push(`${uid}.g${i}.ex${j}`, "ex", L.id, u.t, e[0], e[2], e[1], { rule: g.t })); push(`${uid}.g${i}`, "rule", L.id, u.t, g.t, "", g.b); }); }));
     D.dialogs.forEach((d, di) => d.l.forEach((x, i) => push(`dlg${di}.${i}`, "dlg", D.levels[0].id, d.t, x[1], x[3], x[2], { who: x[0] })));
@@ -18,7 +18,7 @@ const REVIEW = (() => {
     D.culture.forEach(n => push(`cult.${n.id}`, "cult", "", DATA.cats[n.cat] || "", "", "", n.t + ": " + n.b));
     return CACHE[l] = out;
   }
-  const context = it => it.k === "gap" ? "erradas: " + it.wrong.join(" | ") + (it.note ? " · nota: " + it.note : "") : it.k === "order" ? "há outra ordem aceitável?" : it.k === "ex" ? it.rule : it.k === "dlg" ? "fala " + it.who : "";
+  const context = it => it.k === "gap" ? "erradas: " + it.wrong.join(" | ") + (it.note ? " · nota: " + it.note : "") : it.k === "order" ? "há outra ordem aceitável?" + (it.a && it.a.length ? " · já aceitas também: " + it.a.map(x => x.join(" ")).join(" | ") : "") : it.k === "ex" ? it.rule : it.k === "dlg" ? "fala " + it.who : "";
   const csv = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   /* ans: { id: { v: "ok" | "odd" | "bad", alt: [...], fix, note } } */
   function toCsv(l, ans, who) {

@@ -1,18 +1,18 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit 11f4b7c.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão 983e2b57ac, commit eabf36b.
 
 ## Resumo
 
 - Idiomas: 20
 - Portões: 145; perguntas escritas: 1229; exercícios: 8571
 - Linhas de revisão: 4990
-- Testes: 431 aprovados, nenhum falho
+- Testes: 433 aprovados, nenhum falho
 - Auditoria automática: 0 erros e 0 avisos
 - Auditoria por modelos: 12 idiomas com resposta, 170 linhas apontadas, 9 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 90
-- Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 7
+- Correções registradas: 102
+- Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 8
 
 ## Estado por idioma
 
@@ -48,7 +48,7 @@ Cada apontamento recebe uma decisão em `triagem/decisoes.csv` (`node tools/deci
 | Russo | 7 | 5 | 2 | 0 | 0 | 0 |
 | Hindi | 7 | 3 | 4 | 0 | 0 | 0 |
 | Urdu | 6 | 3 | 2 | 1 | 0 | 0 |
-| Bengali | 21 | 14 | 1 | 2 | 4 | 0 |
+| Bengali | 21 | 7 | 6 | 3 | 5 | 0 |
 | Marati | 7 | 4 | 2 | 0 | 1 | 0 |
 | Punjabi | 6 | 2 | 2 | 0 | 2 | 0 |
 | Turco | 6 | 5 | 1 | 0 | 0 | 0 |
@@ -77,7 +77,6 @@ Os avisos estão em `automatica/problemas.csv`.
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
-| 2026-12-30 | 558e3d700e | 20 | 145 | 8573 | 431 | 0 | 0 | 9 | 0 | 8 |
 | 2026-12-30 | 6093750394 | 20 | 145 | 8573 | 431 | 0 | 0 | 27 | 0 | 23 |
 | 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
 | 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |
@@ -88,3 +87,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-30 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
 | 2026-12-31 | 4f240e7ce0 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
 | 2026-12-31 | c6104ab796 | 20 | 145 | 8571 | 431 | 0 | 0 | 170 | 0 | 90 |
+| 2026-12-31 | 983e2b57ac | 20 | 145 | 8571 | 433 | 0 | 0 | 170 | 0 | 102 |

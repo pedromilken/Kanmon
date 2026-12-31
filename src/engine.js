@@ -30,6 +30,8 @@ const ENGINE = (() => {
   const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
   const typeClean = rd => /^[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12}(, [A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12})*$/.test(rd || "");
   const typeAcc = rd => rd.split(/,\s*/).flatMap(x => [norm(x), norm(x).replace(/v/g, "u")]);
+  /* Montar a frase: vale a ordem principal (q.w) e as ordens alternativas declaradas em q.a. */
+  const orderOk = (it, labels) => [it.q.w].concat(it.q.a || []).some(w => w.join("\u0001") === labels.join("\u0001"));
   const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
   function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
   const EXP = {}, DLP = {}, IC = {};
@@ -218,5 +220,5 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, orderOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
 })();
