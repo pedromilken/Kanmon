@@ -1,4 +1,4 @@
-# Auditoria por modelos, rodada à mão ou toda segunda-feira. Só chama modelos que tenham chave nos segredos do repositório.
+# Auditoria por modelos, rodada à mão pela aba Actions (botão Run workflow). Só chama modelos que tenham chave nos segredos do repositório.
 # Segredos (Settings > Secrets and variables > Actions): GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, MISTRAL_API_KEY.
 name: Auditoria por modelos
 on:
@@ -8,8 +8,6 @@ on:
         description: "Idiomas separados por vírgula (vazio = todos)"
         required: false
         default: ""
-  schedule:
-    - cron: "17 9 * * 1"
 permissions:
   contents: write
 jobs:

@@ -58,7 +58,7 @@ Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `no
 
 **Privacidade.** O que é enviado é só o conteúdo didático do Kanmon. Camadas gratuitas costumam poder usar o que recebem para treinar modelos; como o repositório é público, isso não muda nada aqui.
 
-**No GitHub.** `.github/workflows/auditoria.yml` roda a mesma coisa pelo GitHub Actions, à mão ou toda segunda-feira, com as chaves guardadas nos segredos do repositório. Modelo local não roda lá.
+**No GitHub.** `.github/workflows/auditoria.yml` roda a mesma coisa pelo GitHub Actions, quando você aperta Run workflow na aba Actions, com as chaves guardadas nos segredos do repositório. Modelo local não roda lá.
 
 ## Decisões
 
