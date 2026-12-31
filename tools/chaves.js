@@ -13,7 +13,7 @@
 const fs = require("fs"), path = require("path"), L = require("./lib_auditoria.js"), [cmd, arg] = process.argv.slice(2);
 const cp = require("child_process"), clip = () => { try { return process.platform === "win32" ? cp.execSync("powershell -NoProfile -Command Get-Clipboard", { encoding: "utf8" }) : process.platform === "darwin" ? cp.execSync("pbpaste", { encoding: "utf8" }) : ""; } catch (e) { return ""; } };
 /* Formato esperado de cada chave, só para avisar quando o que foi colado não parece uma chave. */
-const FORMA = { OPENAI_API_KEY: [/^sk-/, 250], DEEPSEEK_API_KEY: [/^sk-/, 80], GEMINI_API_KEY: [/^AI/, 80], GROQ_API_KEY: [/^gsk_/, 120], OPENROUTER_API_KEY: [/^sk-or-/, 120], MISTRAL_API_KEY: [/^./, 80] };
+const FORMA = { OPENAI_API_KEY: [/^sk-/, 250], DEEPSEEK_API_KEY: [/^sk-/, 80], GEMINI_API_KEY: [/^./, 70], GROQ_API_KEY: [/^gsk_/, 120], OPENROUTER_API_KEY: [/^sk-or-/, 120], MISTRAL_API_KEY: [/^./, 80] };
 async function testar(n, v) { const m = L.config().find(x => x.chaveEnv === n); if (!m) return "sem modelo configurado para esta chave";
   try { const r = await fetch(m.url.replace(/\/$/, "") + "/models", { headers: { Authorization: "Bearer " + v }, signal: AbortSignal.timeout(15000) }); return r.ok ? "aceita pelo provedor" : r.status === 401 || r.status === 403 ? "RECUSADA pelo provedor (HTTP " + r.status + "): confira se copiou a chave inteira e só ela" : "o provedor respondeu HTTP " + r.status; } catch (e) { return "não foi possível falar com o provedor agora (" + (e.cause && e.cause.code || e.name) + ")"; } }
 const names = [...new Set(L.config().map(m => m.chaveEnv).filter(Boolean))], cur = () => L.readEnv(L.KEYFILE);
