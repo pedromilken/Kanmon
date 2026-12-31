@@ -65,6 +65,9 @@ function clean(list, part) { const by = Object.fromEntries(part.map(r => [r.id, 
     seen.add(id); out.push({ id, veredito: L.VER[s("veredito").toLowerCase()] || "duvida", correcao: cor, tambem_serve: tb, comentario: c }); }
   return { out, fora, vazios }; }
 
+/* Tokens gastos por modelo e por dia, para o teto diário (tokensDia). */
+const gasto = (m, n) => { const k = m.id + ":tokens"; uso[k] = uso[k] || {}; uso[k][today] = (uso[k][today] || 0) + n; uso[k].maior = Math.max(uso[k].maior || 0, n); fs.writeFileSync(usoFile, JSON.stringify(uso, null, 1)); };
+const tokensHoje = m => (uso[m.id + ":tokens"] || {})[today] || 0, maiorPedido = m => (uso[m.id + ":tokens"] || {}).maior || 6000;
 const base = m => m.url.replace(/\/$/, ""), nativo = m => m.tipo === "ollama";
 async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistema(l) }, { role: "user", content: rows.map(r => JSON.stringify(r)).join("\n") }];
   const body = nativo(m) ? { model: m.modelo, messages: msgs, stream: false, format: "json", think: false, options: { temperature: 0, num_ctx: m.contexto || 8192, num_predict: m.saida || 3000 } } : { model: m.modelo, temperature: 0, messages: msgs, response_format: { type: "json_object" } };
@@ -73,9 +76,10 @@ async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistem
     try { res = await fetch(base(m) + (nativo(m) ? "/api/chat" : "/chat/completions"), { method: "POST", headers: head(m), body: JSON.stringify(body), signal: AbortSignal.timeout((m.esperaSeg || 180) * 1000) }); }
     catch (e) { lastErr = "sem resposta: " + (e.cause && e.cause.code || e.name || e.message); await sleep(2000 * (t + 1)); continue; }
     if (res.status === 429 || res.status >= 500) { const ra = +res.headers.get("retry-after") || 0; lastErr = "HTTP " + res.status; if (t === 3) break; await sleep(Math.min(Math.max(ra * 1000, 5000 * (t + 1)), 90000)); continue; }
-    if (res.status === 400 && (body.response_format || body.think === false)) { delete body.response_format; delete body.think; lastErr = "HTTP 400"; continue; }
+    if (res.status === 400 && (body.temperature !== undefined || body.response_format || body.think === false)) { if (body.temperature !== undefined) delete body.temperature; else { delete body.response_format; delete body.think; } lastErr = "HTTP 400"; t--; continue; }
     if (!res.ok) return { erro: "HTTP " + res.status + " " + (await res.text()).slice(0, 160).replace(/\s+/g, " "), fatal: res.status === 401 || res.status === 403 || res.status === 404 };
     const j = await res.json().catch(() => null), msg = j && (j.message || (j.choices && j.choices[0] && j.choices[0].message)) || {}, fim = j && (j.done_reason || (j.choices && j.choices[0] && j.choices[0].finish_reason)) || "";
+    const u = j && j.usage || {}; gasto(m, u.total_tokens || (j && (j.prompt_eval_count || 0) + (j.eval_count || 0)) || Math.ceil(JSON.stringify(body).length / 2));
     raw = `fim: ${fim}\n--- resposta ---\n${msg.content || ""}\n--- raciocínio ---\n${msg.thinking || msg.reasoning || msg.reasoning_content || ""}`; const list = extract(msg.content);
     if (list) return { list }; return { erro: "resposta fora do formato" + (fim === "length" ? " (cortada por tamanho)" : !msg.content ? " (vazia)" : ""), formato: true, raw }; }
   return { erro: lastErr, cota: /429/.test(lastErr) }; }
@@ -105,6 +109,7 @@ async function main() {
       for (const c of chunks) if (old[c.h] && old[c.h].ok) { cur[c.h] = Object.assign(old[c.h], { atual: true }); R.guardados++; }
       for (const c of chunks) { if (cur[c.h]) continue; if (flag("--seco")) { R.faltam++; continue; } if (R.parou) { R.faltam++; continue; }
         if (R.pedidos >= maxReq) { R.parou = "teto de pedidos desta rodada"; R.faltam++; continue; }
+        if (m.tokensDia && tokensHoje(m) + 2 * maiorPedido(m) > m.tokensDia) { R.parou = `teto diário de tokens (${tokensHoje(m)} de ${m.tokensDia}); continue amanhã`; R.faltam++; continue; }
         if (m.limiteDia && (uso[m.id][today] || 0) >= m.limiteDia) { R.parou = `limite diário configurado (${m.limiteDia} pedidos)`; R.faltam++; continue; }
         const wait = lastAt + gap - Date.now(); if (wait > 0) await sleep(wait); lastAt = Date.now();
         const r = await call(m, l, c.part, () => { R.pedidos++; uso[m.id][today] = (uso[m.id][today] || 0) + 1; fs.writeFileSync(usoFile, JSON.stringify(uso, null, 1)); });

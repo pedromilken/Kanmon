@@ -50,6 +50,7 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 | `openrouter_api` | OpenRouter, modelos com `:free` no nome | `OPENROUTER_API_KEY` |
 | `mistral_api` | Mistral, camada gratuita | `MISTRAL_API_KEY` |
 | `deepseek_api` | DeepSeek, pago por saldo; só roda com `--permitir-pago` | `DEEPSEEK_API_KEY` |
+| `openai_api` | OpenAI; cota diária gratuita com compartilhamento de dados, cobra acima dela; só roda com `--permitir-pago` | `OPENAI_API_KEY` |
 
 Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `node tools/auditar_llm.js --listar <id>` mostra os nomes que o provedor oferece hoje; ajuste `modelo`, `porMinuto` e `limiteDia` na configuração.
 
@@ -57,7 +58,7 @@ Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `no
 
 **Chaves.** Copie `.env.example` para `.env` e preencha as que tiver. O `.env` fica fora do repositório. Nunca escreva chave em `config/modelos.json`.
 
-**Sem custo.** Três travas: só roda modelo marcado `"gratuito": true`; há um teto diário de pedidos por modelo (`limiteDia`); e a rodada respeita o intervalo entre pedidos (`porMinuto`). A garantia de fato vem da conta: use chave de conta sem cartão cadastrado, e o provedor recusa o pedido ao esgotar a cota em vez de cobrar.
+**Sem custo.** Três travas: só roda modelo marcado `"gratuito": true`; há um teto diário de pedidos por modelo (`limiteDia`) e, onde configurado, de tokens (`tokensDia`), contados pelo que o provedor informa em cada resposta; e a rodada respeita o intervalo entre pedidos (`porMinuto`). A garantia de fato vem da conta: use chave de conta sem cartão cadastrado, e o provedor recusa o pedido ao esgotar a cota em vez de cobrar.
 
 **Privacidade.** O que é enviado é só o conteúdo didático do Kanmon. Camadas gratuitas costumam poder usar o que recebem para treinar modelos; como o repositório é público, isso não muda nada aqui.
 
