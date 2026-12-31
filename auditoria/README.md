@@ -38,6 +38,8 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 
 **O que é conferido em cada resposta.** O identificador precisa existir no pedaço enviado (os inventados são descartados e contados), o veredito é normalizado, e, se a resposta vier fora do formato ou cortada, o pedaço é dividido ao meio e pedido de novo, até uma linha por pedido. A última resposta que não pôde ser lida fica em `llm/execucoes/<modelo>/_ultima_falha.txt`. Idioma só conta como auditado quando todos os pedaços voltaram.
 
+**Filtro de ruído.** Três coisas são descartadas antes da triagem: correção igual ao texto original; comentário que só diz que a linha está correta ou que "pode variar regionalmente", sem proposta; e a execução inteira de um modelo que aponta mais de um quarto das linhas de um idioma, contando os apontamentos vazios (`maxTaxa` na configuração). Nada é apagado: fica em `llm/execucoes/`, com a contagem do que foi descartado.
+
 **Modelos.** Ficam em `config/modelos.json`. Qualquer serviço que fale o formato de chat da OpenAI serve, o que inclui o Ollama no próprio computador.
 
 | Id | O que é | Chave |

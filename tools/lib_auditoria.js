@@ -17,7 +17,7 @@ const VER = { erro: "erro", error: "erro", duvida: "duvida", "dúvida": "duvida"
 /* Todos os apontamentos registrados: respostas coladas à mão (CSV em llm/manual/respostas/) e execuções automáticas (llm/execucoes/). */
 function flags() { const out = [], R = path.join(A, "llm", "manual", "respostas"), E = path.join(A, "llm", "execucoes"), auto = new Set();
   if (fs.existsSync(E)) for (const m of fs.readdirSync(E)) { const d = path.join(E, m); if (!fs.statSync(d).isDirectory()) continue;
-    for (const f of fs.readdirSync(d).filter(f => f.endsWith(".json"))) { const l = f.slice(0, -5), X = JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); auto.add(`${l}-${m}.csv`);
+    for (const f of fs.readdirSync(d).filter(f => f.endsWith(".json"))) { const l = f.slice(0, -5), X = JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); auto.add(`${l}-${m}.csv`); if (X.ruidosa) continue;
       for (const p of Object.values(X.pedacos || {})) if (p.atual) for (const a of p.apontamentos || []) out.push({ idioma: l, id: a.id, modelo: m, origem: "automática", data: p.data, veredito: a.veredito, correcao: a.correcao || "", tambem: a.tambem_serve || "", comentario: a.comentario || "" }); } }
   if (fs.existsSync(R)) for (const f of fs.readdirSync(R).filter(f => f.endsWith(".csv"))) { const m = f.match(/^([a-z]+)-(.+?)(-\d+)?\.csv$/); if (!m) continue;
     const rows = parse(fs.readFileSync(path.join(R, f), "utf8")), h = (rows.shift() || []).map(x => x.trim().toLowerCase()), g = (r, k) => h.indexOf(k) >= 0 ? (r[h.indexOf(k)] || "").trim() : "";
@@ -30,13 +30,13 @@ function saveDecisions(list) { list.sort((a, b) => a.idioma.localeCompare(b.idio
 /* Um apontamento está resolvido quando há decisão para a linha tomada depois dele. */
 function status(fl, decs) { const last = {}; for (const d of decs) { const k = d.idioma + "\t" + d.id; if (!last[k] || d.data > last[k].data) last[k] = d; }
   return fl.map(f => { const d = last[f.idioma + "\t" + f.id]; return Object.assign({}, f, { decisao: d && d.data >= f.data ? d.decisao : "pendente", motivo: d && d.data >= f.data ? d.motivo : "" }); }); }
-const VERSAO = "1"; /* muda quando as instruções ao modelo mudam: força nova auditoria de tudo */
+const VERSAO = "2"; /* muda quando as instruções ao modelo mudam: força nova auditoria de tudo */
 function chunks(m, l, rows) { const n = m.linhasPorPedido || 40, out = []; for (let i = 0; i < rows.length; i += n) { const part = rows.slice(i, i + n); out.push({ part, h: sha(VERSAO + "\n" + m.modelo + "\n" + l + "\n" + JSON.stringify(part)) }); } return out; }
 function config() { return JSON.parse(fs.readFileSync(process.env.KANMON_MODELOS || path.join(A, "config", "modelos.json"), "utf8")).modelos; }
 /* Cobertura das execuções automáticas: por modelo e idioma, quantos pedaços estão em dia com o conteúdo atual. */
 function coverage() { const out = [], E = path.join(A, "llm", "execucoes"); if (!fs.existsSync(E)) return out;
   for (const m of config()) { const d = path.join(E, m.id); if (!fs.existsSync(d)) continue;
     for (const l of langs()) { const f = path.join(d, l + ".json"); if (!fs.existsSync(f)) continue; const X = JSON.parse(fs.readFileSync(f, "utf8")), cs = chunks(Object.assign({}, m, { modelo: X.nomeNoProvedor || m.modelo }), l, sheet(l)), ok = cs.filter(c => X.pedacos[c.h] && X.pedacos[c.h].ok).length;
-      out.push({ modelo: m.id, nome: X.nomeNoProvedor, idioma: l, pedacos: cs.length, emDia: ok, data: Object.values(X.pedacos).map(p => p.data).sort().pop() || "", apontamentos: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].apontamentos.length : 0), 0) }); } }
+      out.push({ modelo: m.id, nome: X.nomeNoProvedor, idioma: l, linhas: X.linhas, ruidosa: !!X.ruidosa, pedacos: cs.length, emDia: ok, data: Object.values(X.pedacos).map(p => p.data).sort().pop() || "", apontamentos: cs.reduce((a, c) => a + (X.pedacos[c.h] ? X.pedacos[c.h].apontamentos.length : 0), 0) }); } }
   return out; }
 module.exports = { VERSAO, chunks, config, coverage, root, A, NAMES, parse, cell, csv, sha, langs, sheet, VER, flags, decisions, saveDecisions, status, DECISOES: ["aplicada", "sem_mudanca", "rejeitada", "especialista"] };

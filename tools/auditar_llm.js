@@ -41,6 +41,9 @@ Regras:
 - Não reescreva linhas corretas e não proponha mudança só de gosto.
 - Variedade regional aceita não é erro; se a forma é regional, diga de onde.
 - Não invente linhas nem identificadores. Copie o id sem alterar.
+- Linha correta fica fora da resposta. Nunca inclua uma linha para dizer que ela está correta, que "pode variar regionalmente" ou que "convém verificar" sem dizer o quê e por quê.
+- Em perguntas, o campo texto é a resposta certa e o contexto traz as opções erradas: não aponte a linha por a resposta certa ser diferente das erradas.
+- A correção precisa ser diferente do texto original. Se você não tem outra forma a propor, deixe a correção vazia.
 
 Responda só com um objeto JSON, sem texto antes ou depois, neste formato:
 {"apontamentos":[{"id":"...","veredito":"erro|duvida|estilo","correcao":"texto corrigido no idioma, ou vazio","tambem_serve":"em perguntas, a opção errada que também seria aceita, ou vazio","comentario":"uma frase em português com o motivo"}]}
@@ -52,11 +55,15 @@ function extract(txt) { txt = String(txt || "").replace(/<think>[\s\S]*?<\/think
       if (e < 0) { cut = true; break; } try { got.push(JSON.parse(txt.slice(i, e + 1))); } catch (x) { cut = true; } i = e; }
     return got.length && !cut ? got : null; }
   if (Array.isArray(j)) return j; if (Array.isArray(j.apontamentos)) return j.apontamentos; const arr = Object.values(j).find(Array.isArray); return arr || null; }
-function clean(list, ids) { const out = []; let fora = 0;
-  for (const a of list) { if (!a || typeof a !== "object") continue; const id = String(a.id || "").trim(); if (!ids.has(id)) { fora++; continue; }
-    const s = k => String(a[k] == null ? "" : a[k]).trim(), c = s("comentario"); if (/campo .*vazio/i.test(c)) continue;
-    out.push({ id, veredito: L.VER[s("veredito").toLowerCase()] || "duvida", correcao: s("correcao"), tambem_serve: s("tambem_serve"), comentario: c }); }
-  return { out, fora }; }
+/* Descarta o que não é apontamento: id inventado, correção igual ao original e comentário que só diz que a linha está certa ou "pode variar". */
+const norm = s => String(s || "").replace(/[\s.,!?。！？।؟]+/g, "").toLowerCase(), VAZIO = /não há erro|(está|estão|é|são) corret[ao]s?\b|pode(m)? variar regionalmente|pode(m)? ser (considerad[ao]s? )?regiona(l|is)|é aceitável|também é aceitável/i;
+function clean(list, part) { const by = Object.fromEntries(part.map(r => [r.id, r])), out = [], seen = new Set(); let fora = 0, vazios = 0;
+  for (const a of list) { if (!a || typeof a !== "object") continue; const id = String(a.id || "").trim(); if (!by[id]) { fora++; continue; } if (seen.has(id)) continue;
+    const s = k => String(a[k] == null ? "" : a[k]).trim(), c = s("comentario"); let cor = s("correcao"), tb = s("tambem_serve"); if (/campo .*vazio/i.test(c)) continue;
+    if (norm(cor) === norm(by[id].texto)) cor = ""; if (/^(true|false|sim|não|nao)$/i.test(tb) || norm(tb) === norm(by[id].texto)) tb = "";
+    if (!c || (!cor && !tb && VAZIO.test(c)) || / ou '([^']+)'/.test(c) && [...c.matchAll(/'([^']+)' ou '([^']+)'/g)].some(m => m[1] === m[2])) { vazios++; continue; }
+    seen.add(id); out.push({ id, veredito: L.VER[s("veredito").toLowerCase()] || "duvida", correcao: cor, tambem_serve: tb, comentario: c }); }
+  return { out, fora, vazios }; }
 
 const base = m => m.url.replace(/\/$/, ""), nativo = m => m.tipo === "ollama";
 async function ask(m, l, rows) { const msgs = [{ role: "system", content: sistema(l) }, { role: "user", content: rows.map(r => JSON.stringify(r)).join("\n") }];
@@ -90,11 +97,11 @@ async function main() {
   const wantM = (val("--modelos") || "").split(",").filter(Boolean), wantL = (val("--idiomas") || "").split(",").filter(Boolean), maxReq = +val("--max-pedidos") || Infinity;
   const LANGS = L.langs().filter(l => !wantL.length || wantL.includes(l)), sheets = Object.fromEntries(LANGS.map(l => [l, L.sheet(l)]));
   const report = await Promise.all(CFG.filter(m => !wantM.length || wantM.includes(m.id)).map(async m => {
-    const R = { id: m.id, pedidos: 0, completos: [], parciais: [], apontamentos: 0, guardados: 0, faltam: 0, parou: "" }, why = skip(m); if (why) { R.parou = "pulado: " + why; return R; }
+    const R = { id: m.id, pedidos: 0, completos: [], ruidosos: [], parciais: [], apontamentos: 0, guardados: 0, faltam: 0, parou: "" }, why = skip(m); if (why) { R.parou = "pulado: " + why; return R; }
     const dir = path.join(E, m.id); fs.mkdirSync(dir, { recursive: true }); const gap = m.porMinuto ? 60000 / m.porMinuto : 0; let lastAt = 0; uso[m.id] = uso[m.id] || {};
     for (const l of LANGS) { const rows = sheets[l], file = path.join(dir, l + ".json"), old = !flag("--refazer") && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).pedacos || {} : {}, cur = {};
       const chunks = L.chunks(m, l, rows);
-      const save = () => Object.keys(cur).length && fs.writeFileSync(file, JSON.stringify({ modelo: m.id, nomeNoProvedor: m.modelo, idioma: l, linhas: rows.length, pedacos: cur }, null, 1));
+      let ruido = false; const save = () => Object.keys(cur).length && fs.writeFileSync(file, JSON.stringify({ modelo: m.id, nomeNoProvedor: m.modelo, idioma: l, linhas: rows.length, ruidosa: ruido, pedacos: cur }, null, 1));
       for (const c of chunks) if (old[c.h] && old[c.h].ok) { cur[c.h] = Object.assign(old[c.h], { atual: true }); R.guardados++; }
       for (const c of chunks) { if (cur[c.h]) continue; if (flag("--seco")) { R.faltam++; continue; } if (R.parou) { R.faltam++; continue; }
         if (R.pedidos >= maxReq) { R.parou = "teto de pedidos desta rodada"; R.faltam++; continue; }
@@ -103,13 +110,14 @@ async function main() {
         const r = await call(m, l, c.part, () => { R.pedidos++; uso[m.id][today] = (uso[m.id][today] || 0) + 1; fs.writeFileSync(usoFile, JSON.stringify(uso, null, 1)); });
         if (r.erro) { R.faltam++; if (r.fatal || r.cota || /sem resposta/.test(r.erro)) R.parou = (r.cota ? "cota do provedor esgotada" : r.erro) + "; rode de novo para continuar"; else console.log(`  ${m.id} ${l}: pedaço não auditado (${r.erro}); a resposta do modelo ficou em auditoria/llm/execucoes/${m.id}/_ultima_falha.txt`); continue; }
         if (!process.env.KANMON_QUIET) console.log(`  ${m.id} ${l}: ${Object.keys(cur).length + 1} de ${chunks.length} pedaços`);
-        const { out, fora } = clean(r.list, new Set(c.part.map(x => x.id))); cur[c.h] = { ok: true, atual: true, data: new Date().toISOString().slice(0, 19), ids: c.part.map(x => x.id), apontamentos: out, descartados: fora }; save(); }
-      if (flag("--seco")) continue; save(); const done = chunks.every(c => cur[c.h]), fl = chunks.flatMap(c => cur[c.h] ? cur[c.h].apontamentos : []), out = path.join(A, "llm", "respostas", `${l}-${m.id}.csv`);
-      if (done) { R.completos.push(l); R.apontamentos += fl.length; const lidas = chunks.reduce((a, c) => a + c.part.length, 0);
+        const { out, fora, vazios } = clean(r.list, c.part); cur[c.h] = { ok: true, atual: true, data: new Date().toISOString().slice(0, 19), ids: c.part.map(x => x.id), apontamentos: out, descartados: fora, vazios }; save(); }
+      if (flag("--seco")) continue; const nfl = chunks.reduce((a, c) => a + (cur[c.h] ? cur[c.h].apontamentos.length + (cur[c.h].vazios || 0) : 0), 0), nl = chunks.reduce((a, c) => a + (cur[c.h] ? c.part.length : 0), 0); ruido = nl >= 30 && nfl / nl > (m.maxTaxa == null ? 0.25 : m.maxTaxa); save(); const done = chunks.every(c => cur[c.h]), fl = chunks.flatMap(c => cur[c.h] ? cur[c.h].apontamentos : []), out = path.join(A, "llm", "respostas", `${l}-${m.id}.csv`);
+      if (done && ruido) { R.ruidosos.push(`${l} (${Math.round(100 * nfl / nl)}% das linhas)`); if (fs.existsSync(out)) fs.unlinkSync(out); }
+      else if (done) { R.completos.push(l); R.apontamentos += fl.length; const lidas = chunks.reduce((a, c) => a + c.part.length, 0);
         fs.writeFileSync(out, [["id", "veredito", "correcao", "tambem_serve", "comentario"], ...fl.map(a => [a.id, a.veredito, a.correcao, a.tambem_serve, a.comentario]), ["RESUMO", "", "", "", `${lidas} linhas lidas, ${fl.length} apontadas, último id lido: ${rows[rows.length - 1].id}`]].map(r => r.map(L.cell).join(",")).join("\n") + "\n"); }
       else { if (chunks.some(c => cur[c.h])) R.parciais.push(l); if (fs.existsSync(out)) fs.unlinkSync(out); } }
     return R; }));
   console.log(flag("--seco") ? "Simulação: nenhum modelo foi chamado.\n" : "");
-  for (const R of report) console.log(`${R.id.padEnd(16)} ${flag("--seco") ? `faria ${R.faltam} pedidos; ${R.guardados} pedaços já guardados` : `${R.pedidos} pedidos; ${R.completos.length} idiomas completos (${R.apontamentos} apontamentos)${R.parciais.length ? "; parciais: " + R.parciais.join(",") : ""}${R.faltam ? "; " + R.faltam + " pedaços por fazer" : ""}`}${R.parou ? " | " + R.parou : ""}`);
+  for (const R of report) console.log(`${R.id.padEnd(16)} ${flag("--seco") ? `faria ${R.faltam} pedidos; ${R.guardados} pedaços já guardados` : `${R.pedidos} pedidos; ${R.completos.length} idiomas completos (${R.apontamentos} apontamentos)${R.ruidosos.length ? "; fora da triagem por excesso de apontamentos: " + R.ruidosos.join(", ") : ""}${R.parciais.length ? "; parciais: " + R.parciais.join(",") : ""}${R.faltam ? "; " + R.faltam + " pedaços por fazer" : ""}`}${R.parou ? " | " + R.parou : ""}`);
   if (!flag("--seco")) console.log("\nPróximo passo: node tools/auditar.js"); }
 main().catch(e => { console.error("Falha:", e.message); process.exit(1); });

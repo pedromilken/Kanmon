@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit 83255c2.
+Gerado em 2026-12-31 por `node tools/auditar.js`. Versão c6104ab796, commit 5fd95f0.
 
 ## Resumo
 
@@ -61,6 +61,8 @@ Cada apontamento recebe uma decisão em `triagem/decisoes.csv` (`node tools/deci
 ## Cobertura das execuções automáticas
 
 Nenhuma execução automática ainda. Veja `auditoria/README.md`.
+
+Um modelo que aponta mais de um quarto das linhas de um idioma fica fora da triagem: nessa proporção, o que ele devolve é ruído, não auditoria. O resultado continua guardado em `llm/execucoes/`.
 
 As respostas coladas à mão de conversas com modelos não têm controle de versão: valem para o conteúdo da data em que foram dadas.
 

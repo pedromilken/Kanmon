@@ -116,7 +116,9 @@ ${tab(["Idioma", "Apontamentos", "Aplicados", "Sem mudança", "Rejeitados", "Par
 
 ## Cobertura das execuções automáticas
 
-${COV.length ? tab(["Modelo", "Nome no provedor", "Idioma", "Pedaços em dia", "Apontamentos", "Última execução"], COV.map(c => [c.modelo, c.nome, c.idioma, c.emDia + " de " + c.pedacos + (c.emDia < c.pedacos ? " (refazer)" : ""), c.apontamentos, c.data.slice(0, 10)])) : "Nenhuma execução automática ainda. Veja \`auditoria/README.md\`."}
+${COV.length ? tab(["Modelo", "Nome no provedor", "Idioma", "Pedaços em dia", "Apontamentos", "Linhas apontadas", "Na triagem", "Última execução"], COV.map(c => [c.modelo, c.nome, c.idioma, c.emDia + " de " + c.pedacos + (c.emDia < c.pedacos ? " (refazer)" : ""), c.apontamentos, c.linhas ? Math.round(100 * c.apontamentos / c.linhas) + "%" : "", c.ruidosa ? "não: apontou demais" : "sim", c.data.slice(0, 10)])) : "Nenhuma execução automática ainda. Veja \`auditoria/README.md\`."}
+
+Um modelo que aponta mais de um quarto das linhas de um idioma fica fora da triagem: nessa proporção, o que ele devolve é ruído, não auditoria. O resultado continua guardado em \`llm/execucoes/\`.
 
 As respostas coladas à mão de conversas com modelos não têm controle de versão: valem para o conteúdo da data em que foram dadas.
 
