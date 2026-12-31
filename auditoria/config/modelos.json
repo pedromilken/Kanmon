@@ -5,6 +5,7 @@
     { "id": "gemini_api", "nome": "Gemini (camada gratuita)", "url": "https://generativelanguage.googleapis.com/v1beta/openai", "modelo": "gemini-3.8-flash", "chaveEnv": "GEMINI_API_KEY", "gratuito": true, "ativo": true, "linhasPorPedido": 60, "porMinuto": 4, "limiteDia": 100, "esperaSeg": 180 },
     { "id": "groq_api", "nome": "Groq (camada gratuita)", "url": "https://api.groq.com/openai/v1", "modelo": "openai/gpt-oss-120b", "chaveEnv": "GROQ_API_KEY", "gratuito": true, "ativo": true, "linhasPorPedido": 15, "porMinuto": 2, "limiteDia": 800, "esperaSeg": 120 },
     { "id": "openrouter_api", "nome": "OpenRouter (modelos :free)", "url": "https://openrouter.ai/api/v1", "modelo": "", "filtro": ":free", "chaveEnv": "OPENROUTER_API_KEY", "gratuito": true, "ativo": true, "linhasPorPedido": 40, "porMinuto": 10, "limiteDia": 45, "esperaSeg": 180 },
-    { "id": "mistral_api", "nome": "Mistral (camada gratuita)", "url": "https://api.mistral.ai/v1", "modelo": "mistral-small-latest", "chaveEnv": "MISTRAL_API_KEY", "gratuito": true, "ativo": true, "linhasPorPedido": 40, "porMinuto": 4, "limiteDia": 200, "esperaSeg": 180 }
+    { "id": "mistral_api", "nome": "Mistral (camada gratuita)", "url": "https://api.mistral.ai/v1", "modelo": "mistral-small-latest", "chaveEnv": "MISTRAL_API_KEY", "gratuito": true, "ativo": true, "linhasPorPedido": 40, "porMinuto": 4, "limiteDia": 200, "esperaSeg": 180 },
+    { "id": "deepseek_api", "nome": "DeepSeek (pago, por saldo)", "url": "https://api.deepseek.com/v1", "modelo": "deepseek-flash", "chaveEnv": "DEEPSEEK_API_KEY", "gratuito": false, "ativo": true, "linhasPorPedido": 40, "porMinuto": 20, "limiteDia": 300, "esperaSeg": 180 }
   ]
 }

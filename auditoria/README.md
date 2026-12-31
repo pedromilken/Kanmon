@@ -49,6 +49,7 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 | `groq_api` | Groq, camada gratuita | `GROQ_API_KEY` |
 | `openrouter_api` | OpenRouter, modelos com `:free` no nome | `OPENROUTER_API_KEY` |
 | `mistral_api` | Mistral, camada gratuita | `MISTRAL_API_KEY` |
+| `deepseek_api` | DeepSeek, pago por saldo; só roda com `--permitir-pago` | `DEEPSEEK_API_KEY` |
 
 Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `node tools/auditar_llm.js --listar <id>` mostra os nomes que o provedor oferece hoje; ajuste `modelo`, `porMinuto` e `limiteDia` na configuração.
 
