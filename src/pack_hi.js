@@ -53,7 +53,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi3", t: "Presente habitual e perguntas", sub: "-ता e -ती, नहीं, palavras interrogativas, gostar", g: [
         { t: "Presente habitual", b: "Radical + ता (masculino singular), ती (feminino, singular ou plural) ou ते (masculino plural e respeito), mais होना.", ex: [["मैं हिंदी बोलता हूँ।", "Falo hindi (homem).", "Main Hindi bolta hun."], ["मैं हिंदी बोलती हूँ।", "Falo hindi (mulher).", "Main Hindi bolti hun."]] },
-        { t: "Perguntas e negação", b: "क्या no início faz pergunta de sim ou não. कौन (quem), कहाँ (onde), कब (quando), क्यों (por quê), कैसे (como). नहीं vem antes do verbo, e o auxiliar costuma cair.", ex: [["आप कहाँ रहते हैं?", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["मैं नहीं समझता।", "Não entendo.", "Main nahin samajhta."]] },
+        { t: "Perguntas e negação", b: "क्या no início faz pergunta de sim ou não; sozinho, também quer dizer o quê: क्या हुआ? (o que aconteceu?). कौन (quem), कहाँ (onde), कब (quando), क्यों (por quê), कैसे (como). नहीं vem antes do verbo, e o auxiliar costuma cair.", ex: [["आप कहाँ रहते हैं?", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["मैं नहीं समझता।", "Não entendo.", "Main nahin samajhta."]] },
         { t: "Gostar", b: "Quem gosta leva को: मुझे é a forma de मैं.", ex: [["मुझे चाय पसंद है।", "Gosto de chá.", "Mujhe chay pasand hai."]] }
       ], q: [
         m("Falo hindi (homem): मैं हिंदी （　） हूँ।", ["बोलता", "बोलती", "बोलते", "बोलना"]),
@@ -110,7 +110,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "hi7", t: "C1: registros e expressões", sub: "Hindi de base sânscrita e de base persa, partícula जी, expressões idiomáticas", g: [
         { t: "Duas camadas do vocabulário", b: "O registro formal prefere palavras do sânscrito (धन्यवाद, विश्वविद्यालय); a fala do dia a dia usa muitas de origem persa e árabe (शुक्रिया, किताब), além do inglês.", ex: [["धन्यवाद। शुक्रिया।", "Obrigado (formal). Obrigado (coloquial).", "Dhanyavad. Shukriya."]] },
-        { t: "Respeito", b: "जी depois do nome ou de हाँ marca respeito; verbos e pronomes vão para o plural.", ex: [["जी हाँ, शर्मा जी आए हैं।", "Sim, senhor, o sr. Sharma chegou.", "Ji han, Sharma ji ae hain."]] },
+        { t: "Respeito", b: "जी depois do nome, ou junto de हाँ (जी हाँ, हाँ जी), marca respeito; verbos e pronomes vão para o plural.", ex: [["जी हाँ, शर्मा जी आए हैं।", "Sim, senhor, o sr. Sharma chegou.", "Ji han, Sharma ji ae hain."]] },
         { t: "Expressões idiomáticas", b: "नौ दो ग्यारह होना: fugir. आँखों का तारा: pessoa muito querida. दाल में कुछ काला है: há algo suspeito. ईद का चाँद होना: aparecer muito raramente.", ex: [["दाल में कुछ काला है।", "Aí tem coisa.", "Dal men kuchh kala hai."]] }
       ], q: [
         m("नौ दो ग्यारह होना significa", ["fugir", "somar errado", "chegar atrasado", "ficar rico"]),

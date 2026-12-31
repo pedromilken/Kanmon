@@ -72,7 +72,7 @@
         m("Já estive em Bali: Saya （　） ke Bali.", ["pernah", "akan", "sedang", "bukan"]),
         m("Ontem:", ["kemarin", "besok", "hari ini", "nanti"]),
         o("Já comi.", ["Saya", "sudah", "makan"]),
-        o("Irei amanhã.", ["Saya", "akan", "pergi", "besok"], [["besok", "Saya", "akan", "pergi"]])
+        o("Irei amanhã.", ["Saya", "akan", "pergi", "besok"], [["besok", "Saya", "akan", "pergi"], ["Saya", "besok", "akan", "pergi"]])
       ] },
       { id: "id5", t: "B1: poder, dever, condição e passiva", sub: "bisa, harus, kalau, di-, yang", g: [
         { t: "Poder, dever e querer", b: "bisa (poder), harus (ter de), mau ou ingin (querer).", ex: [["Saya bisa datang.", "Posso vir."], ["Saya harus pergi.", "Tenho de ir."]] },

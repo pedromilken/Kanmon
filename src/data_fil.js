@@ -27,13 +27,13 @@ DATA.fil = {
       { t: "O predicado vem primeiro", b: "A ordem normal é predicado e depois tópico: bonita a casa. Não há verbo ser. Na escrita formal, ay inverte a ordem.", ex: [["Maganda ang bahay.", "A casa é bonita."], ["Ang bahay ay maganda.", "A casa é bonita (formal)."]] },
       { t: "Três marcadores", b: "ang marca o tópico, aquilo de que se fala. ng (lê-se nang) marca posse, objeto fora de foco ou agente. sa marca lugar, direção e destinatário. Com nomes de pessoa, usam-se si, ni e kay.", ex: [["Guro si Maria.", "Maria é professora."], ["aklat ni Pedro", "livro de Pedro"], ["Pupunta ako sa paaralan.", "Vou à escola."]] },
       { t: "A ligadura", b: "Entre o adjetivo e o substantivo entra uma ligadura: -ng depois de vogal (magandang bahay); depois de n, a ligadura é -g (bayang magiliw, de bayan 'pátria'); depois das demais consoantes, na (mabait na bata).", ex: [["magandang bahay", "casa bonita"], ["mabait na bata", "criança bondosa"]] },
-      { t: "Negar, perguntar, ter", b: "hindi nega predicados. ba marca pergunta de sim ou não. may e mayroon indicam ter ou haver; wala indica não ter.", ex: [["Hindi ako guro.", "Não sou professor."], ["Estudyante ka ba?", "Você é estudante?"], ["Wala akong pera.", "Não tenho dinheiro."]] }
+      { t: "Negar, perguntar, ter", b: "hindi nega predicados. ba marca pergunta de sim ou não. may e mayroon indicam ter ou haver; wala indica não ter ou não haver.", ex: [["Hindi ako guro.", "Não sou professor."], ["Estudyante ka ba?", "Você é estudante?"], ["Wala akong pera.", "Não tenho dinheiro."]] }
     ], q: [
       { k: "m", q: "A casa é bonita: Maganda （　） bahay.", o: ["ang", "ng", "sa", "si"], e: "" },
       { k: "m", q: "Maria é professora: Guro （　） Maria.", o: ["si", "ang", "ni", "kay"], e: "Com nome de pessoa, o tópico leva si." },
       { k: "m", q: "Vou à escola: Pupunta ako （　） paaralan.", o: ["sa", "ng", "ang", "si"], e: "" },
       { k: "m", q: "O livro de Pedro: aklat （　） Pedro", o: ["ni", "si", "kay", "ang"], e: "" },
-      { k: "m", q: "Você é estudante? Estudyante ka （　）?", o: ["ba", "na", "pa", "po"], e: "" },
+      { k: "m", q: "Você é estudante? Estudyante ka （　）?", o: ["ba", "na", "pa", "ng"], e: "" },
       { k: "m", q: "Casa bonita:", o: ["magandang bahay", "maganda bahay", "magandang na bahay", "maganda ang bahay"], e: "Depois de vogal, a ligadura é -ng." },
       { k: "m", q: "Não tenho dinheiro: （　） akong pera.", o: ["Wala", "Hindi", "Huwag", "May"], e: "" },
       { k: "o", q: "A casa é bonita.", w: ["Maganda", "ang", "bahay"] },

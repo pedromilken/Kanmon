@@ -29,7 +29,7 @@
         o("Aquilo é uma casa.", ["அது", "வீடு"])
       ] },
       { id: "ta2", t: "Casos, posse e plural", sub: "Lugar em -இல், posse, dativo, ter, plural -கள்", g: [
-        { t: "Lugar", b: "O sufixo -இல் indica onde (depois de vogal ele toma a forma -யில்: மேசை → மேசையில்). மேல் depois do nome quer dizer em cima de.", ex: [["நான் வீட்டில் இருக்கிறேன்.", "Estou em casa.", "Nan vittil irukkiren."], ["புத்தகம் மேசை மேல் இருக்கிறது.", "O livro está em cima da mesa.", "Puttagam mesai mel irukkiradu."]] },
+        { t: "Lugar", b: "O sufixo -இல் indica onde; depois de vogal, a forma pode ser -யில் (மேசை → மேசையில்), mas vários nomes mudam de radical (வீடு → வீட்டில், மரம் → மரத்தில்). மேல் depois do nome quer dizer em cima de.", ex: [["நான் வீட்டில் இருக்கிறேன்.", "Estou em casa.", "Nan vittil irukkiren."], ["புத்தகம் மேசை மேல் இருக்கிறது.", "O livro está em cima da mesa.", "Puttagam mesai mel irukkiradu."]] },
         { t: "Posse e ter", b: "என் (meu), உங்கள் (seu). Para ter algo consigo, usa-se -இடம் com இருக்கிறது; para parentes, usa-se o dativo (எனக்கு), visto a seguir.", ex: [["என் வீடு", "minha casa", "en vidu"], ["என்னிடம் புத்தகம் இருக்கிறது.", "Tenho um livro.", "Ennidam puttagam irukkiradu."]] },
         { t: "Plural e dativo", b: "O plural leva -கள்; o -ம் final vira -ங்: புத்தகம், புத்தகங்கள். O dativo, -க்கு, marca para quem: எனக்கு (a mim).", ex: [["புத்தகங்கள்", "livros", "puttagangal"], ["எனக்கு", "a mim, para mim", "enakku"]] }
       ], q: [
@@ -72,7 +72,7 @@
         o("Não fui.", ["நான்", "போகவில்லை"])
       ] },
       { id: "ta5", t: "B1: poder, dever e condição", sub: "முடியும், வேண்டும், -ஆல், conectores", g: [
-        { t: "Poder", b: "Quem pode leva -ஆல்: என்னால் … முடியும்.", ex: [["என்னால் வர முடியும்.", "Posso vir.", "Ennal vara mudiyum."]] },
+        { t: "Poder", b: "A pessoa que pode recebe -ஆல்: என்னால் … முடியும்.", ex: [["என்னால் வர முடியும்.", "Posso vir.", "Ennal vara mudiyum."]] },
         { t: "Dever e querer", b: "O infinitivo mais வேண்டும்.", ex: [["நான் போக வேண்டும்.", "Preciso ir.", "Nan poga vendum."]] },
         { t: "Condição e conectores", b: "-ஆல் preso à forma do passado marca o se: பெய்தது (choveu), பெய்தால் (se chover). ஆனால் (mas), ஏனென்றால் (porque).", ex: [["மழை பெய்தால், நான் வர மாட்டேன்.", "Se chover, não virei.", "Mazhai peydal, nan vara matten."]] }
       ], q: [

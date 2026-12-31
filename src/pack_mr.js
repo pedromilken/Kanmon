@@ -28,15 +28,15 @@
         o("Meu nome é Ana.", ["माझे", "नाव", "अना", "आहे"])
       ] },
       { id: "mr2", t: "Lugar e posse", sub: "Posposições presas à palavra, चा, ची, चे", g: [
-        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para). Antes dela, a palavra pode mudar de forma: घर, घरात; टेबल, टेबलावर.", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak teblavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
-        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro). Se o possuído está no plural, a forma muda conforme o gênero (चे no masculino, ची no neutro, च्या no feminino); se leva posposição, usa-se च्या (por exemplo, रामच्या घरात).", ex: [["रामचा भाऊ", "o irmão de Ram", "Ramcha bhau"], ["रामची बहीण", "a irmã de Ram", "Ramchi bahin"], ["रामचे घर", "a casa de Ram", "Ramche ghar"]] },
+        { t: "Posposições presas", b: "A posposição se escreve junto da palavra: -त (em), -वर (sobre), -ला (a, para). Antes dela, a palavra pode mudar de forma: घर, घरात; टेबल, टेबलावर.", ex: [["पुस्तक टेबलावर आहे.", "O livro está sobre a mesa.", "Pustak tebalavar ahe."], ["मी घरात आहे.", "Estou em casa.", "Mi gharat ahe."]] },
+        { t: "Posse com चा, ची, चे", b: "Concorda com a coisa possuída: चा (masculino), ची (feminino), चे (neutro). Se o possuído está no plural, a forma muda conforme o gênero (चे no masculino, ची no neutro, च्या no feminino); se leva posposição, usa-se च्या (por exemplo, रामाच्या घरात).", ex: [["रामाचा भाऊ", "o irmão de Ram", "Ramacha bhau"], ["रामाची बहीण", "a irmã de Ram", "Ramachi bahin"], ["रामाचे घर", "a casa de Ram", "Ramache ghar"]] },
         { t: "Plural", b: "मुलगा, मुलगे (meninos); मुलगी, मुली (meninas).", ex: [["दोन मुली", "duas meninas", "don muli"]] }
       ], q: [
         m("Em casa: （　）", ["घरात", "घरावर", "घरचा", "घरला"]),
         m("Sobre a mesa: （　）", ["टेबलावर", "टेबलात", "टेबलचा", "टेबलला"]),
-        m("O irmão de Ram (भाऊ é masculino): （　） भाऊ", ["रामचा", "रामची", "रामचे", "रामला"]),
-        m("A irmã de Ram: （　） बहीण", ["रामची", "रामचा", "रामचे", "रामला"]),
-        m("A casa de Ram (घर é neutro): （　） घर", ["रामचे", "रामचा", "रामची", "रामला"]),
+        m("O irmão de Ram (भाऊ é masculino): （　） भाऊ", ["रामाचा", "रामाची", "रामाचे", "रामला"]),
+        m("A irmã de Ram: （　） बहीण", ["रामाची", "रामाचा", "रामाचे", "रामला"]),
+        m("A casa de Ram (घर é neutro): （　） घर", ["रामाचे", "रामाचा", "रामाची", "रामला"]),
         m("Meninas:", ["मुली", "मुलगी", "मुलगे", "मुलगा"]),
         o("O livro está sobre a mesa.", ["पुस्तक", "टेबलावर", "आहे"]),
         o("Estou em casa.", ["मी", "घरात", "आहे"])
@@ -57,7 +57,7 @@
       ] },
       { id: "mr4", t: "A2: agora, passado e futuro", sub: "Contínuo, passado com concordância e futuro", g: [
         { t: "Ação em curso", b: "Verbo em -त + आहे.", ex: [["मी वाचत आहे.", "Estou lendo.", "Mi vachat ahe."]] },
-        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, concorda com o objeto; se o objeto leva -ला, o verbo fica no neutro singular.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
+        { t: "Passado", b: "Com verbo intransitivo, concorda com o sujeito: मी गेलो (homem), मी गेले (mulher). Com transitivo, o sujeito em 3ª pessoa leva ने (त्याने पुस्तक वाचले; com मी, तू, आम्ही, तुम्ही não se usa ने) e o verbo concorda com o objeto; se o objeto leva -ला, o verbo fica no neutro singular.", ex: [["मी पुस्तक वाचले.", "Li o livro.", "Mi pustak vachle."]] },
         { t: "Futuro", b: "मी जाईन, तो जाईल.", ex: [["मी उद्या जाईन.", "Irei amanhã.", "Mi udya jain."]] }
       ], q: [
         m("Estou lendo: मी वाचत （　）.", ["आहे", "आहात", "होते", "जाईन"]),

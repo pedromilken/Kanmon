@@ -30,7 +30,7 @@
       { id: "ur2", t: "Gênero, plural e posposições", sub: "Masculino e feminino, plural, میں، پر، کا", g: [
         { t: "Gênero e plural", b: "Masculino em ا faz plural em ے: لڑکا، لڑکے. Feminino em ی faz plural em یاں: لڑکی، لڑکیاں. O adjetivo concorda. Nem todo masculino muda: آدمی (homem) e بھائی (irmão) ficam iguais no plural.", ex: [["اچھا لڑکا، اچھی لڑکی", "menino bom, menina boa", "achchha larka, achchhi larki"]] },
         { t: "Posposições", b: "Vêm depois do substantivo: میں (em), پر (sobre), سے (de, com), کو (a, para).", ex: [["کتاب میز پر ہے۔", "O livro está sobre a mesa.", "Kitab mez par hai."]] },
-        { t: "Posse com کا، کی، کے", b: "Concorda com a coisa possuída.", ex: [["علی کا گھر", "a casa de Ali", "Ali ka ghar"], ["علی کی بہن", "a irmã de Ali", "Ali ki bahan"]] }
+        { t: "Posse com کا، کی، کے", b: "Concorda com a coisa possuída: کا com masculino singular (علی کا گھر), کی com feminino, singular ou plural (علی کی بہن), e کے com masculino plural ou masculino singular seguido de posposição (علی کے گھر میں).", ex: [["علی کا گھر", "a casa de Ali", "Ali ka ghar"], ["علی کی بہن", "a irmã de Ali", "Ali ki bahan"]] }
       ], q: [
         m("Meninos:", ["لڑکے", "لڑکا", "لڑکی", "لڑکیاں"]),
         m("Meninas:", ["لڑکیاں", "لڑکی", "لڑکے", "لڑکا"]),
@@ -58,7 +58,7 @@
       ] },
       { id: "ur4", t: "A2: agora, passado e futuro", sub: "رہا ہے, passado com نے, futuro", g: [
         { t: "Ação em curso", b: "Radical + رہا، رہی ou رہے, mais ہونا.", ex: [["میں پڑھ رہا ہوں۔", "Estou lendo (homem).", "Main parh raha hun."]] },
-        { t: "Passado e a partícula نے", b: "Com verbo transitivo, o sujeito leva نے e o verbo concorda com o objeto; se o objeto leva کو, o verbo fica no masculino singular.", ex: [["میں نے کتاب پڑھی۔", "Li o livro.", "Main ne kitab parhi."], ["میں گیا۔ میں گئی۔", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
+        { t: "Passado e a partícula نے", b: "No passado perfectivo, com verbo transitivo, o sujeito leva نے e o verbo concorda com o objeto; se o objeto leva کو, o verbo fica no masculino singular. No passado habitual ou contínuo, não se usa نے.", ex: [["میں نے کتاب پڑھی۔", "Li o livro.", "Main ne kitab parhi."], ["میں گیا۔ میں گئی۔", "Fui (homem). Fui (mulher).", "Main gaya. Main gai."]] },
         { t: "Futuro", b: "میں جاؤں گا (homem), جاؤں گی (mulher); وہ جائے گا، جائے گی.", ex: [["میں کل جاؤں گا۔", "Irei amanhã.", "Main kal jaunga."]] }
       ], q: [
         m("Estou lendo (homem): میں پڑھ （　） ہوں۔", ["رہا", "رہی", "رہے", "رہتا"]),

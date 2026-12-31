@@ -7,7 +7,7 @@
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O francês usa o alfabeto latino, mas a escrita guarda muitas letras que não se pronunciam. A alfabetização aqui treina a relação entre letra e som: as vogais u, ou e eu, as nasais, o r e as consoantes finais mudas.",
     alpha: [
-      ["son1", "Vogais e nasais", "As vogais nasais se escrevem com n ou m depois da vogal; o n não soa.", [["u", "i com os lábios de u", "tu: você", "tu"], ["ou", "u", "vous: vocês, o senhor", "vous"], ["eu", "ê com os lábios arredondados", "deux: dois", "deux"], ["an, en", "ã aberto", "enfant: criança", "enfant"], ["on", "õ", "bonjour: bom dia", "bonjour"], ["in, ain", "é nasal", "pain: pão", "pain"]]],
+      ["son1", "Vogais e nasais", "As vogais nasais se escrevem com n ou m depois da vogal; o n não soa.", [["u", "i com os lábios de u", "tu: você", "tu"], ["ou", "u", "vous: vocês, o senhor", "vous"], ["eu", "ê com os lábios arredondados", "deux: dois", "deux"], ["an, en", "ã, de boca bem aberta", "enfant: criança", "enfant"], ["on", "õ", "bonjour: bom dia", "bonjour"], ["in, ain", "é nasal", "pain: pão", "pain"]]],
       ["son2", "Consoantes e letras mudas", "A consoante final quase nunca soa, mas reaparece quando a palavra seguinte começa por vogal: é a liaison.", [["r", "r feito na garganta", "rue: rua", "rue"], ["ch", "x de xícara", "chat: gato", "chat"], ["j", "j de janela", "jour: dia", "jour"], ["gn", "nh", "montagne: montanha", "montagne"], ["oi", "uá", "moi: eu, mim", "moi"], ["consoante final", "em geral não se pronuncia", "petit: pequeno", "petit"]]]
     ],
     decks: [
@@ -34,7 +34,7 @@
       ] },
       { id: "fr2", t: "Presente, avoir e negação", sub: "avoir, verbos em -er, ne … pas, aller", g: [
         { t: "Verbo avoir", b: "j'ai, tu as, il a, nous avons, vous avez, ils ont. A idade se diz com avoir.", ex: [["J'ai vingt ans.", "Tenho vinte anos."], ["Ils ont un chien.", "Eles têm um cachorro."]] },
-        { t: "Verbos em -er e negação", b: "je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. A negação envolve o verbo: ne … pas.", ex: [["Nous parlons français.", "Falamos francês."], ["Je ne parle pas allemand.", "Não falo alemão."]] },
+        { t: "Verbos em -er e negação", b: "je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. A negação envolve o verbo: ne … pas. Antes de vogal, ne vira n': je n'ai pas.", ex: [["Nous parlons français.", "Falamos francês."], ["Je ne parle pas allemand.", "Não falo alemão."]] },
         { t: "aller e as contrações com à", b: "je vais, tu vas, il ou elle va, nous allons, vous allez, ils ou elles vont. à + le = au; à + les = aux.", ex: [["Je vais au cinéma.", "Vou ao cinema."], ["Elle va à la plage.", "Ela vai à praia."]] }
       ], q: [
         m("Tenho vinte anos: J'（　） vingt ans.", ["ai", "suis", "as", "a"]),
@@ -53,7 +53,7 @@
       ], q: [
         m("Onde você mora? （　） habites-tu ?", ["Où", "Quand", "Comment", "Combien"]),
         m("Gosto de café: J'aime （　） café.", ["le", "du", "de", "un"]),
-        m("Bebo água: Je bois （　） eau.", ["de l'", "du", "de la", "des"]),
+        m("Bebo água: Je bois （　）eau.", ["de l'", "du", "de la", "des"]),
         m("Não bebo café: Je ne bois pas （　） café.", ["de", "du", "le", "des"]),
         m("Minha irmã: （　） sœur", ["ma", "mon", "mes", "sa"]),
         m("Minha amiga: （　） amie", ["mon", "ma", "mes", "m'"], "Antes de vogal, o feminino usa mon."),
@@ -77,7 +77,7 @@
       { id: "fr5", t: "B1: futuro, hipótese e subjuntivo", sub: "Futur simple, conditionnel, y e en, subjonctif", g: [
         { t: "Futur simple e conditionnel", b: "je parlerai, j'irai, je serai. Condicional: je voudrais, j'aimerais. Hipótese: si + imparfait + conditionnel.", ex: [["Demain, j'irai à Lyon.", "Amanhã irei a Lyon."], ["Si j'avais le temps, je voyagerais.", "Se eu tivesse tempo, viajaria."]] },
         { t: "Pronomes y e en", b: "y substitui um lugar ou à + coisa. en substitui de + coisa ou uma quantidade.", ex: [["J'y vais.", "Vou lá."], ["J'en veux deux.", "Quero dois."]] },
-        { t: "Subjonctif", b: "Depois de il faut que e de vouloir que.", ex: [["Il faut que tu viennes.", "É preciso que você venha."]] }
+        { t: "Subjonctif", b: "O subjuntivo aparece depois de il faut que e de vouloir que quando os sujeitos são diferentes: il faut que tu viennes, je veux qu'il vienne. Com o mesmo sujeito usa-se o infinitivo: je veux venir, il faut partir.", ex: [["Il faut que tu viennes.", "É preciso que você venha."]] }
       ], q: [
         m("Amanhã irei a Lyon: Demain, j'（　） à Lyon.", ["irai", "irais", "allais", "suis allé"]),
         m("Eu queria um café, por favor: Je （　） un café, s'il vous plaît.", ["voudrais", "voudrai", "voudra", "vouloir"]),

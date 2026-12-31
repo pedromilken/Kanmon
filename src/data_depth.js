@@ -96,7 +96,7 @@
     { t: "不仅…还 e 既…又", b: "不仅…还/也: não só, como também. 既…又: tanto quanto.", ex: [["他不仅会说汉语，还会写汉字。", "Ele não só fala chinês, como também escreve caracteres.", "Tā bùjǐn huì shuō Hànyǔ, hái huì xiě Hànzì."], ["这件衣服既漂亮又便宜。", "Esta roupa é bonita e barata.", "Zhè jiàn yīfu jì piàoliang yòu piányi."]] },
     { t: "对…来说 e 在…看来", b: "对…来说: para (alguém). 在…看来: na visão de.", ex: [["对我来说，汉语不难。", "Para mim, chinês não é difícil.", "Duì wǒ lái shuō, Hànyǔ bù nán."], ["在我看来，这个办法不错。", "A meu ver, esta solução é boa.", "Zài wǒ kànlái, zhège bànfǎ búcuò."]] },
     { t: "以为, 原来 e 怪不得", b: "以为: pensar algo que se revela errado. 原来: afinal, na verdade. 怪不得: não é à toa que.", ex: [["我以为他是老师，原来他是学生。", "Achei que ele fosse professor; na verdade, é estudante.", "Wǒ yǐwéi tā shì lǎoshī, yuánlái tā shì xuésheng."], ["怪不得你这么累。", "Não é à toa que você está tão cansado.", "Guàibude nǐ zhème lèi."]] },
-    { t: "只好 e 千万", b: "只好: só resta. 千万: de jeito nenhum, em pedidos e avisos.", ex: [["没有车了，我只好走路回家。", "Não havia mais ônibus; só me restou voltar a pé.", "Méiyǒu chē le, wǒ zhǐhǎo zǒulù huí jiā."], ["你千万别忘了。", "Não esqueça de jeito nenhum.", "Nǐ qiānwàn bié wàng le."]] },
+    { t: "只好 e 千万", b: "只好: só resta. 千万: absolutamente, partícula de ênfase em pedidos e avisos; com 别/不要 = de jeito nenhum (千万别忘了 = não esqueça de jeito nenhum), mas também em pedidos afirmativos (千万要小心 = tome muito cuidado).", ex: [["没有车了，我只好走路回家。", "Não havia mais ônibus; só me restou voltar a pé.", "Méiyǒu chē le, wǒ zhǐhǎo zǒulù huí jiā."], ["你千万别忘了。", "Não esqueça de jeito nenhum.", "Nǐ qiānwàn bié wàng le."]] },
     { t: "Complementos de grau", b: "极了 e 得不得了 depois do adjetivo: extremamente.", ex: [["好吃极了。", "Delicioso demais.", "Hǎochī jí le."], ["我累得不得了。", "Estou cansado demais.", "Wǒ lèi de bùdéliǎo."]] }
   ], q: [
     m("Para mim, chinês não é difícil: （　）我来说，汉语不难。", ["对", "向", "往", "从"]),
@@ -157,7 +157,7 @@
     m("Proceder à análise desta questão: 对这个问题（　）分析。", ["加以", "堪称", "之际", "可谓"]),
     m("O sucesso ou não depende do esforço: 成功（　），取决于努力。", ["与否", "之际", "加以", "堪称"]),
     m("Esforçar-se pela paz: 为和平（　）努力。", ["而", "则", "乃", "亦"]),
-    o("Ele é inteligente e diligente.", ["他", "聪明", "而", "勤奋"]),
+    o("Ele é inteligente e diligente.", ["他", "聪明", "而", "勤奋"], [["他", "勤奋", "而", "聪明"]]),
     o("Por ocasião do Ano-Novo, desejo-lhe saúde.", ["新年之际", "祝您", "健康"])
   ] });
 

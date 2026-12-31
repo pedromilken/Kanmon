@@ -93,7 +93,7 @@
       { k: "m", q: "Além de barato, é de boa qualidade: 값이 （　） 품질도 좋다.", o: ["쌀뿐더러", "싼들", "싸고자", "쌀 리가"], e: "" },
       { k: "m", q: "Ainda que seja difícil, não desistirei: （　） 포기하지 않겠다.", o: ["어려울지라도", "어려우므로", "어렵고자", "어려운 셈이라"], e: "" },
       { k: "o", q: "Não é possível que seja assim.", w: ["그럴", "리가", "없어요"] },
-      { k: "o", q: "Enquanto eu viver, não esquecerei.", w: ["내가", "살아 있는", "한", "잊지 않겠다"] }
+      { k: "o", q: "Enquanto eu viver, não esquecerei.", w: ["내가", "살아 있는", "한", "잊지 않겠다"], a: [["살아 있는", "한", "내가", "잊지 않겠다"]] }
     ],
     ko9: [
       { k: "m", q: "Prefiro passar fome a roubar: （　） 훔치지는 않겠다.", o: ["굶을지언정", "굶기 그지없이", "굶음에 따라", "굶는 까닭에"], e: "" },

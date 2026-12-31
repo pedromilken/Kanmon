@@ -61,7 +61,7 @@
 "te4.g0","A2","A2: passado, futuro e ação em curso","explicação","Passado","","నేను వెళ్ళాను (fui), నేను చదివాను (li).","","","","","","",""
 "te4.g1.ex0","A2","A2: passado, futuro e ação em curso","exemplo","నేను రేపు వెళ్తాను.","Neenu reepu veḷtaanu.","Irei amanhã.","Futuro e ação em curso","","","","","",""
 "te4.g1.ex1","A2","A2: passado, futuro e ação em curso","exemplo","నేను చదువుతున్నాను.","Neenu chaduvutunnaanu.","Estou lendo.","Futuro e ação em curso","","","","","",""
-"te4.g1","A2","A2: passado, futuro e ação em curso","explicação","Futuro e ação em curso","","వెళ్తాను serve para o hábito e para o futuro. A ação em curso leva -తున్నా- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo).","","","","","","",""
+"te4.g1","A2","A2: passado, futuro e ação em curso","explicação","Futuro e ação em curso","","A ação em curso leva -తున్న- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo), చదువుతున్నది (ela está lendo).","","","","","","",""
 "te4.g2.ex0","A2","A2: passado, futuro e ação em curso","exemplo","నేను వెళ్ళలేదు.","Neenu veḷḷaleedu.","Não fui.","Negar o passado","","","","","",""
 "te4.g2","A2","A2: passado, futuro e ação em curso","explicação","Negar o passado","","A forma do verbo em -a mais లేదు, igual para todas as pessoas: వెళ్ళ + లేదు.","","","","","","",""
 "te5.q0","B1","B1: poder, dever e condição","completar","రాగలను","","Posso vir: నేను （　）.","erradas: రాను | వెళ్ళాలి | వెళ్ళాను","","","","","",""

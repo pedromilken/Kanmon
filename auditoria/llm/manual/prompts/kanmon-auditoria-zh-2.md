@@ -148,7 +148,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "zh9b.q4","HSK79","HSK 7 a 9: expressões fixas","completar","加以","","Proceder à análise desta questão: 对这个问题（　）分析。","erradas: 堪称 | 之际 | 可谓","","","","","",""
 "zh9b.q5","HSK79","HSK 7 a 9: expressões fixas","completar","与否","","O sucesso ou não depende do esforço: 成功（　），取决于努力。","erradas: 之际 | 加以 | 堪称","","","","","",""
 "zh9b.q6","HSK79","HSK 7 a 9: expressões fixas","completar","而","","Esforçar-se pela paz: 为和平（　）努力。","erradas: 则 | 乃 | 亦","","","","","",""
-"zh9b.q7","HSK79","HSK 7 a 9: expressões fixas","montar a frase","他 聪明 而 勤奋","","Ele é inteligente e diligente.","há outra ordem aceitável?","","","","","",""
+"zh9b.q7","HSK79","HSK 7 a 9: expressões fixas","montar a frase","他 聪明 而 勤奋","","Ele é inteligente e diligente.","há outra ordem aceitável? · já aceitas também: 他 勤奋 而 聪明","","","","","",""
 "zh9b.q8","HSK79","HSK 7 a 9: expressões fixas","montar a frase","新年之际 祝您 健康","","Por ocasião do Ano-Novo, desejo-lhe saúde.","há outra ordem aceitável?","","","","","",""
 "zh9b.g0.ex0","HSK79","HSK 7 a 9: expressões fixas","exemplo","这样做可谓一举两得。","Zhèyàng zuò kěwèi yì jǔ liǎng dé.","Fazer assim é, pode-se dizer, ganhar duas vezes com um gesto.","Quatro chengyu frequentes","","","","","",""
 "zh9b.g0","HSK79","HSK 7 a 9: expressões fixas","explicação","Quatro chengyu frequentes","","一举两得: um gesto, dois ganhos. 半途而废: desistir no meio do caminho. 画蛇添足: desenhar pés na cobra, estragar por acréscimo desnecessário. 守株待兔: esperar a lebre junto ao toco, contar com a sorte sem esforço.","","","","","","",""

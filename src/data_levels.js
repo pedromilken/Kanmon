@@ -18,14 +18,14 @@
     { k: "m", q: "Há um gato embaixo da cadeira: いすの したに ねこが（　）。", o: ["います", "あります", "です", "します"], e: "Animais e pessoas pedem います." },
     { k: "m", q: "Quero beber água: みずを（　）です。", o: ["のみたい", "のみます", "のんで", "のまない"], e: "" },
     { k: "m", q: "Uma cidade tranquila: しずか（　）まち", o: ["な", "い", "の", "に"], e: "Adjetivo em な antes de substantivo." },
-    { k: "o", q: "Leio um livro na biblioteca.", w: ["としょかん", "で", "ほん", "を", "よみます"] }
+    { k: "o", q: "Leio um livro na biblioteca.", w: ["としょかん", "で", "ほん", "を", "よみます"], a: [["ほん", "を", "としょかん", "で", "よみます"]] }
   ] });
   U("ja", { id: "ja6", t: "N4", sub: "Formas compostas, potencial, condicionais, passiva e causativa", g: [
     { t: "Verbos auxiliares com て", b: "～てしまう: concluir ou lamentar. ～ておく: deixar preparado. ～てみる: experimentar.", ex: [["財布を忘れてしまいました。", "Acabei esquecendo a carteira."]] },
     { t: "Forma potencial", b: "Expressa capacidade: 読む vira 読める, 食べる vira 食べられる. O objeto costuma levar が.", ex: [["漢字が読めます。", "Consigo ler kanji."]] },
     { t: "Condicionais たら, ば e なら", b: "～たら: quando ou se, o mais geral. ～ば: condição lógica. ～なら: retoma o que o outro disse.", ex: [["雨が降ったら、行きません。", "Se chover, não vou."]] },
     { t: "Favores: てあげる, てくれる, てもらう", b: "A direção do favor define o verbo: faço para alguém (あげる), alguém faz para mim (くれる), recebo de alguém (もらう).", ex: [["友だちが手伝ってくれました。", "Meu amigo me ajudou."]] },
-    { t: "Passiva e causativa", b: "Passiva (～られる): sofrer a ação. Causativa (～させる): fazer ou deixar alguém agir.", ex: [["先生にほめられました。", "Fui elogiado pelo professor."]] },
+    { t: "Passiva e causativa", b: "Passiva (～られる): receber a ação. Causativa (～させる): fazer ou deixar alguém agir.", ex: [["先生にほめられました。", "Fui elogiado pelo professor."]] },
     { t: "Aparência e relato", b: "Radical + そう: parece, pelo que vejo. Forma comum + そうだ: ouvi dizer. ～ようだ e ～みたい: parece, por indícios.", ex: [["雨が降りそうです。", "Parece que vai chover."]] }
   ], q: [
     { k: "m", q: "Consigo ler este kanji: この漢字が（　）。", o: ["読めます", "読まれます", "読ませます", "読みましょう"], e: "Forma potencial de 読む." },
@@ -94,10 +94,10 @@
   ] });
   U("zh", { id: "zh6", t: "HSK 4", sub: "Ênfase, concessão e conectores de discurso", g: [
     { t: "连…都/也", b: "Até mesmo: destaca um caso extremo.", ex: [["连孩子都知道。", "Até criança sabe.", "Lián háizi dōu zhīdào."]] },
-    { t: "Concessão: 即使, 尽管, 既然", b: "即使…也: mesmo que (hipótese). 尽管…但是: embora (fato). 既然…就: já que.", ex: [["即使下雨，我也去。", "Mesmo que chova, eu vou.", "Jíshǐ xià yǔ, wǒ yě qù."]] },
+    { t: "Concessão e causa: 即使, 尽管, 既然", b: "即使…也: mesmo que (hipótese). 尽管…但是: embora (fato). 既然…就: já que.", ex: [["即使下雨，我也去。", "Mesmo que chova, eu vou.", "Jíshǐ xià yǔ, wǒ yě qù."]] },
     { t: "无论 e 不管", b: "无论/不管 + pergunta + 都: não importa quem, o quê ou como.", ex: [["无论谁来，我们都欢迎。", "Não importa quem venha, é bem-vindo.", "Wúlùn shéi lái, wǒmen dōu huānyíng."]] },
-    { t: "Adição e causa", b: "不但…而且: não só, mas também. 由于…因此: devido a, por isso. 为了: para.", ex: [["他不但会说中文，而且会写。", "Ele não só fala chinês como escreve.", "Tā búdàn huì shuō Zhōngwén, érqiě huì xiě."]] },
-    { t: "Pergunta retórica e surpresa", b: "难道…吗: será que. 竟然: para surpresa de todos. 差点儿: por pouco.", ex: [["难道你不知道吗？", "Será que você não sabe?", "Nándào nǐ bù zhīdào ma?"]] }
+    { t: "Adição, causa e finalidade", b: "不但…而且: não só, mas também. 由于…因此: devido a, por isso. 为了: para.", ex: [["他不但会说中文，而且会写。", "Ele não só fala chinês como escreve.", "Tā búdàn huì shuō Zhōngwén, érqiě huì xiě."]] },
+    { t: "Pergunta retórica, surpresa e por pouco", b: "难道…吗: será que. 竟然: para surpresa de todos. 差点儿: por pouco.", ex: [["难道你不知道吗？", "Será que você não sabe?", "Nándào nǐ bù zhīdào ma?"]] }
   ], q: [
     { k: "m", q: "Até criança sabe: （　）孩子都知道。", o: ["连", "把", "被", "从"], e: "" },
     { k: "m", q: "Mesmo que chova, eu vou: （　）下雨，我也去。", o: ["即使", "既然", "由于", "为了"], e: "" },
@@ -163,10 +163,10 @@
     { k: "m", q: "Sei nadar: 수영할 （　） 있어요.", o: ["수", "것", "데", "지"], e: "" },
     { k: "m", q: "Se chover, não vou: 비가 （　） 안 가요.", o: ["오면", "와서", "오려고", "오지만"], e: "" },
     { k: "m", q: "Já comi kimchi: 김치를 먹은 （　） 있어요.", o: ["적이", "수가", "데가", "지가"], e: "" },
-    { k: "o", q: "Amanhã vou ver um filme.", w: ["내일", "영화를", "볼", "거예요"] }
+    { k: "o", q: "Amanhã vou ver um filme.", w: ["내일", "영화를", "볼", "거예요"], a: [["영화를", "내일", "볼", "거예요"]] }
   ] });
   U("ko", { id: "ko6", t: "TOPIK 3", sub: "Orações que qualificam, conjectura, decisão e discurso indireto", g: [
-    { t: "Orações antes do substantivo", b: "Verbo no passado: -(으)ㄴ. No presente: -는. No futuro: -(으)ㄹ. Adjetivo no presente: -(으)ㄴ.", ex: [["어제 읽은 책", "o livro que li ontem"], ["지금 읽는 책", "o livro que estou lendo"]] },
+    { t: "Orações antes do substantivo", b: "Verbo no passado: -(으)ㄴ. No presente: -는. No futuro: -(으)ㄹ. Adjetivo no presente: -(으)ㄴ. Atenção: 있다/없다 usam -는 (있는, 없는).", ex: [["어제 읽은 책", "o livro que li ontem"], ["지금 읽는 책", "o livro que estou lendo"]] },
     { t: "Conjectura", b: "-는 것 같다 (verbo no presente) e -(으)ㄴ 것 같다 (adjetivo ou passado): parece que. -나 보다 (depois de verbo) e -(으)ㄴ가 보다 (depois de adjetivo): pelo que vejo, deve ser.", ex: [["비가 오는 것 같아요.", "Parece que está chovendo."]] },
     { t: "Mudança e decisão", b: "-게 되다: acabar por, passar a. -기로 하다: decidir. -도록: de modo que.", ex: [["운동하기로 했어요.", "Decidi fazer exercício."]] },
     { t: "Discurso indireto", b: "Afirmação: -다고 하다. Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },

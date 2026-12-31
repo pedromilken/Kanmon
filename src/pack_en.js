@@ -21,7 +21,7 @@
       { id: "en1", t: "Cumprimentos e to be", sub: "Saudações, verbo to be, a, an e the, plural", g: [
         { t: "Cumprimentos e apresentação", b: "Hello e Hi a qualquer hora; Good morning, Good afternoon e Good evening seguem a hora do dia.", ex: [["Hello! How are you?", "Olá! Como você está?"], ["My name is Ana.", "Meu nome é Ana."]] },
         { t: "Verbo to be", b: "I am, you are, he ou she ou it is, we are, they are. O sujeito é obrigatório; para chuva e horas, usa-se it.", ex: [["I am a student.", "Sou estudante."], ["It is raining.", "Está chovendo."]] },
-        { t: "Artigos e plural", b: "a antes de som de consoante; an antes de som de vogal; the é o artigo definido. O plural leva -s na maioria dos casos; palavras terminadas em -s, -sh, -ch, -x e -o levam -es (box, boxes; watch, watches) e as terminadas em consoante + y trocam o y por -ies (city, cities).", ex: [["a book, an apple", "um livro, uma maçã"], ["two books", "dois livros"]] }
+        { t: "Artigos e plural", b: "a antes de som de consoante; an antes de som de vogal; the é o artigo definido. O plural leva -s na maioria dos casos; palavras terminadas em -s, -sh, -ch e -x levam -es (box, boxes; watch, watches), as terminadas em consoante + y trocam o y por -ies (city, cities) e as terminadas em -o podem levar -es (tomato, tomatoes; potato, potatoes) ou -s (photo, photos; piano, pianos).", ex: [["a book, an apple", "um livro, uma maçã"], ["two books", "dois livros"]] }
       ], q: [
         m("Eu sou estudante: I （　） a student.", ["am", "is", "are", "be"]),
         m("Ela é brasileira: She （　） Brazilian.", ["is", "are", "am", "be"]),
@@ -34,7 +34,7 @@
         o("Ela é professora.", ["She", "is", "a", "teacher"])
       ] },
       { id: "en2", t: "Presente simples", sub: "Terceira pessoa com -s, do e does, have, there is", g: [
-        { t: "Present simple", b: "Hábitos e fatos. Na terceira pessoa do singular, o verbo recebe -s (ou -es depois de -s, -sh, -ch, -x e -o: go, goes; watch, watches); have vira has e do vira does.", ex: [["I work here.", "Trabalho aqui."], ["She works here.", "Ela trabalha aqui."]] },
+        { t: "Present simple", b: "Hábitos e fatos. Na terceira pessoa do singular, o verbo recebe -s (ou -es depois de -s, -sh, -ch, -x e -o: go, goes; watch, watches) e as terminadas em consoante + y trocam o y por -ies (study, studies); have vira has e do vira does.", ex: [["I work here.", "Trabalho aqui."], ["She works here.", "Ela trabalha aqui."]] },
         { t: "do e does", b: "Perguntas e negativas usam do ou does, e o verbo principal volta à forma base.", ex: [["Do you live here?", "Você mora aqui?"], ["He doesn't speak Portuguese.", "Ele não fala português."]] },
         { t: "have, there is e frequência", b: "have, has. there is (singular), there are (plural). always, usually, often, sometimes e never vêm antes do verbo principal, mas depois de to be (He is always late); sometimes, usually e often também podem abrir a frase (Sometimes I drink coffee).", ex: [["There are two books.", "Há dois livros."], ["I always drink coffee.", "Sempre tomo café."]] }
       ], q: [

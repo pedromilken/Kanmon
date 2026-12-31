@@ -47,7 +47,7 @@
       ] },
       { id: "tr3", t: "Presente e casos", sub: "-iyor, negação, acusativo, dativo, perguntas", g: [
         { t: "Presente com -iyor", b: "geliyorum (venho), geliyorsun, geliyor, geliyoruz. O verbo fica no fim da frase. A negação entra antes: gelmiyorum.", ex: [["Türkçe konuşuyorum.", "Falo turco."], ["Anlamıyorum.", "Não entendo."]] },
-        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan), que vira -tan/-ten depois de consoante surda (sokaktan, işten). As vogais seguem a harmonia: -ı/-i/-u/-ü, -a/-e, -dan/-den. Antes de terminação que começa por vogal, p, ç, t, k finais viram b, c, d, ğ: kitap, kitabı; çocuk, çocuğu (mas muitos monossílabos não mudam: süt, sütü; et, eti; top, topu).", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
+        { t: "Casos", b: "Objeto definido leva -i (kitabı). Destino leva -e (okula). Origem leva -den (okuldan), que vira -tan/-ten depois de consoante surda (sokaktan, işten). As vogais seguem a harmonia: -ı/-i/-u/-ü, -a/-e, -dan/-den. Depois de vogal, o acusativo e o dativo recebem um y: kutu, kutuyu, kutuya (a origem não muda: kutudan). Antes de terminação que começa por vogal, p, ç, t, k finais viram b, c, d, ğ: kitap, kitabı; çocuk, çocuğu (mas muitos monossílabos não mudam: süt, sütü; et, eti; top, topu).", ex: [["Kitabı okuyorum.", "Estou lendo o livro."], ["Okula gidiyorum.", "Vou à escola."]] },
         { t: "Perguntas", b: "kim (quem), ne (o quê), nerede (onde), ne zaman (quando), neden (por quê).", ex: [["Nerede oturuyorsunuz?", "Onde o senhor mora?"], ["Ne zaman geliyorsun?", "Quando você vem?"]] }
       ], q: [
         m("Falo turco: Türkçe （　）.", ["konuşuyorum", "konuşuyorsun", "konuşuyor", "konuşmak"]),
@@ -66,7 +66,7 @@
         { t: "Passado ouvido", b: "-miş indica o que a pessoa não presenciou: soube por outros ou deduziu.", ex: [["Ali gelmiş.", "Parece que Ali veio."]] }
       ], q: [
         m("Ontem fui à escola: Dün okula （　）.", ["gittim", "gidiyorum", "gideceğim", "gitmiş"]),
-        m("Virei amanhã: Yarın （　）.", ["geleceğim", "geldim", "geliyorum", "gelmiş"]),
+        m("Virei amanhã: Yarın （　）.", ["geleceğim", "geldim", "geliyordum", "gelmiş"]),
         m("Ele leu: O （　）.", ["okudu", "okuyor", "okuyacak", "okudum"]),
         m("Parece que Ali veio: Ali （　）.", ["gelmiş", "geldi", "gelecek", "geliyor"]),
         m("Ele irá: O （　）.", ["gidecek", "gitti", "gidiyor", "gideceğim"]),

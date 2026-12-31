@@ -59,7 +59,7 @@
 "id4.q4","A2","A2: marcas de tempo","completar","pernah","","Já estive em Bali: Saya （　） ke Bali.","erradas: akan | sedang | bukan","","","","","",""
 "id4.q5","A2","A2: marcas de tempo","completar","kemarin","","Ontem:","erradas: besok | hari ini | nanti","","","","","",""
 "id4.q6","A2","A2: marcas de tempo","montar a frase","Saya sudah makan","","Já comi.","há outra ordem aceitável?","","","","","",""
-"id4.q7","A2","A2: marcas de tempo","montar a frase","Saya akan pergi besok","","Irei amanhã.","há outra ordem aceitável? · já aceitas também: besok Saya akan pergi","","","","","",""
+"id4.q7","A2","A2: marcas de tempo","montar a frase","Saya akan pergi besok","","Irei amanhã.","há outra ordem aceitável? · já aceitas também: besok Saya akan pergi | Saya besok akan pergi","","","","","",""
 "id4.g0.ex0","A2","A2: marcas de tempo","exemplo","Saya sudah makan.","","Já comi.","Já e ainda não","","","","","",""
 "id4.g0.ex1","A2","A2: marcas de tempo","exemplo","Saya belum makan.","","Ainda não comi.","Já e ainda não","","","","","",""
 "id4.g0","A2","A2: marcas de tempo","explicação","Já e ainda não","","sudah: já. belum: ainda não.","","","","","","",""

@@ -76,7 +76,7 @@
       ] },
       { id: "vi5", t: "B1: poder, dever e condição", sub: "có thể, phải, muốn, nên, nếu … thì", g: [
         { t: "Poder e querer", b: "có thể (poder), muốn (querer).", ex: [["Tôi có thể đến.", "Posso vir."], ["Tôi muốn đi.", "Quero ir."]] },
-        { t: "Dever", b: "phải (ter de), nên (dever, como conselho). Atenção: không phải quer dizer não é; para não precisar, usa-se không cần.", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
+        { t: "Dever", b: "phải (ter de), nên (dever, como conselho). Atenção: không phải + verbo quer dizer não precisar; không phải là quer dizer não é.", ex: [["Tôi phải đi.", "Tenho de ir."], ["Bạn nên nghỉ.", "Você deveria descansar."]] },
         { t: "Condição e conectores", b: "nếu (se) … thì (então); na fala, um dos dois pode cair. vì (porque), nhưng (mas), nên (por isso).", ex: [["Nếu trời mưa thì tôi không đi.", "Se chover, não vou."]] }
       ], q: [
         m("Posso vir: Tôi （　） đến.", ["có thể", "phải", "nếu", "vì"]),

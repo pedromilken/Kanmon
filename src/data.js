@@ -30,7 +30,7 @@ const DATA = {
     ],
     units: [
       { id: "ja1", t: "Kana", sub: "Os dois silabários e seus sinais derivados", g: [
-        { t: "Três escritas em uma frase", b: "Hiragana escreve a gramática (partículas e terminações), katakana escreve o que é estrangeiro e kanji carrega o significado. Hiragana e katakana têm os mesmos sons.", ex: [["わたしは ブラジルの がくせい です。", "Eu sou um estudante do Brasil."]] },
+        { t: "Três escritas em uma frase", b: "Hiragana escreve a gramática (partículas e terminações), katakana escreve o que é estrangeiro e kanji carrega o significado. Hiragana e katakana têm os mesmos sons.", ex: [["わたしは ブラジルの 学生 です。", "Eu sou um estudante do Brasil."]] },
         { t: "Sons sonoros e contraídos", b: "Dois tracinhos tornam a consoante sonora (か vira が). O círculo só existe na linha do h e faz p (は vira ぱ). Um sinal da coluna i mais や, ゆ ou よ pequeno forma uma sílaba só.", ex: [["きょう", "hoje (kyō)"], ["びょういん", "hospital (byōin)"]] },
         { t: "Consoante dupla e vogal longa", b: "O っ pequeno é uma pausa de um tempo que dobra a consoante seguinte. A vogal longa dura dois tempos: em hiragana, em geral ō se escreve おう e ē se escreve えい, mas há também おお (おおきい) e ええ (おねえさん). No katakana, a vogal longa é geralmente escrita com ー.", ex: [["ざっし", "revista (zasshi)"], ["せんせい", "professor (sensē)"], ["コーヒー", "café"]] },
         { t: "は, へ e を como partículas", b: "Como partícula, は se lê wa, へ se lê e, e を se lê o. Em こんにちは, o は também se lê wa, mas é uma saudação fixa, não uma partícula.", ex: [["こんにちは。", "Olá. (konnichiwa)"]] }
@@ -41,7 +41,7 @@ const DATA = {
         { k: "m", q: "Quantos tempos tem がっこう?", o: ["4", "3", "2", "5"], e: "が・っ・こ・う. O っ e a vogal longa contam um tempo cada." },
         { k: "m", q: "O que significa コンピューター?", o: ["computador", "companhia", "cupom", "compasso"], e: "" },
         { k: "m", q: "Qual é o hiragana de gakusei?", o: ["がくせい", "かくせい", "がくせえ", "がっせい"], e: "ē se escreve えい." },
-        { k: "m", q: "Qual destes é ぬ (nu)?", o: ["ぬ", "め", "ね", "れ"], e: "ぬ tem a volta no fim; め não tem." },
+        { k: "m", q: "Qual destes é nu?", o: ["ぬ", "め", "ね", "れ"], e: "ぬ tem a volta no fim; め não tem." },
         { k: "m", q: "Como se escreve Brasil?", o: ["ブラジル", "プラジル", "ブラシル", "ブラジレ"], e: "" }
       ] },
       { id: "ja2", t: "Lição 1", sub: "Apresentar-se: N1 は N2 です", g: [
@@ -225,7 +225,7 @@ const DATA = {
         { t: "이 e 가 (sujeito)", b: "Depois de consoante final, 이; depois de vogal, 가. Marca quem faz ou o que existe. Corresponde ao が do japonês.", ex: [["친구가 와요.", "O amigo vem."], ["선생님이 책을 읽어요.", "O professor lê um livro."]] },
         { t: "을 e 를 (objeto)", b: "Depois de consoante final, 을; depois de vogal, 를. Corresponde ao を do japonês.", ex: [["물을 마셔요.", "Bebo água."], ["커피를 마셔요.", "Bebo café."]] },
         { t: "있어요 e 없어요", b: "Ter ou existir, e não ter ou não existir. O que se tem leva 이 ou 가.", ex: [["시간이 있어요.", "Tenho tempo."], ["돈이 없어요.", "Não tenho dinheiro."]] },
-        { t: "Presente polido", b: "Se a última vogal do radical é ㅏ ou ㅗ, acrescenta-se 아요; nos outros casos, 어요. 하다 vira 해요. Havendo encontro de vogais, há contração: 오다 → 와요, 보다 → 봐요, 주다 → 줘요. Radicais terminados em ㅡ perdem o ㅡ: 쓰다 → 써요, 아프다 → 아파요.", ex: [["가다 → 가요", "ir"], ["먹다 → 먹어요", "comer"], ["공부하다 → 공부해요", "estudar"]] }
+        { t: "Presente polido", b: "Se a última vogal do radical é ㅏ ou ㅗ, acrescenta-se 아요; nos outros casos, 어요. 하다 vira 해요. Havendo encontro de vogais, há contração: 오다 → 와요, 보다 → 봐요, 주다 → 줘요. Radicais terminados em ㅡ perdem o ㅡ, e a vogal que fica depende da sílaba anterior: 바쁘다 → 바빠요, 예쁘다 → 예뻐요, 쓰다 → 써요.", ex: [["가다 → 가요", "ir"], ["먹다 → 먹어요", "comer"], ["공부하다 → 공부해요", "estudar"]] }
       ], q: [
         { k: "m", q: "친구（　）와요.", o: ["가", "이", "을", "는데"], e: "친구 termina em vogal." },
         { k: "m", q: "선생님（　）책을 읽어요.", o: ["이", "가", "를", "예요"], e: "" },

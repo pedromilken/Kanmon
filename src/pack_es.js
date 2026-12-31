@@ -7,7 +7,7 @@
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O espanhol usa o alfabeto latino e se lê quase como se escreve, então você já decifra boa parte. A alfabetização aqui cobre os sons que diferem do português: j, ll, ñ, z, h e rr, e as vogais, que são sempre fechadas.",
     alpha: [
-      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "aspirado, como o rr de carro no Rio de Janeiro; na Espanha, mais raspado", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região; na Argentina e no Uruguai, como j ou ch de chá", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
+      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "como o rr de carro; mais suave na América, mais raspado na Espanha", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região; na Argentina e no Uruguai, como j ou ch de chá", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
       ["son2", "Combinações e vogais", "Não há vogais abertas nem nasais: e e o são sempre fechados.", [["ch", "tch", "chico: menino", "chico"], ["rr", "r vibrante forte", "perro: cachorro", "perro"], ["ge, gi", "g com som de j", "gente: gente", "gente"], ["gue, gui", "g duro, com u mudo", "guitarra: violão", "guitarra"], ["qu", "k, com u mudo", "queso: queijo", "queso"], ["e, o", "sempre fechados, nunca como em pé e pó", "café: café", "café"]]]
     ],
     decks: [
@@ -91,13 +91,13 @@
       ] },
       { id: "es6", t: "B2: hipótese e relato", sub: "Condicionais, discurso indireto e conectores", g: [
         { t: "Hipótese no presente e no passado", b: "Si + imperfeito do subjuntivo + condicional. Si + hubiera + particípio + habría + particípio.", ex: [["Si tuviera tiempo, viajaría.", "Se eu tivesse tempo, viajaria."], ["Si hubiera estudiado, habría aprobado.", "Se eu tivesse estudado, teria passado."]] },
-        { t: "Discurso indireto", b: "Quando o relato é feito no passado (dijo que), o verbo recua no tempo: vendrá passa a vendría.", ex: [["Dijo que vendría mañana.", "Ele disse que viria amanhã."]] },
+        { t: "Discurso indireto", b: "Quando o relato é feito no passado (dijo que), o verbo recua no tempo: vendrá passa a vendría. Se a ação ainda está por acontecer no momento da fala, o futuro pode ser mantido: Dijo que vendrá mañana.", ex: [["Dijo que vendría mañana.", "Ele disse que viria amanhã."]] },
         { t: "Conectores", b: "aunque (embora), sin embargo (no entanto), a pesar de (apesar de), por lo tanto (portanto).", ex: [["Aunque llueva, voy a salir.", "Mesmo que chova, vou sair."]] }
       ], q: [
         m("Se eu tivesse tempo, viajaria: Si （　） tiempo, viajaría.", ["tuviera", "tengo", "tendría", "tuve"]),
         m("Se eu tivesse dinheiro, compraria uma casa: Si tuviera dinero, （　） una casa.", ["compraría", "compraré", "compraba", "comprara"]),
         m("Se eu tivesse estudado, teria passado: Si （　） estudiado, habría aprobado.", ["hubiera", "había", "habría", "he"]),
-        m("Ele disse que viria: Dijo que （　）.", ["vendría", "vendrá", "viene", "venga"]),
+        m("Ele disse que viria: Dijo que （　）.", ["vendría", "venir", "viene", "venga"]),
         m("Mesmo que chova, vou sair: （　） llueva, voy a salir.", ["Aunque", "Sin embargo", "Por lo tanto", "A pesar"]),
         m("No entanto:", ["sin embargo", "por lo tanto", "aunque", "mientras"]),
         o("Se eu tivesse tempo, viajaria.", ["Si", "tuviera", "tiempo", "viajaría"], [["viajaría", "Si", "tuviera", "tiempo"]]),
