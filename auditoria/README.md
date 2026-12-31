@@ -60,6 +60,8 @@ Os nomes de modelo e os limites das camadas gratuitas mudam com frequência. `no
 
 ```
 node tools/chaves.js definir GEMINI_API_KEY   # pede a chave sem mostrá-la na tela
+node tools/chaves.js definir GEMINI_API_KEY --copiada   # lê da área de transferência: copie a chave e rode
+node tools/chaves.js testar                   # pergunta a cada provedor se a chave é aceita
 node tools/chaves.js listar                   # diz quais existem, nunca o valor
 node tools/chaves.js conferir                 # procura chaves dentro da pasta; rode antes de enviar a pasta a alguém
 node tools/chaves.js remover GEMINI_API_KEY   # apaga deste computador
