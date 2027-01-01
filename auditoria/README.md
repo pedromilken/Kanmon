@@ -46,6 +46,7 @@ node tools/auditar.js                   # atualiza triagem, pendentes e relatór
 |---|---|---|
 | `local` | modelo no seu computador, pelo Ollama | nenhuma |
 | `gemini_api` | Gemini, camada gratuita | `GEMINI_API_KEY` |
+| `gemini_lite_api` | Gemini Flash-Lite, camada gratuita com cota maior; usa a mesma chave do Gemini | `GEMINI_API_KEY` |
 | `groq_api` | Groq, camada gratuita | `GROQ_API_KEY` |
 | `openrouter_api` | OpenRouter, modelos com `:free` no nome | `OPENROUTER_API_KEY` |
 | `mistral_api` | Mistral, camada gratuita | `MISTRAL_API_KEY` |
@@ -69,6 +70,8 @@ node tools/chaves.js remover --todas
 ```
 
 Remover apaga a chave só do computador. Para que ela deixe de valer, revogue-a no painel do provedor. Nunca escreva chave em `config/modelos.json`, em mensagem ou em captura de tela. `node tools/auditar.js` avisa se encontrar chave dentro da pasta, e as mensagens de erro e respostas guardadas têm as chaves trocadas por `***`.
+
+**Limites do provedor.** Quando um provedor recusa por limite, a ferramenta espera e tenta de novo se o limite é por minuto, e para se é diário; nos dois casos mostra a mensagem que o provedor devolveu. Cada tentativa conta como pedido.
 
 **Sem custo.** Três travas: só roda modelo marcado `"gratuito": true`; há um teto diário de pedidos por modelo (`limiteDia`) e, onde configurado, de tokens (`tokensDia`), contados pelo que o provedor informa em cada resposta; e a rodada respeita o intervalo entre pedidos (`porMinuto`). A garantia de fato vem da conta: use chave de conta sem cartão cadastrado, e o provedor recusa o pedido ao esgotar a cota em vez de cobrar.
 

@@ -26,6 +26,7 @@ function parse(txt) { txt = txt.replace(/^\ufeff/, ""); const rows = []; let row
   if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter(r => r.some(x => x.trim())); }
 for (const d of ["automatica", "llm/manual/prompts", "llm/manual/respostas", "llm/respostas", "llm/execucoes", "humana/planilhas", "humana/preenchidas", "humana/formulario", "triagem", "evolucao", "uso"]) fs.mkdirSync(path.join(A, d), { recursive: true });
 
+console.log("Conferindo o conteúdo e rodando os testes; leva alguns segundos.");
 /* ---------- 1. auditoria automática ---------- */
 const P = [], add = (l, g, id, msg) => P.push([l, g, id, msg]);
 for (const l of LANGS) { const D = DATA[l], re = D.re ? new RegExp(D.re) : null, pack = !!D.group;
