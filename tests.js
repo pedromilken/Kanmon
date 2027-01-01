@@ -115,5 +115,19 @@ for (const l of ["en", "es", "fr", "de"]) { const x = E.itemsFor(l + "1", {}).fi
 ok(TUTOR.parseItems(gen, "de").length === 0, "portão de forma: questão em japonês recusada no alemão");
 { const it = E.itemsFor("bn4", {}).find(i => i.type === "order" && i.q.a); ok(it && E.orderOk(it, it.q.w) && E.orderOk(it, it.q.a[0]) && !E.orderOk(it, it.q.w.slice().reverse()), "montar a frase: ordem alternativa declarada é aceita");
   ok(E.LANGS.every(l => DATA[l].units.every(u => u.q.filter(q => q.a).every(q => q.a.every(a => a.slice().sort().join() === q.w.slice().sort().join())))), "ordens alternativas usam as mesmas palavras da principal"); }
+/* correções da auditoria de dez/2026 */
+{ const ty = (u, w) => E.itemsFor(u, {}).find(i => i.type === "type" && i.card[0] === w), all2 = E.LANGS.flatMap(l => E.ORDER[l].flatMap(u => E.itemsFor(u, {}).filter(i => i.type === "type")));
+  const plain = s => s.split(",")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i").replace(/đ/gi, "d").replace(/ß/g, "ss").replace(/œ/g, "oe");
+  ok(all2.every(i => E.typeOk(i, plain(i.p ? i.card[0] : i.card[1]))), "digitação: toda palavra é aceita no teclado comum, sem os sinais");
+  const h = all2.find(i => i.card[0] === "hayır"); ok(h && E.typeOk(h, "hayır") && E.typeOk(h, "hayir") && !E.typeOk(h, "hayr"), "turco: hayir vale, hayr não");
+  const z = E.itemsFor("zh1", {}).find(i => i.type === "type" && /[\u0300-\u036f]/.test(i.card[1].normalize("NFD"))); ok(E.typeMarks(z, z.card[1]) === true && E.typeMarks(z, plain(z.card[1])) === false, "mandarim: a falta do tom é percebida");
+  ok(E.typeMarks(E.itemsFor("en1", {}).find(i => i.type === "type"), "x") === null, "palavra sem sinal não gera aviso"); }
+{ let sd = 7; const R = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+  const run = (uid, f, N) => { const S = { skills: {}, solved: {}, start: {} }, M = id => S.skills[id] ? KT.mastery(S.skills[id], "elo") : 0, its = E.itemsFor(uid, { voice: true }), t = KT.ensure({ L: .15 }), rec = []; t.ev = { n: 0, d: {}, p: 0 }; S.skills[uid] = t;
+    for (let n = 0; n < N; n++) { const it = E.pickIn(S, uid, its, M, rec.slice(-6), R), y = R() < f(it) ? 1 : 0; KT.updateAll(t, it, it.c, y); rec.push(it.id); if (y) S.solved[it.id] = 1; t.ev.n++; t.ev.d[it.dim] = (t.ev.d[it.dim] || 0) + 1; if (y && E.isProd(it)) t.ev.p++; if (E.passed(S, uid, M)) return n + 1; } return 0; };
+  const G = E.LANGS.flatMap(l => E.ORDER[l]), share = (f, N) => G.filter(u => run(u, f, N)).length / G.length;
+  const sabe = share(i => i.c + (1 - i.c) * .9, 30), rec = share(i => E.isProd(i) ? i.c : i.c + (1 - i.c) * .9, 30), chuta = share(i => i.c, 30);
+  ok(sabe >= .97, "quem sabe abre o portão em até 30 questões (" + sabe.toFixed(2) + ")"); ok(rec <= .1, "quem só reconhece não abre (" + rec.toFixed(2) + ")"); ok(chuta <= .02, "quem só chuta não abre (" + chuta.toFixed(2) + ")"); }
+{ const S = { skills: { ja1: { ev: { n: 12, d: Object.fromEntries(E.need("ja1").dims.map(d => [d, 2])) } } }, start: {} }; ok(E.evidence(S, "ja1").ok, "progresso salvo antes da regra de produção continua valendo"); }
 console.log(fail ? fail + " de " + n + " testes falharam" : "todos os " + n + " testes passaram");
 process.exit(fail ? 1 : 0);

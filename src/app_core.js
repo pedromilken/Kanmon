@@ -71,12 +71,12 @@ function curLevel(l) { let li = 0; DATA[l].levels.forEach((L, i) => { if (ENGINE
 function record(it, ok, o = {}) {
   const counted = o.counted === false ? 0 : 1, t = tr(it.skill), c = it.c, preds = KT.predictAll(t, it, c), was = M(it.skill), half = !!(o.hint && ok);
   const last = S.log[S.log.length - 1], cont = last && Date.now() - last.ts < 18e5, sid = cont ? last.sid : Date.now().toString(36), pos = cont ? (last.pos || 0) + 1 : 1;
-  if (counted && !half) { const ev = t.ev || (t.ev = { n: 0, d: {} }); ev.n++; ev.d[it.dim] = (ev.d[it.dim] || 0) + 1; KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
+  if (counted && !half) { const ev = t.ev || (t.ev = { n: 0, d: {}, p: 0 }); if (ok && ev.p != null && ENGINE.isProd(it)) ev.p++; ev.n++; ev.d[it.dim] = (ev.d[it.dim] || 0) + 1; KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
   t.L = +KT.mastery(t, S.pilot).toFixed(4);
   if (ok && counted) S.solved[it.id] = 1;
   const xp = counted ? GAME.gain(S, it.d, ok, o.hint ? .5 : 1) : 2; S.xp += xp; if (counted) S.lastWrong = !ok;
   day(it.tl).q++;
-  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank", sid, pos });
+  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, mk: o.marks == null ? undefined : o.marks ? 1 : 0, src: it.src || "bank", sid, pos });
   if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
   if (S.share && S.share.on && S.log.length % 15 === 0) setTimeout(() => shareSend(false), 500);
   save(); return { xp, was, now: t.L };
@@ -88,16 +88,17 @@ function ask(it, mode, next) {
   if (it.type === "order") Q.bank = Q.opts.slice();
 }
 function grade() {
-  const it = Q.it; Q.done = true;
+  const it = Q.it, gate = it.src !== "llm" && !!ENGINE.UNITS[it.skill], was = gate && ENGINE.passed(S, it.skill, M); Q.done = true; Q.marks = null;
   Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? ENGINE.orderOk(it, Q.built.map(t => t.label)) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
-  Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, counted: it.src !== "llm" });
+  if (it.type === "type" && Q.ok) Q.marks = ENGINE.typeMarks(it, Q.typed);
+  Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, marks: Q.marks, counted: it.src !== "llm" });
   if (RUN) { RUN.n++; if (Q.ok) RUN.ok++; }
-  if (Q.res.was < ENGINE.UNLOCK && Q.res.now >= ENGINE.UNLOCK && it.src !== "llm") toast("Portão aberto: o próximo já pode ser praticado.");
+  if (gate && !was && ENGINE.passed(S, it.skill, M)) toast("Portão aberto: o próximo já pode ser praticado.");
 }
 const recent = () => S.log.slice(-6).map(r => r.item);
 function nextFree() {
   const l = S.tl, uid = ui.unit[l] && ENGINE.UNITS[ui.unit[l]] && ENGINE.UNITS[ui.unit[l]].tl === l ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
-  const it = ENGINE.pick(ENGINE.itemsFor(uid, caps), M(uid), recent(), S.solved); ask(it, "free", () => { nextFree(); render(); });
+  const it = ENGINE.pickIn(S, uid, ENGINE.itemsFor(uid, caps), M, recent()); ask(it, "free", () => { nextFree(); render(); });
   if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], l), 250);
 }
 /* fila genérica: revisão de erros, questões do tutor */

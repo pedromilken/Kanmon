@@ -27,12 +27,16 @@ const ENGINE = (() => {
      Além do banco autoral, cada portão ganha exercícios gerados do próprio conteúdo já revisado:
      dos exemplos da teoria (frase -> sentido, sentido -> frase), dos baralhos (forma escrita <- leitura ou sentido, digitação da leitura)
      e dos diálogos (sentido da fala, resposta adequada). Os distratores saem do mesmo portão e dos vizinhos, com semente fixa. */
-  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").replace(/[ıđßœæøł]/g, c => ({ "ı": "i", "đ": "d", "ß": "ss", "œ": "oe", "æ": "ae", "ø": "o", "ł": "l" })[c]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
   const typeClean = rd => /^[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12}(, [A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12})*$/.test(rd || "");
   const typeAcc = rd => rd.split(/,\s*/).flatMap(x => [norm(x), norm(x).replace(/v/g, "u")]);
   /* Montar a frase: vale a ordem principal (q.w) e as ordens alternativas declaradas em q.a. */
   const orderOk = (it, labels) => [it.q.w].concat(it.q.a || []).some(w => w.join("\u0001") === labels.join("\u0001"));
   const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
+  /* Tom e acento: a resposta sem eles é aceita, mas a falta é mostrada ao aluno e vai para o registro.
+     null = a palavra não tem sinal; true = escrita com os sinais certos; false = faltou ou trocou algum. */
+  const bare = s => String(s || "").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}]/gu, "");
+  function typeMarks(it, txt) { const raw = (it.p ? it.card[0] : it.card[1]).split(/,\s*/); if (!raw.some(x => /[\u0300-\u036f]/.test(x.normalize("NFD")) || /[ıđß]/i.test(x))) return null; return raw.some(x => bare(x) === bare(txt)); }
   function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
   const EXP = {}, DLP = {}, IC = {};
   function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !!DATA[l].latin || !/[A-Za-z]{3,}/.test(t); }
@@ -123,14 +127,25 @@ const ENGINE = (() => {
      Base: testes de domínio de comprimento variável (Wald, 1947; Reckase, 1983) e aprendizagem para o domínio (Bloom, 1968;
      Corbett e Anderson, 1994): decide-se quando há evidência suficiente, não depois de um número fixo de questões. */
   const DIMS_OF = {};
+  /* produção: escrever a palavra ou montar a frase. Reconhecer a opção certa não basta para abrir o portão seguinte. */
+  const isProd = it => it.type === "type" || it.type === "order";
   function need(uid) {
     if (!DIMS_OF[uid]) DIMS_OF[uid] = [...new Set(itemsFor(uid, {}).map(i => i.dim))];
-    return { n: Math.max(8, Math.min(14, 2 * UNITS[uid].g.length)), dims: DIMS_OF[uid], perDim: 2 };
+    return { n: Math.max(8, Math.min(14, 2 * UNITS[uid].g.length)), dims: DIMS_OF[uid], perDim: 2, prod: itemsFor(uid, {}).filter(isProd).length >= 2 ? 2 : 0 };
   }
   function evidence(S, uid) {
     const nd = need(uid), ev = (S.skills[uid] && S.skills[uid].ev) || { n: 0, d: {} };
     const missN = Math.max(0, nd.n - ev.n), missD = nd.dims.map(d => ({ d, miss: Math.max(0, nd.perDim - (ev.d[d] || 0)) })).filter(x => x.miss > 0);
-    return { n: ev.n, need: nd.n, missN, missD, ok: missN === 0 && missD.length === 0, left: Math.max(missN, missD.reduce((a, x) => a + x.miss, 0)) };
+    /* ev.p = acertos de produção; progresso salvo antes desta regra não tem o campo e continua valendo */
+    const missP = ev.p == null && ev.n > 0 ? 0 : Math.max(0, nd.prod - (ev.p || 0));
+    return { n: ev.n, need: nd.n, missN, missD, missP, ok: missN === 0 && missD.length === 0 && missP === 0, left: Math.max(missN, missP, missD.reduce((a, x) => a + x.miss, 0)) };
+  }
+  /* escolha dentro de um portão: questão sim, questão não, busca a habilidade (ou a produção) que ainda falta para liberar o seguinte.
+     Sem isso, quem já sabe pode ficar preso: a dificuldade preferida nunca trazia a habilidade que faltava. */
+  function pickIn(S, uid, items, M, recent, r = Math.random) {
+    const e = evidence(S, uid); let pool = items;
+    if (e.n % 2 === 1) { const d = e.missD.map(x => x.d), a = items.filter(i => d.includes(i.dim)), b = e.missP ? items.filter(isProd) : []; pool = a.length ? a : b.length ? b : items; }
+    return pick(pool, M(uid), recent, S.solved, r);
   }
   const passed = (S, uid, M) => M(uid) >= UNLOCK && ((S.start[UNITS[uid].tl] || 0) > LEVEL_OF[uid] || evidence(S, uid).ok);
   /* desbloqueio: o portão n precisa do n-1 com 60% de domínio E evidência mínima; o nível L, de 60% dos portões do nível anterior */
@@ -220,5 +235,5 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, orderOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, typeMarks, orderOk, isProd, pickIn, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
 })();

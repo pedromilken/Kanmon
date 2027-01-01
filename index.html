@@ -274,7 +274,7 @@ nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);
 /* Kanmon - configuração do site.
    collect: endereço do coletor de progresso (aplicativo da web do Apps Script criado com tools/progresso/coletor_de_progresso.gs).
    Vazio: nada é enviado e a opção de compartilhar não aparece como ativa. */
-const CONFIG = { collect: "", version: "bcc4e2e005" };
+const CONFIG = { collect: "", version: "89c08a056f" };
 
 /* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
@@ -3558,12 +3558,16 @@ const ENGINE = (() => {
      Além do banco autoral, cada portão ganha exercícios gerados do próprio conteúdo já revisado:
      dos exemplos da teoria (frase -> sentido, sentido -> frase), dos baralhos (forma escrita <- leitura ou sentido, digitação da leitura)
      e dos diálogos (sentido da fala, resposta adequada). Os distratores saem do mesmo portão e dos vizinhos, com semente fixa. */
-  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  const norm = s => String(s || "").toLowerCase().replace(/ü/g, "v").replace(/[ıđßœæøł]/g, c => ({ "ı": "i", "đ": "d", "ß": "ss", "œ": "oe", "æ": "ae", "ø": "o", "ł": "l" })[c]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
   const typeClean = rd => /^[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12}(, [A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]{1,12})*$/.test(rd || "");
   const typeAcc = rd => rd.split(/,\s*/).flatMap(x => [norm(x), norm(x).replace(/v/g, "u")]);
   /* Montar a frase: vale a ordem principal (q.w) e as ordens alternativas declaradas em q.a. */
   const orderOk = (it, labels) => [it.q.w].concat(it.q.a || []).some(w => w.join("\u0001") === labels.join("\u0001"));
   const typeOk = (it, txt) => !!norm(txt) && it.acc.includes(norm(txt));
+  /* Tom e acento: a resposta sem eles é aceita, mas a falta é mostrada ao aluno e vai para o registro.
+     null = a palavra não tem sinal; true = escrita com os sinais certos; false = faltou ou trocou algum. */
+  const bare = s => String(s || "").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}]/gu, "");
+  function typeMarks(it, txt) { const raw = (it.p ? it.card[0] : it.card[1]).split(/,\s*/); if (!raw.some(x => /[\u0300-\u036f]/.test(x.normalize("NFD")) || /[ıđß]/i.test(x))) return null; return raw.some(x => bare(x) === bare(txt)); }
   function distract(id, ans, pools, f) { const r = rng(id), seen = new Set([ans]), out = []; for (const pool of pools) for (const x of shuffle(pool, r)) { const v = f(x); if (v && !seen.has(v)) { seen.add(v); out.push(v); if (out.length >= 3) return out; } } return out; }
   const EXP = {}, DLP = {}, IC = {};
   function exOk(l, e) { const t = e[0]; if (!e[1] || /[:\[\]=→()]/.test(t) || e[1].length > 70 || t.length < 3) return false; return l === "fil" || !!DATA[l].latin || !/[A-Za-z]{3,}/.test(t); }
@@ -3654,14 +3658,25 @@ const ENGINE = (() => {
      Base: testes de domínio de comprimento variável (Wald, 1947; Reckase, 1983) e aprendizagem para o domínio (Bloom, 1968;
      Corbett e Anderson, 1994): decide-se quando há evidência suficiente, não depois de um número fixo de questões. */
   const DIMS_OF = {};
+  /* produção: escrever a palavra ou montar a frase. Reconhecer a opção certa não basta para abrir o portão seguinte. */
+  const isProd = it => it.type === "type" || it.type === "order";
   function need(uid) {
     if (!DIMS_OF[uid]) DIMS_OF[uid] = [...new Set(itemsFor(uid, {}).map(i => i.dim))];
-    return { n: Math.max(8, Math.min(14, 2 * UNITS[uid].g.length)), dims: DIMS_OF[uid], perDim: 2 };
+    return { n: Math.max(8, Math.min(14, 2 * UNITS[uid].g.length)), dims: DIMS_OF[uid], perDim: 2, prod: itemsFor(uid, {}).filter(isProd).length >= 2 ? 2 : 0 };
   }
   function evidence(S, uid) {
     const nd = need(uid), ev = (S.skills[uid] && S.skills[uid].ev) || { n: 0, d: {} };
     const missN = Math.max(0, nd.n - ev.n), missD = nd.dims.map(d => ({ d, miss: Math.max(0, nd.perDim - (ev.d[d] || 0)) })).filter(x => x.miss > 0);
-    return { n: ev.n, need: nd.n, missN, missD, ok: missN === 0 && missD.length === 0, left: Math.max(missN, missD.reduce((a, x) => a + x.miss, 0)) };
+    /* ev.p = acertos de produção; progresso salvo antes desta regra não tem o campo e continua valendo */
+    const missP = ev.p == null && ev.n > 0 ? 0 : Math.max(0, nd.prod - (ev.p || 0));
+    return { n: ev.n, need: nd.n, missN, missD, missP, ok: missN === 0 && missD.length === 0 && missP === 0, left: Math.max(missN, missP, missD.reduce((a, x) => a + x.miss, 0)) };
+  }
+  /* escolha dentro de um portão: questão sim, questão não, busca a habilidade (ou a produção) que ainda falta para liberar o seguinte.
+     Sem isso, quem já sabe pode ficar preso: a dificuldade preferida nunca trazia a habilidade que faltava. */
+  function pickIn(S, uid, items, M, recent, r = Math.random) {
+    const e = evidence(S, uid); let pool = items;
+    if (e.n % 2 === 1) { const d = e.missD.map(x => x.d), a = items.filter(i => d.includes(i.dim)), b = e.missP ? items.filter(isProd) : []; pool = a.length ? a : b.length ? b : items; }
+    return pick(pool, M(uid), recent, S.solved, r);
   }
   const passed = (S, uid, M) => M(uid) >= UNLOCK && ((S.start[UNITS[uid].tl] || 0) > LEVEL_OF[uid] || evidence(S, uid).ok);
   /* desbloqueio: o portão n precisa do n-1 com 60% de domínio E evidência mínima; o nível L, de 60% dos portões do nível anterior */
@@ -3751,7 +3766,7 @@ const ENGINE = (() => {
     const errs = log.filter(x => x.tl === l && !x.ok).slice(-5).map(x => x.item);
     return { level: L.t, weakest: seen.slice(0, 3), strongest: seen.slice(-2).reverse(), recentErrors: errs };
   }
-  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, orderOk, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
+  return { LANGS, UNITS, LEVEL_OF, ORDER, UNLOCK, L0, rng, shuffle, deckCards, scriptDecks, wordDeck, itemsFor, distract, typeClean, typeAcc, typeOk, typeMarks, orderOk, isProd, pickIn, alphaDeck, options, answerKey, answerText, prompt, pick, levelOpen, unitOpen, prior, focus, sessionPlan, profile, need, evidence, passed, estimate, CAT, catStart, catNext, catAnswer, catDone, catLevel, catReliability, catB };
 })();
 
 /* Kanmon - alfabetização: o primeiro passo de cada idioma, antes dos portões.
@@ -4126,12 +4141,12 @@ function curLevel(l) { let li = 0; DATA[l].levels.forEach((L, i) => { if (ENGINE
 function record(it, ok, o = {}) {
   const counted = o.counted === false ? 0 : 1, t = tr(it.skill), c = it.c, preds = KT.predictAll(t, it, c), was = M(it.skill), half = !!(o.hint && ok);
   const last = S.log[S.log.length - 1], cont = last && Date.now() - last.ts < 18e5, sid = cont ? last.sid : Date.now().toString(36), pos = cont ? (last.pos || 0) + 1 : 1;
-  if (counted && !half) { const ev = t.ev || (t.ev = { n: 0, d: {} }); ev.n++; ev.d[it.dim] = (ev.d[it.dim] || 0) + 1; KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
+  if (counted && !half) { const ev = t.ev || (t.ev = { n: 0, d: {}, p: 0 }); if (ok && ev.p != null && ENGINE.isProd(it)) ev.p++; ev.n++; ev.d[it.dim] = (ev.d[it.dim] || 0) + 1; KT.updateAll(t, it, c, ok ? 1 : 0); const d = dimTr(it.tl, it.dim); KT.updateAll(d, it, c, ok ? 1 : 0); d.L = +KT.mastery(d, S.pilot).toFixed(4); }
   t.L = +KT.mastery(t, S.pilot).toFixed(4);
   if (ok && counted) S.solved[it.id] = 1;
   const xp = counted ? GAME.gain(S, it.d, ok, o.hint ? .5 : 1) : 2; S.xp += xp; if (counted) S.lastWrong = !ok;
   day(it.tl).q++;
-  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, src: it.src || "bank", sid, pos });
+  S.log.push({ ts: Date.now(), item: it.id, skill: it.skill, lv: it.lv, dim: it.dim, type: it.type, ok: ok ? 1 : 0, counted, w: o.hint ? .5 : 1, c: +c.toFixed(3), d: it.d, hint: o.hint ? 1 : 0, keyed: 0, free: S.free ? 1 : 0, prior: t.prior, lang: "pt", tl: it.tl, mode: o.mode || "free", before: +was.toFixed(3), after: t.L, preds, rt: o.rt || 0, conf: o.conf || undefined, mk: o.marks == null ? undefined : o.marks ? 1 : 0, src: it.src || "bank", sid, pos });
   if (S.log.length > 8000) S.log.splice(0, S.log.length - 8000);
   if (S.share && S.share.on && S.log.length % 15 === 0) setTimeout(() => shareSend(false), 500);
   save(); return { xp, was, now: t.L };
@@ -4143,16 +4158,17 @@ function ask(it, mode, next) {
   if (it.type === "order") Q.bank = Q.opts.slice();
 }
 function grade() {
-  const it = Q.it; Q.done = true;
+  const it = Q.it, gate = it.src !== "llm" && !!ENGINE.UNITS[it.skill], was = gate && ENGINE.passed(S, it.skill, M); Q.done = true; Q.marks = null;
   Q.ok = it.type === "type" ? ENGINE.typeOk(it, Q.typed) : it.type === "order" ? ENGINE.orderOk(it, Q.built.map(t => t.label)) : Q.opts[Q.pick].key === ENGINE.answerKey(it);
-  Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, counted: it.src !== "llm" });
+  if (it.type === "type" && Q.ok) Q.marks = ENGINE.typeMarks(it, Q.typed);
+  Q.res = record(it, Q.ok, { hint: Q.hint, rt: Date.now() - Q.t0, conf: Q.conf, mode: Q.mode, marks: Q.marks, counted: it.src !== "llm" });
   if (RUN) { RUN.n++; if (Q.ok) RUN.ok++; }
-  if (Q.res.was < ENGINE.UNLOCK && Q.res.now >= ENGINE.UNLOCK && it.src !== "llm") toast("Portão aberto: o próximo já pode ser praticado.");
+  if (gate && !was && ENGINE.passed(S, it.skill, M)) toast("Portão aberto: o próximo já pode ser praticado.");
 }
 const recent = () => S.log.slice(-6).map(r => r.item);
 function nextFree() {
   const l = S.tl, uid = ui.unit[l] && ENGINE.UNITS[ui.unit[l]] && ENGINE.UNITS[ui.unit[l]].tl === l ? ui.unit[l] : ENGINE.focus(S, l, M, MASTER()); ui.unit[l] = uid;
-  const it = ENGINE.pick(ENGINE.itemsFor(uid, caps), M(uid), recent(), S.solved); ask(it, "free", () => { nextFree(); render(); });
+  const it = ENGINE.pickIn(S, uid, ENGINE.itemsFor(uid, caps), M, recent()); ask(it, "free", () => { nextFree(); render(); });
   if (it.type === "listen") setTimeout(() => speak(it.say || it.card[0], l), 250);
 }
 /* fila genérica: revisão de erros, questões do tutor */
@@ -4381,7 +4397,7 @@ function qHtml() {
   else { const key = ENGINE.answerKey(it), lang = ["script", "read", "mean"].includes(it.type) ? "" : `lang="${l}"`;
     inner = `<div class="opts">${Q.opts.map((o, i) => Q.removed.includes(i) && !Q.done ? "" : `<button class="opt ${Q.done ? (o.key === key ? "right" : Q.pick === i ? "wrong" : "") : ""}" data-opt="${i}" ${Q.done ? "disabled" : ""} ${lang}>${esc(o.label)}</button>`).join("")}</div>`; }
   const tools = Q.done ? "" : `<div class="row tools">${S.conf ? `<span class="small muted">Confiança:</span>${["baixa", "média", "alta"].map((c, i) => `<button class="chip sm" data-conf="${i + 1}" aria-pressed="${Q.conf === i + 1}">${c}</button>`).join("")}` : ""}${it.type !== "order" && it.type !== "type" && Q.opts.length >= 4 && !Q.hint ? `<button class="btn sm" data-act="lens">Pista: tirar 2 opções</button>` : ""}${TUTOR.ready() && it.type !== "listen" ? `<button class="btn sm" data-act="thint">Pista do tutor</button>` : ""}</div>`;
-  const fb = Q.done ? `<div class="fb ${Q.ok ? "" : "no"}"><b>${Q.ok ? "Certo." : "Ainda não."}</b> Resposta: <span lang="${l}">${esc(ENGINE.answerText(it))}</span>. ${esc((it.q && it.q.e) || "")}${it.src === "llm" ? "" : ` <span class="muted small">Domínio do portão: ${pct(Q.res.was)}% → ${pct(Q.res.now)}%${Q.hint && Q.ok ? " (acerto com pista não conta como evidência)" : ""}.</span>`}</div>
+  const fb = Q.done ? `<div class="fb ${Q.ok ? "" : "no"}"><b>${Q.ok ? "Certo." : "Ainda não."}</b> Resposta: <span lang="${l}">${esc(ENGINE.answerText(it))}</span>. ${esc((it.q && it.q.e) || "")}${Q.ok && Q.marks === false ? ` <b>Atenção ao tom ou ao acento:</b> você escreveu ${esc(Q.typed)}. Valeu como acerto, mas confira os sinais.` : ""}${it.src === "llm" ? "" : ` <span class="muted small">Domínio do portão: ${pct(Q.res.was)}% → ${pct(Q.res.now)}%${Q.hint && Q.ok ? " (acerto com pista não conta como evidência)" : ""}.</span>`}</div>
     <div class="row" style="margin-top:12px"><button class="btn pri" data-act="next">Continuar</button><button class="btn" data-say="${esc(it.say || (it.type === "order" ? it.q.w.join(["ja", "zh"].includes(l) ? "" : " ") : it.type === "gap" ? it.q.o[0] : it.card[0]))}" data-l="${l}">Ouvir</button>${TUTOR.ready() ? `<button class="btn" data-act="texplain">Explicar com o tutor</button>` : ""}</div>` : "";
   return `<div class="card qcard"><div class="row"><span class="pill">${it.p ? "Escreva a palavra" : TYPE_LABEL[it.type]}</span><span class="pill">${DIM_LABEL[it.dim]}</span>${it.src === "llm" ? `<span class="pill warn">gerada por IA, não conta no modelo</span>` : ""}</div>
     ${it.type === "listen" ? `<div class="qtext"><button class="btn" data-say="${esc(it.say || it.card[0])}" data-l="${l}">Ouvir de novo</button></div>` : `<div class="qtext ${[...body].length > 8 ? "long" : [...body].length <= 4 && ["script", "read", "type"].includes(it.type) && !it.p && !DATA[l].latin ? "big" : ""}" ${["script", "read", "mean", "dlg", "type"].includes(it.type) && !it.p ? `lang="${l}"` : ""}>${esc(body)}</div>`}${inner}${tools}${fb}${Q.explain ? `<div class="tutorbox">${esc(Q.explain)}</div>` : ""}</div>`;
@@ -4418,7 +4434,7 @@ function vPratica() {
   let body;
   if (ui.mode === "c") { if (ui.card === undefined || ui.cardLang !== l) nextCard(); body = cardHtml(); }
   else { if (!Q || Q.it.tl !== l || Q.it.skill !== cur || Q.mode !== "free") nextFree(); body = qHtml(); }
-  const ev = ENGINE.evidence(S, cur), est = ENGINE.estimate(S, cur, M, S.log), evline = `${isOpen(cur) ? "" : `<p class="anote small">Este portão ainda está fechado na Trilha. Você pode treinar aqui à vontade: o que acertar já conta para o domínio dele, mas a Trilha continua abrindo na ordem.</p>`}<p class="small muted evl">Portão ${esc(uname(cur))}: ${pct(M(cur))}% de domínio; evidência ${Math.min(ev.n, ev.need)} de ${ev.need} respostas${ev.missD.length ? ", faltando " + ev.missD.map(x => x.miss + " de " + DIM_LABEL[x.d].toLowerCase()).join(" e ") : ""}. ${ENGINE.passed(S, cur, M) ? "O portão seguinte já está liberado." : est >= 60 ? "No ritmo atual, mais de 60 questões para liberar o seguinte: vale reler a teoria." : "Estimativa: cerca de " + est + " questões para liberar o seguinte."}</p>`;
+  const ev = ENGINE.evidence(S, cur), est = ENGINE.estimate(S, cur, M, S.log), evline = `${isOpen(cur) ? "" : `<p class="anote small">Este portão ainda está fechado na Trilha. Você pode treinar aqui à vontade: o que acertar já conta para o domínio dele, mas a Trilha continua abrindo na ordem.</p>`}<p class="small muted evl">Portão ${esc(uname(cur))}: ${pct(M(cur))}% de domínio; evidência ${Math.min(ev.n, ev.need)} de ${ev.need} respostas${ev.missD.length ? ", faltando " + ev.missD.map(x => x.miss + " de " + DIM_LABEL[x.d].toLowerCase()).join(" e ") : ""}${ev.missP ? `; falta acertar ${ev.missP} de escrever ou montar` : ""}. ${ENGINE.passed(S, cur, M) ? "O portão seguinte já está liberado." : est >= 60 ? "No ritmo atual, mais de 60 questões para liberar o seguinte: vale reler a teoria." : "Estimativa: cerca de " + est + " questões para liberar o seguinte."}</p>`;
   return `<h2>Prática</h2><p class="lead">A próxima questão fica perto do seu domínio atual. Hoje: ${day(l).q} questões e ${day(l).c} cartões em ${TL().name.toLowerCase()}.</p>` + wrap(`<div class="chips">${chips}</div>${modes}${ui.mode === "q" ? evline : ""}${body}`);
 }
 
