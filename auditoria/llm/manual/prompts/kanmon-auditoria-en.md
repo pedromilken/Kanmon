@@ -248,7 +248,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "deck.voc-B2.requirement","B2","Vocabulário B2","palavra","requirement","","requisito","","","","","","",""
 "deck.voc-B2.nevertheless","B2","Vocabulário B2","palavra","nevertheless","","não obstante","","","","","","",""
 "deck.voc-B2.barely","B2","Vocabulário B2","palavra","barely","","mal, quase não","","","","","","",""
-"deck.voc-B2.often","B2","Vocabulário B2","palavra","often","","com frequência","","","","","","",""
+"deck.voc-B2.seldom","B2","Vocabulário B2","palavra","seldom","","raramente","","","","","","",""
 "deck.voc-C1.nuance","C1","Vocabulário C1","palavra","nuance","","nuance","","","","","","",""
 "deck.voc-C1.outcome","C1","Vocabulário C1","palavra","outcome","","resultado, desfecho","","","","","","",""
 "deck.voc-C1.surge","C1","Vocabulário C1","palavra","surge","","aumento súbito","","","","","","",""

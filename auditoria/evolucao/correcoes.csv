@@ -308,3 +308,5 @@
 "2026-12-31","ru","ru7.g1","modelo","deepseek_api","Os sufixos -ик e -ичка dão tom afetivo","Os sufixos -ик e -ичк- dão tom afetivo","O -а é desinência, não parte do sufixo"
 "2026-12-31","ru","cult.ru-c5","modelo","deepseek_api","e budista, como a Buriácia.","e de forte tradição budista, como a Buriácia.","A Buriácia não tem maioria budista"
 "2026-12-31","zh","zh7.g2.ex0","modelo","deepseek_api","Wǒ zhī suǒyǐ lái","Wǒ zhīsuǒyǐ lái","之所以 é uma unidade, como as outras conjunções do material"
+"2027-01-01","de","deck.voc-C1.Auseinandersetzung","modelo","gemini_api","Aufgabe (tarefa)","Auseinandersetzung (debate, confronto)","Aufgabe no sentido de tarefa é palavra de A1; trocada por uma de C1"
+"2027-01-01","en","deck.voc-B2.seldom","modelo","gemini_api","often (com frequência)","seldom (raramente)","often é palavra de A1; trocada por uma de B2"

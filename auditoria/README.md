@@ -88,6 +88,32 @@ Remover apaga a chave só do computador. Para que ela deixe de valer, revogue-a 
 
 Os arquivos gerados (`RELATORIO.md`, `triagem/`, `evolucao/`, `humana/planilhas/`) mudam a cada rodada. Se o `git pull` reclamar de mudanças locais neles, descarte-as com `git checkout -- auditoria` e rode a auditoria de novo: o que os modelos já auditaram fica em `llm/execucoes/` e não se perde.
 
+## Revisão por especialistas
+
+O material que vai para o falante nativo é uma planilha Excel por idioma, em `humana/para-enviar/`.
+
+```
+node tools/auditar.js
+python tools/material_especialistas.py gerar
+```
+
+Cada planilha tem duas abas. **Leia primeiro** traz instruções curtas, em português e em inglês. **Revisão** traz as linhas em ordem de prioridade:
+
+1. **Dúvida aberta**: o que a auditoria por modelos não soube decidir, com a pergunta escrita para o especialista.
+2. **Alterada após auditoria**: linhas corrigidas por indicação de um modelo, que precisam de confirmação.
+3. **Conferência geral**: todo o resto.
+
+O especialista preenche três colunas amarelas (Está certo?, Correção, Comentário) e devolve o arquivo. Para aproveitar a devolução:
+
+```
+python tools/material_especialistas.py ler caminho/da/planilha-devolvida.xlsx
+node tools/aplicar_revisao.js auditoria/humana/preenchidas/kanmon-revisao-<idioma>-<nome>.csv
+```
+
+O primeiro comando grava um CSV em `humana/preenchidas/` e avisa se alguma linha mudou no conteúdo depois que a planilha foi gerada. O segundo lista as correções pedidas. Antes de enviar `humana/preenchidas/` ao repositório público, confirme com o revisor se o nome dele pode aparecer, ou peça que use um código.
+
+Gere as planilhas de novo antes de cada envio: elas refletem o conteúdo e as decisões do momento.
+
 ## Decisões
 
 ```

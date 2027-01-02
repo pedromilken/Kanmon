@@ -247,7 +247,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "deck.voc-C1.Nuance","C1","Vocabulário C1","palavra","Nuance","","nuance","","","","","","",""
 "deck.voc-C1.Auswirkung","C1","Vocabulário C1","palavra","Auswirkung","","efeito, impacto","","","","","","",""
 "deck.voc-C1.Aufschwung","C1","Vocabulário C1","palavra","Aufschwung","","retomada, ascensão","","","","","","",""
-"deck.voc-C1.Aufgabe","C1","Vocabulário C1","palavra","Aufgabe","","tarefa","","","","","","",""
+"deck.voc-C1.Auseinandersetzung","C1","Vocabulário C1","palavra","Auseinandersetzung","","debate, confronto (com um tema)","","","","","","",""
 "deck.voc-C1.umgehen","C1","Vocabulário C1","palavra","umgehen","","contornar","","","","","","",""
 "deck.voc-C1.beeinträchtigen","C1","Vocabulário C1","palavra","beeinträchtigen","","prejudicar","","","","","","",""
 "deck.voc-C1.dringend","C1","Vocabulário C1","palavra","dringend","","urgente","","","","","","",""
