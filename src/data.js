@@ -209,7 +209,7 @@ const DATA = {
       ] },
       { id: "ko3", t: "Primeiras frases", sub: "이에요/예요 e a partícula de tópico 은/는", g: [
         { t: "이에요 e 예요 (ser)", b: "Depois de consoante final vem 이에요; depois de vogal, 예요. O verbo fica no fim e não muda conforme a pessoa.", ex: [["저는 학생이에요.", "Eu sou estudante."], ["저는 페드로예요.", "Eu sou Pedro."]] },
-        { t: "은 e 는 (tópico)", b: "Depois de consoante final, 은; depois de vogal, 는. A escolha depende só do som anterior, como a e an em inglês. Corresponde ao は do japonês.", ex: [["저는 브라질 사람이에요.", "Eu sou brasileiro."], ["이름은 민수예요.", "O nome é Minsu."]] },
+        { t: "은 e 는 (tópico)", b: "Depois de consoante final, 은; depois de vogal, 는. A escolha depende só do som anterior; é uma troca por som, como a de a e an em inglês. Corresponde ao は do japonês.", ex: [["저는 브라질 사람이에요.", "Eu sou brasileiro."], ["이름은 민수예요.", "O nome é Minsu."]] },
         { t: "Cumprimentos", b: "안녕하세요? serve para qualquer hora do dia. 만나서 반가워요 é prazer em conhecer. 감사합니다 é obrigado.", ex: [["안녕하세요?", "Olá."], ["만나서 반가워요.", "Prazer em conhecer."]] }
       ], q: [
         { k: "m", q: "저는 학생（　）.", o: ["이에요", "예요", "은", "는"], e: "학생 termina em consoante." },

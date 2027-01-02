@@ -18,7 +18,7 @@ const REVIEW = (() => {
     D.culture.forEach(n => push(`cult.${n.id}`, "cult", "", DATA.cats[n.cat] || "", "", "", n.t + ": " + n.b));
     return CACHE[l] = out;
   }
-  const context = it => it.k === "gap" ? "erradas: " + it.wrong.join(" | ") + (it.note ? " · nota: " + it.note : "") : it.k === "order" ? "há outra ordem aceitável?" + (it.a && it.a.length ? " · já aceitas também: " + it.a.map(x => x.join(" ")).join(" | ") : "") : it.k === "ex" ? it.rule : it.k === "dlg" ? "fala " + it.who : "";
+  const context = it => it.k === "gap" ? "erradas: " + it.wrong.join(" | ") + (it.note ? " · nota: " + it.note : "") : it.k === "order" ? "há outra ordem aceitável?" + (it.a && it.a.length ? " · já aceitas também: " + it.a.map(x => x.map((w, i) => { const first = it.w[0], low = w === first && i > 0 && !/^I(\b|')/.test(w) ? w[0].toLowerCase() + w.slice(1) : w; return i === 0 ? low[0].toUpperCase() + low.slice(1) : low; }).join(" ")).join(" | ") : "") : it.k === "ex" ? it.rule : it.k === "dlg" ? "fala " + it.who : "";
   const csv = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   /* ans: { id: { v: "ok" | "odd" | "bad", alt: [...], fix, note } } */
   function toCsv(l, ans, who) {

@@ -59,7 +59,7 @@
       ] },
       { id: "te4", t: "A2: passado, futuro e ação em curso", sub: "Passado, futuro, contínuo e negação do passado", g: [
         { t: "Passado", b: "నేను వెళ్ళాను (fui), నేను చదివాను (li).", ex: [["నేను నిన్న బడికి వెళ్ళాను.", "Ontem fui à escola.", "Nenu ninna badiki vellanu."]] },
-        { t: "Futuro e ação em curso", b: "A ação em curso leva -తున్న- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo), చదువుతున్నది (ela está lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
+        { t: "Futuro e ação em curso", b: "A ação em curso leva -తున్న- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo), చదువుతోంది (ela está lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
         { t: "Negar o passado", b: "A forma do verbo em -a mais లేదు, igual para todas as pessoas: వెళ్ళ + లేదు.", ex: [["నేను వెళ్ళలేదు.", "Não fui.", "Nenu vellaledu."]] }
       ], q: [
         m("Fui: నేను （　）.", ["వెళ్ళాను", "వెళ్తాను", "వెళ్ళలేదు", "చదివాను"]),

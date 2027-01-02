@@ -43,7 +43,7 @@
       ] },
       { id: "mr3", t: "Presente e perguntas", sub: "-तो e -ते, नाही, palavras interrogativas, gostar", g: [
         { t: "Presente", b: "मी बोलतो (homem), मी बोलते (mulher); तुम्ही बोलता.", ex: [["मी मराठी बोलतो.", "Falo marati (homem).", "Mi Marathi bolto."], ["मी मराठी बोलते.", "Falo marati (mulher).", "Mi Marathi bolte."]] },
-        { t: "Perguntas e negação", b: "कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही.", ex: [["तुम्ही कुठे राहता?", "Onde o senhor mora?", "Tumhi kuthe rahta?"], ["मला समजत नाही.", "Não entendo.", "Mala samjat nahi."]] },
+        { t: "Perguntas e negação", b: "कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही (ex.: मी जात नाही); com आहे, a negação é só नाही (मी विद्यार्थी नाही).", ex: [["तुम्ही कुठे राहता?", "Onde o senhor mora?", "Tumhi kuthe rahta?"], ["मला समजत नाही.", "Não entendo.", "Mala samjat nahi."]] },
         { t: "Gostar", b: "Quem gosta vai na forma मला; o verbo concorda com a coisa.", ex: [["मला चहा आवडतो.", "Gosto de chá.", "Mala chaha avadto."]] }
       ], q: [
         m("Falo marati (homem): मी मराठी （　）.", ["बोलतो", "बोलते", "बोलता", "बोलतात"]),

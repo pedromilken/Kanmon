@@ -236,5 +236,5 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "zh7.g0","HSK5","HSK 5","explicação","Preferência: 宁可 e 与其","","宁可 A 也不 B: prefiro A a B. 与其 A 不如 B: em vez de A, melhor B.","","","","","","",""
 "zh7.g1.ex0","HSK5","HSK 5","exemplo","除非他道歉，否则我不原谅他。","Chúfēi tā dàoqiàn, fǒuzé wǒ bù yuánliàng tā.","A menos que ele peça desculpas, não o perdoo.","Condição: 哪怕, 除非, 一旦","","","","","",""
 "zh7.g1","HSK5","HSK 5","explicação","Condição: 哪怕, 除非, 一旦","","哪怕…也: nem que. 除非…否则: a menos que, senão. 一旦…就: assim que…, logo que…","","","","","","",""
-"zh7.g2.ex0","HSK5","HSK 5","exemplo","我之所以来，是因为想见你。","Wǒ zhī suǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ.","Se vim, foi porque queria ver você.","之所以…是因为","","","","","",""
+"zh7.g2.ex0","HSK5","HSK 5","exemplo","我之所以来，是因为想见你。","Wǒ zhīsuǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ.","Se vim, foi porque queria ver você.","之所以…是因为","","","","","",""
 ```

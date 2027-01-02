@@ -69,7 +69,7 @@
         m("Gosto de música: （　） нравится музыка.", ["Мне", "Я", "Меня", "Мой"]),
         m("Tenho vinte anos: Мне двадцать （　）.", ["лет", "год", "года", "годы"]),
         m("Eles trabalharam: Они （　）.", ["работали", "работал", "работала", "работают"]),
-        o("Gosto de música.", ["Мне", "нравится", "музыка"]),
+        o("Gosto de música.", ["Мне", "нравится", "музыка"], [["музыка", "Мне", "нравится"]]),
         o("Vou ler.", ["Я", "буду", "читать"])
       ] },
       { id: "ru5", t: "B1: genitivo, instrumental e prefixos", sub: "нет + genitivo, с + instrumental, verbos de movimento com prefixo", g: [
@@ -104,7 +104,7 @@
       ] },
       { id: "ru7", t: "C1: registro e expressões", sub: "Frases impessoais, diminutivos, estilo oficial, expressões idiomáticas", g: [
         { t: "Frases impessoais", b: "O estado vai no dativo, sem sujeito.", ex: [["Мне холодно.", "Estou com frio.", "Mne kholodno."], ["Мне не спится.", "Não consigo dormir.", "Mne ne spitsya."]] },
-        { t: "Diminutivos e estilo oficial", b: "Os sufixos -ик e -ичка dão tom afetivo: домик, водичка. Em documentos: в соответствии с (de acordo com), в связи с (em razão de).", ex: [["в соответствии с законом", "de acordo com a lei", "v sootvetstvii s zakonom"]] },
+        { t: "Diminutivos e estilo oficial", b: "Os sufixos -ик e -ичк- dão tom afetivo: домик, водичка. Em documentos: в соответствии с (de acordo com), в связи с (em razão de).", ex: [["в соответствии с законом", "de acordo com a lei", "v sootvetstvii s zakonom"]] },
         { t: "Expressões idiomáticas", b: "Ни пуха ни пера: boa sorte; responde-se К чёрту! Делать из мухи слона: fazer tempestade em copo d'água. Когда рак на горе свистнет: nunca.", ex: [["Он делает из мухи слона.", "Ele faz tempestade em copo d'água.", "On delayet iz mukhi slona."]] }
       ], q: [
         m("Ни пуха ни пера significa", ["boa sorte", "sem penas", "que pena", "nada feito"]),
@@ -134,7 +134,7 @@
       { id: "ru-c2", lv: 0, cat: "lingua", t: "ты, вы e o patronímico", b: "вы é o tratamento formal e também o plural. Em situação formal, chama-se a pessoa pelo nome e pelo patronímico, formado do nome do pai: Иван Петрович é Ivan, filho de Pyotr." },
       { id: "ru-c3", lv: 0, cat: "regioes", t: "Um país de onze fusos", b: "A Rússia se estende por onze fusos horários, mas o russo varia pouco de região para região. No norte, o o átono se pronuncia o; no centro e no sul, soa a, como no padrão de Moscou. Dentro do país falam-se mais de cem outras línguas, como o tártaro e o checheno." },
       { id: "ru-c4", lv: 0, cat: "folclore", t: "Baba-Iagá e o Ano-Novo", b: "Nos contos russos, Baba-Iagá é a bruxa que mora numa cabana sobre pés de galinha, e o Pássaro de Fogo traz sorte e perigo a quem o captura. A maior festa do ano é o Ano-Novo, com o Vovô Gelo e a neta Snegúrotchka; a Máslenitsa, com panquecas, despede o inverno." },
-      { id: "ru-c5", lv: 0, cat: "religiao", t: "Ortodoxia e diversidade", b: "Em 988, o príncipe Vladimir adotou o cristianismo de Bizâncio. A Igreja Ortodoxa Russa segue o calendário juliano, e o Natal cai em 7 de janeiro. O país tem também regiões de maioria muçulmana, como o Tartaristão, e budista, como a Buriácia." },
+      { id: "ru-c5", lv: 0, cat: "religiao", t: "Ortodoxia e diversidade", b: "Em 988, o príncipe Vladimir adotou o cristianismo de Bizâncio. A Igreja Ortodoxa Russa segue o calendário juliano, e o Natal cai em 7 de janeiro. O país tem também regiões de maioria muçulmana, como o Tartaristão, e de forte tradição budista, como a Buriácia." },
       { id: "ru-c6", lv: 0, cat: "historia", t: "Da Rus a 1991", b: "A Rus de Kiev formou-se no século IX. O domínio mongol durou de cerca de 1240 a 1480. Pedro, o Grande, simplificou o alfabeto em 1708. A Revolução de 1917 levou à União Soviética, que existiu de 1922 a 1991." }
     ]
   };

@@ -98,7 +98,7 @@ Responda só com um bloco CSV, sem texto antes ou depois, com este cabeçalho:
 "ur3.q7","A1","Presente habitual e perguntas","montar a frase","آپ کہاں رہتے ہیں","","Onde o senhor mora?","há outra ordem aceitável?","","","","","",""
 "ur3.g0.ex0","A1","Presente habitual e perguntas","exemplo","میں اردو بولتا ہوں۔","Main Urdu bolta hun.","Falo urdu (homem).","Presente habitual","","","","","",""
 "ur3.g0.ex1","A1","Presente habitual e perguntas","exemplo","میں اردو بولتی ہوں۔","Main Urdu bolti hun.","Falo urdu (mulher).","Presente habitual","","","","","",""
-"ur3.g0","A1","Presente habitual e perguntas","explicação","Presente habitual","","Radical + تا (homem), تی (mulher) ou تے (plural e respeito), mais ہونا.","","","","","","",""
+"ur3.g0","A1","Presente habitual e perguntas","explicação","Presente habitual","","Radical + تا (masculino singular), تی (feminino singular e feminino plural) ou تے (masculino plural e respeito), mais uma forma de ہونا (ہوں، ہے، ہیں).","","","","","","",""
 "ur3.g1.ex0","A1","Presente habitual e perguntas","exemplo","آپ کہاں رہتے ہیں؟","Ap kahan rahte hain?","Onde o senhor mora?","Perguntas e negação","","","","","",""
 "ur3.g1.ex1","A1","Presente habitual e perguntas","exemplo","میں نہیں سمجھتا۔","Main nahin samajhta.","Não entendo.","Perguntas e negação","","","","","",""
 "ur3.g1","A1","Presente habitual e perguntas","explicação","Perguntas e negação","","کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo, e o auxiliar costuma cair: میں نہیں سمجھتا.","","","","","","",""

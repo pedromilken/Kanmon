@@ -41,7 +41,7 @@
 "pa3.q7","A1","Presente habitual e perguntas","montar a frase","ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ","","Onde o senhor mora?","há outra ordem aceitável?","","","","","",""
 "pa3.g0.ex0","A1","Presente habitual e perguntas","exemplo","ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।","Main Panjabi bolda han.","Falo punjabi (homem).","Presente habitual","","","","","",""
 "pa3.g0.ex1","A1","Presente habitual e perguntas","exemplo","ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।","Main Panjabi boldi han.","Falo punjabi (mulher).","Presente habitual","","","","","",""
-"pa3.g0","A1","Presente habitual e perguntas","explicação","Presente habitual","","Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais o presente de ਹੋਣਾ (ਹਾਂ, ਹੈ, ਹੋ, ਹਨ); verbos cujo radical termina em vogal levam ਂ antes de ਦ: ਜਾਣਾ → ਜਾਂਦਾ, ਆਉਣਾ → ਆਉਂਦਾ.","","","","","","",""
+"pa3.g0","A1","Presente habitual e perguntas","explicação","Presente habitual","","Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais o presente de ਹੋਣਾ (ਹਾਂ, ਹੈ, ਹੋ, ਹਨ); verbos cujo radical termina em vogal levam ਂ antes de ਦ: ਜਾਣਾ → ਜਾਂਦਾ, ਆਉਣਾ → ਆਉਂਦਾ. Exceções frequentes: ਹੋਣਾ → ਹੁੰਦਾ, ਦੇਣਾ → ਦਿੰਦਾ.","","","","","","",""
 "pa3.g1.ex0","A1","Presente habitual e perguntas","exemplo","ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?","Tusin kitthe rahinde ho?","Onde o senhor mora?","Perguntas e negação","","","","","",""
 "pa3.g1.ex1","A1","Presente habitual e perguntas","exemplo","ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।","Main nahin samajhda.","Não entendo.","Perguntas e negação","","","","","",""
 "pa3.g1","A1","Presente habitual e perguntas","explicação","Perguntas e negação","","ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo, e o auxiliar costuma cair: ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ.","","","","","","",""

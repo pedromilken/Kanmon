@@ -45,7 +45,7 @@
 "mr3.g0","A1","Presente e perguntas","explicação","Presente","","मी बोलतो (homem), मी बोलते (mulher); तुम्ही बोलता.","","","","","","",""
 "mr3.g1.ex0","A1","Presente e perguntas","exemplo","तुम्ही कुठे राहता?","Tumhi kuthe rahta?","Onde o senhor mora?","Perguntas e negação","","","","","",""
 "mr3.g1.ex1","A1","Presente e perguntas","exemplo","मला समजत नाही.","Mala samjat nahi.","Não entendo.","Perguntas e negação","","","","","",""
-"mr3.g1","A1","Presente e perguntas","explicação","Perguntas e negação","","कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही.","","","","","","",""
+"mr3.g1","A1","Presente e perguntas","explicação","Perguntas e negação","","कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही (ex.: मी जात नाही); com आहे, a negação é só नाही (मी विद्यार्थी नाही).","","","","","","",""
 "mr3.g2.ex0","A1","Presente e perguntas","exemplo","मला चहा आवडतो.","Mala chaha avadto.","Gosto de chá.","Gostar","","","","","",""
 "mr3.g2","A1","Presente e perguntas","explicação","Gostar","","Quem gosta vai na forma मला; o verbo concorda com a coisa.","","","","","","",""
 "mr4.q0","A2","A2: agora, passado e futuro","completar","आहे","","Estou lendo: मी वाचत （　）.","erradas: आहात | होते | जाईन","","","","","",""

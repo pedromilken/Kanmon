@@ -1,6 +1,6 @@
 # Kanmon: relatório de auditoria
 
-Gerado em 2027-01-01 por `node tools/auditar.js`. Versão 63a808eb25, commit bc0a39b.
+Gerado em 2027-01-02 por `node tools/auditar.js`. Versão 3f6dffa879, commit 5b63528.
 
 ## Resumo
 
@@ -11,7 +11,7 @@ Gerado em 2027-01-01 por `node tools/auditar.js`. Versão 63a808eb25, commit bc0
 - Auditoria automática: 0 erros e 0 avisos
 - Auditoria por modelos: 12 idiomas com resposta, 170 linhas apontadas, 9 por dois ou mais modelos
 - Revisão humana: 0 idiomas com planilha devolvida, 0 linhas revistas (0 aprovadas, 0 com correção)
-- Correções registradas: 295
+- Correções registradas: 309
 - Apontamentos dos modelos: 184; pendentes de decisão: 0; à espera do especialista: 13
 
 ## Estado por idioma
@@ -45,8 +45,8 @@ Cada apontamento recebe uma decisão em `triagem/decisoes.csv` (`node tools/deci
 
 | Idioma | Apontamentos | Aplicados | Sem mudança | Rejeitados | Para o especialista | Pendentes |
 |---|---|---|---|---|---|---|
-| Russo | 7 | 6 | 1 | 0 | 0 | 0 |
-| Hindi | 7 | 4 | 3 | 0 | 0 | 0 |
+| Russo | 7 | 5 | 2 | 0 | 0 | 0 |
+| Hindi | 7 | 3 | 4 | 0 | 0 | 0 |
 | Urdu | 6 | 3 | 2 | 1 | 0 | 0 |
 | Bengali | 21 | 6 | 7 | 3 | 5 | 0 |
 | Marati | 7 | 4 | 2 | 0 | 1 | 0 |
@@ -76,7 +76,6 @@ Os avisos estão em `automatica/problemas.csv`.
 
 | Data | Versão | Idiomas | Portões | Exercícios | Testes | Erros | Avisos | Linhas por modelos | Linhas humanas | Correções |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-30 | 447f87daec | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 25 |
 | 2026-12-30 | 25a903864b | 20 | 145 | 8573 | 431 | 0 | 0 | 28 | 0 | 26 |
 | 2026-12-30 | 607f26dcbb | 20 | 145 | 8573 | 431 | 0 | 0 | 143 | 0 | 74 |
 | 2026-12-30 | bee8b7ee61 | 20 | 145 | 8571 | 431 | 0 | 0 | 163 | 0 | 82 |
@@ -88,3 +87,4 @@ Os avisos estão em `automatica/problemas.csv`.
 | 2026-12-31 | 983e2b57ac | 20 | 145 | 8571 | 433 | 0 | 0 | 170 | 0 | 102 |
 | 2026-12-31 | 4a06d68eb6 | 20 | 145 | 8569 | 433 | 0 | 0 | 170 | 0 | 252 |
 | 2026-12-31 | 63a808eb25 | 20 | 145 | 8569 | 433 | 0 | 0 | 170 | 0 | 295 |
+| 2027-01-02 | 3f6dffa879 | 20 | 145 | 8569 | 433 | 0 | 0 | 170 | 0 | 309 |

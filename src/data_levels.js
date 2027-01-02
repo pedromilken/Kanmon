@@ -107,7 +107,7 @@
   U("zh", { id: "zh7", t: "HSK 5", sub: "Escolha, condição extrema e chinês escrito", g: [
     { t: "Preferência: 宁可 e 与其", b: "宁可 A 也不 B: prefiro A a B. 与其 A 不如 B: em vez de A, melhor B.", ex: [["与其等他，不如自己去。", "Em vez de esperar por ele, melhor ir sozinho.", "Yǔqí děng tā, bùrú zìjǐ qù."]] },
     { t: "Condição: 哪怕, 除非, 一旦", b: "哪怕…也: nem que. 除非…否则: a menos que, senão. 一旦…就: assim que…, logo que…", ex: [["除非他道歉，否则我不原谅他。", "A menos que ele peça desculpas, não o perdoo.", "Chúfēi tā dàoqiàn, fǒuzé wǒ bù yuánliàng tā."]] },
-    { t: "之所以…是因为", b: "Apresenta primeiro o resultado e depois a causa.", ex: [["我之所以来，是因为想见你。", "Se vim, foi porque queria ver você.", "Wǒ zhī suǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ."]] },
+    { t: "之所以…是因为", b: "Apresenta primeiro o resultado e depois a causa.", ex: [["我之所以来，是因为想见你。", "Se vim, foi porque queria ver você.", "Wǒ zhīsuǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ."]] },
     { t: "Advérbios de avaliação", b: "未必: não necessariamente. 何必: para quê. 简直: simplesmente. 倒: ao contrário do esperado.", ex: [["他未必知道这件事。", "Ele não necessariamente sabe disso.", "Tā wèibì zhīdào zhè jiàn shì."]] },
     { t: "Marcas do chinês escrito", b: "将 no lugar de 把, 于 para lugar e tempo (位于, 成立于), 以…为…: tomar algo como.", ex: [["公司成立于2001年。", "A empresa foi fundada em 2001.", "Gōngsī chénglì yú èr líng líng yī nián."]] }
   ], q: [
@@ -169,13 +169,13 @@
     { t: "Orações antes do substantivo", b: "Verbo no passado: -(으)ㄴ. No presente: -는. No futuro: -(으)ㄹ. Adjetivo no presente: -(으)ㄴ. Atenção: 있다/없다 usam -는 (있는, 없는).", ex: [["어제 읽은 책", "o livro que li ontem"], ["지금 읽는 책", "o livro que estou lendo"]] },
     { t: "Conjectura", b: "-는 것 같다 (verbo no presente) e -(으)ㄴ 것 같다 (adjetivo ou passado): parece que. -나 보다 (depois de verbo) e -(으)ㄴ가 보다 (depois de adjetivo): pelo que vejo, deve ser.", ex: [["비가 오는 것 같아요.", "Parece que está chovendo."]] },
     { t: "Mudança e decisão", b: "-게 되다: acabar por, passar a. -기로 하다: decidir. -도록: de modo que.", ex: [["운동하기로 했어요.", "Decidi fazer exercício."]] },
-    { t: "Discurso indireto", b: "Afirmação: -다고 하다. Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },
+    { t: "Discurso indireto", b: "Afirmação: verbo -ㄴ/는다고 하다 (adjetivo -다고 하다; passado -았/었다고 하다). Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },
     { t: "Passiva e causativa", b: "Os sufixos -이-, -히-, -리-, -기- formam passivas (보다 vira 보이다) e causativas (먹다 vira 먹이다).", ex: [["산이 보여요.", "A montanha está visível."]] }
   ], q: [
     { k: "m", q: "O livro que li ontem: 어제 （　） 책", o: ["읽은", "읽는", "읽을", "읽고"], e: "" },
     { k: "m", q: "Parece que está chovendo: 비가 오는 것 （　）.", o: ["같아요", "있어요", "했어요", "돼요"], e: "" },
     { k: "m", q: "Disse que vem amanhã: 내일 （　） 했어요.", o: ["온다고", "오냐고", "오라고", "오자고"], e: "" },
-    { k: "m", q: "Decidi fazer exercício: 운동하기로 （　）.", o: ["했어요", "됐어요", "봤어요", "같아요"], e: "" }
+    { k: "m", q: "Decidi fazer exercício: 운동하기로 （　）.", o: ["했어요", "있어요", "봤어요", "같아요"], e: "" }
   ] });
   U("ko", { id: "ko7", t: "TOPIK 4", sub: "Proporção, causa com avaliação e finais de fala", g: [
     { t: "Proporção e descoberta", b: "-(으)ㄹ수록: quanto mais. -다 보니: de tanto fazer, percebi. -다가: no meio de uma ação, outra.", ex: [["공부하면 할수록 어려워요.", "Quanto mais estudo, mais difícil fica."]] },

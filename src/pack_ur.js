@@ -43,7 +43,7 @@
         o("Esta é a casa de Ali.", ["یہ", "علی", "کا", "گھر", "ہے"])
       ] },
       { id: "ur3", t: "Presente habitual e perguntas", sub: "تا e تی, نہیں, palavras interrogativas, gostar", g: [
-        { t: "Presente habitual", b: "Radical + تا (homem), تی (mulher) ou تے (plural e respeito), mais ہونا.", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
+        { t: "Presente habitual", b: "Radical + تا (masculino singular), تی (feminino singular e feminino plural) ou تے (masculino plural e respeito), mais uma forma de ہونا (ہوں، ہے، ہیں).", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
         { t: "Perguntas e negação", b: "کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo, e o auxiliar costuma cair: میں نہیں سمجھتا.", ex: [["آپ کہاں رہتے ہیں؟", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["میں نہیں سمجھتا۔", "Não entendo.", "Main nahin samajhta."]] },
         { t: "Gostar", b: "Quem gosta vai na forma com کو: مجھے (eu), تجھے (tu), اسے (ele, ela), آپ کو (o senhor).", ex: [["مجھے چائے پسند ہے۔", "Gosto de chá.", "Mujhe chae pasand hai."]] }
       ], q: [

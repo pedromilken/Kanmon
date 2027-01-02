@@ -274,7 +274,7 @@ nav.subviews a[aria-current="page"]{background:var(--lc);border-color:var(--lc);
 /* Kanmon - configuração do site.
    collect: endereço do coletor de progresso (aplicativo da web do Apps Script criado com tools/progresso/coletor_de_progresso.gs).
    Vazio: nada é enviado e a opção de compartilhar não aparece como ativa. */
-const CONFIG = { collect: "", version: "63a808eb25" };
+const CONFIG = { collect: "", version: "3f6dffa879" };
 
 /* Kanmon - conteúdo-base de japonês, mandarim e coreano (nível inicial): decks, portões, questões e diálogos.
    Questão "m": a primeira opção é a correta (o motor embaralha). Questão "o": palavras na ordem correta. */
@@ -487,7 +487,7 @@ const DATA = {
       ] },
       { id: "ko3", t: "Primeiras frases", sub: "이에요/예요 e a partícula de tópico 은/는", g: [
         { t: "이에요 e 예요 (ser)", b: "Depois de consoante final vem 이에요; depois de vogal, 예요. O verbo fica no fim e não muda conforme a pessoa.", ex: [["저는 학생이에요.", "Eu sou estudante."], ["저는 페드로예요.", "Eu sou Pedro."]] },
-        { t: "은 e 는 (tópico)", b: "Depois de consoante final, 은; depois de vogal, 는. A escolha depende só do som anterior, como a e an em inglês. Corresponde ao は do japonês.", ex: [["저는 브라질 사람이에요.", "Eu sou brasileiro."], ["이름은 민수예요.", "O nome é Minsu."]] },
+        { t: "은 e 는 (tópico)", b: "Depois de consoante final, 은; depois de vogal, 는. A escolha depende só do som anterior; é uma troca por som, como a de a e an em inglês. Corresponde ao は do japonês.", ex: [["저는 브라질 사람이에요.", "Eu sou brasileiro."], ["이름은 민수예요.", "O nome é Minsu."]] },
         { t: "Cumprimentos", b: "안녕하세요? serve para qualquer hora do dia. 만나서 반가워요 é prazer em conhecer. 감사합니다 é obrigado.", ex: [["안녕하세요?", "Olá."], ["만나서 반가워요.", "Prazer em conhecer."]] }
       ], q: [
         { k: "m", q: "저는 학생（　）.", o: ["이에요", "예요", "은", "는"], e: "학생 termina em consoante." },
@@ -632,7 +632,7 @@ const DATA = {
   U("zh", { id: "zh7", t: "HSK 5", sub: "Escolha, condição extrema e chinês escrito", g: [
     { t: "Preferência: 宁可 e 与其", b: "宁可 A 也不 B: prefiro A a B. 与其 A 不如 B: em vez de A, melhor B.", ex: [["与其等他，不如自己去。", "Em vez de esperar por ele, melhor ir sozinho.", "Yǔqí děng tā, bùrú zìjǐ qù."]] },
     { t: "Condição: 哪怕, 除非, 一旦", b: "哪怕…也: nem que. 除非…否则: a menos que, senão. 一旦…就: assim que…, logo que…", ex: [["除非他道歉，否则我不原谅他。", "A menos que ele peça desculpas, não o perdoo.", "Chúfēi tā dàoqiàn, fǒuzé wǒ bù yuánliàng tā."]] },
-    { t: "之所以…是因为", b: "Apresenta primeiro o resultado e depois a causa.", ex: [["我之所以来，是因为想见你。", "Se vim, foi porque queria ver você.", "Wǒ zhī suǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ."]] },
+    { t: "之所以…是因为", b: "Apresenta primeiro o resultado e depois a causa.", ex: [["我之所以来，是因为想见你。", "Se vim, foi porque queria ver você.", "Wǒ zhīsuǒyǐ lái, shì yīnwèi xiǎng jiàn nǐ."]] },
     { t: "Advérbios de avaliação", b: "未必: não necessariamente. 何必: para quê. 简直: simplesmente. 倒: ao contrário do esperado.", ex: [["他未必知道这件事。", "Ele não necessariamente sabe disso.", "Tā wèibì zhīdào zhè jiàn shì."]] },
     { t: "Marcas do chinês escrito", b: "将 no lugar de 把, 于 para lugar e tempo (位于, 成立于), 以…为…: tomar algo como.", ex: [["公司成立于2001年。", "A empresa foi fundada em 2001.", "Gōngsī chénglì yú èr líng líng yī nián."]] }
   ], q: [
@@ -694,13 +694,13 @@ const DATA = {
     { t: "Orações antes do substantivo", b: "Verbo no passado: -(으)ㄴ. No presente: -는. No futuro: -(으)ㄹ. Adjetivo no presente: -(으)ㄴ. Atenção: 있다/없다 usam -는 (있는, 없는).", ex: [["어제 읽은 책", "o livro que li ontem"], ["지금 읽는 책", "o livro que estou lendo"]] },
     { t: "Conjectura", b: "-는 것 같다 (verbo no presente) e -(으)ㄴ 것 같다 (adjetivo ou passado): parece que. -나 보다 (depois de verbo) e -(으)ㄴ가 보다 (depois de adjetivo): pelo que vejo, deve ser.", ex: [["비가 오는 것 같아요.", "Parece que está chovendo."]] },
     { t: "Mudança e decisão", b: "-게 되다: acabar por, passar a. -기로 하다: decidir. -도록: de modo que.", ex: [["운동하기로 했어요.", "Decidi fazer exercício."]] },
-    { t: "Discurso indireto", b: "Afirmação: -다고 하다. Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },
+    { t: "Discurso indireto", b: "Afirmação: verbo -ㄴ/는다고 하다 (adjetivo -다고 하다; passado -았/었다고 하다). Pergunta: -냐고 하다. Ordem: -(으)라고 하다. Proposta: -자고 하다.", ex: [["내일 온다고 했어요.", "Disse que vem amanhã."]] },
     { t: "Passiva e causativa", b: "Os sufixos -이-, -히-, -리-, -기- formam passivas (보다 vira 보이다) e causativas (먹다 vira 먹이다).", ex: [["산이 보여요.", "A montanha está visível."]] }
   ], q: [
     { k: "m", q: "O livro que li ontem: 어제 （　） 책", o: ["읽은", "읽는", "읽을", "읽고"], e: "" },
     { k: "m", q: "Parece que está chovendo: 비가 오는 것 （　）.", o: ["같아요", "있어요", "했어요", "돼요"], e: "" },
     { k: "m", q: "Disse que vem amanhã: 내일 （　） 했어요.", o: ["온다고", "오냐고", "오라고", "오자고"], e: "" },
-    { k: "m", q: "Decidi fazer exercício: 운동하기로 （　）.", o: ["했어요", "됐어요", "봤어요", "같아요"], e: "" }
+    { k: "m", q: "Decidi fazer exercício: 운동하기로 （　）.", o: ["했어요", "있어요", "봤어요", "같아요"], e: "" }
   ] });
   U("ko", { id: "ko7", t: "TOPIK 4", sub: "Proporção, causa com avaliação e finais de fala", g: [
     { t: "Proporção e descoberta", b: "-(으)ㄹ수록: quanto mais. -다 보니: de tanto fazer, percebi. -다가: no meio de uma ação, outra.", ex: [["공부하면 할수록 어려워요.", "Quanto mais estudo, mais difícil fica."]] },
@@ -1618,8 +1618,8 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
     menu: { alfabeto: "Alfabeto e pronúncia", trilha: "Trilha A1 a C1", escrita: "Escrita" },
     alphaIntro: "O espanhol usa o alfabeto latino e se lê quase como se escreve, então você já decifra boa parte. A alfabetização aqui cobre os sons que diferem do português: j, ll, ñ, z, h e rr, e as vogais, que são sempre fechadas.",
     alpha: [
-      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "como o rr de carro; mais suave na América, mais raspado na Espanha", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região; na Argentina e no Uruguai, como j ou ch de chá", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
-      ["son2", "Combinações e vogais", "Não há vogais abertas nem nasais: e e o são sempre fechados.", [["ch", "tch", "chico: menino", "chico"], ["rr", "r vibrante forte", "perro: cachorro", "perro"], ["ge, gi", "g com som de j", "gente: gente", "gente"], ["gue, gui", "g duro, com u mudo", "guitarra: violão", "guitarra"], ["qu", "k, com u mudo", "queso: queijo", "queso"], ["e, o", "sempre fechados, nunca como em pé e pó", "café: café", "café"]]]
+      ["son1", "Letras que mudam de som", "Em espanhol cada letra tem quase sempre o mesmo som. Estas são as que enganam o brasileiro.", [["j", "como o rr de carro", "jamón: presunto", "jamón"], ["ll", "lh ou i, conforme a região; na Argentina e no Uruguai, como j ou ch de chá", "calle: rua", "calle"], ["ñ", "nh", "niño: criança", "niño"], ["h", "mudo", "hola: olá", "hola"], ["z", "th do inglês na Espanha; s na América", "zapato: sapato", "zapato"], ["v", "soa como b", "vaso: copo", "vaso"]]],
+      ["son2", "Combinações e vogais", "Não há vogais abertas nem nasais: e e o são sempre fechados.", [["ch", "tch", "chico: menino", "chico"], ["rr", "r vibrante forte", "perro: cachorro", "perro"], ["ge, gi", "g com o som do j espanhol, o rr de carro", "gente: gente", "gente"], ["gue, gui", "g duro, com u mudo", "guitarra: violão", "guitarra"], ["qu", "k, com u mudo", "queso: queijo", "queso"], ["e, o", "sempre fechados, nunca como em pé e pó", "café: café", "café"]]]
     ],
     decks: [
       { id: "voc", t: "Primeiras palavras", word: true, c: [["hola", "olá"], ["gracias", "obrigado"], ["sí", "sim"], ["no", "não"], ["casa", "casa"], ["agua", "água"], ["comida", "comida"], ["amigo", "amigo"], ["trabajo", "trabalho"], ["escuela", "escola"], ["hoy", "hoje"], ["mañana", "amanhã; manhã"], ["ayer", "ontem"], ["calle", "rua"], ["dinero", "dinheiro"], ["tiempo", "tempo"], ["niño", "criança, menino"], ["mujer", "mulher"], ["hombre", "homem"], ["ciudad", "cidade"], ["libro", "livro"], ["coche", "carro"], ["pero", "mas"], ["también", "também"]] },
@@ -1688,7 +1688,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
       ] },
       { id: "es5", t: "B1: desejo, ordem e futuro", sub: "Subjuntivo presente, imperativo, futuro e condicional, pronomes", g: [
         { t: "Subjuntivo presente", b: "hable, coma, viva. Vem depois de querer que, esperar que e ojalá.", ex: [["Quiero que vengas mañana.", "Quero que você venha amanhã."], ["Ojalá llueva.", "Tomara que chova."]] },
-        { t: "Imperativo", b: "Afirmativo: habla, come. Negativo, com as formas do subjuntivo: no hables, no comas.", ex: [["No hables tan alto.", "Não fale tão alto."]] },
+        { t: "Imperativo", b: "Afirmativo: habla, come; há irregulares frequentes, como haz, ve, pon, sal, ten, ven. Negativo, com as formas do subjuntivo: no hables, no comas.", ex: [["No hables tan alto.", "Não fale tão alto."]] },
         { t: "Futuro, condicional e pronomes", b: "hablaré, hablaría. Pronomes de objeto: lo, la, le; le e les viram se antes de lo, la, los e las.", ex: [["Mañana hablaré con él.", "Amanhã falarei com ele."], ["Se lo doy.", "Eu o dou a ele."]] }
       ], q: [
         m("Quero que você venha: Quiero que （　）.", ["vengas", "vienes", "vendrás", "venir"]),
@@ -2110,7 +2110,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
         m("Gosto de música: （　） нравится музыка.", ["Мне", "Я", "Меня", "Мой"]),
         m("Tenho vinte anos: Мне двадцать （　）.", ["лет", "год", "года", "годы"]),
         m("Eles trabalharam: Они （　）.", ["работали", "работал", "работала", "работают"]),
-        o("Gosto de música.", ["Мне", "нравится", "музыка"]),
+        o("Gosto de música.", ["Мне", "нравится", "музыка"], [["музыка", "Мне", "нравится"]]),
         o("Vou ler.", ["Я", "буду", "читать"])
       ] },
       { id: "ru5", t: "B1: genitivo, instrumental e prefixos", sub: "нет + genitivo, с + instrumental, verbos de movimento com prefixo", g: [
@@ -2145,7 +2145,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
       ] },
       { id: "ru7", t: "C1: registro e expressões", sub: "Frases impessoais, diminutivos, estilo oficial, expressões idiomáticas", g: [
         { t: "Frases impessoais", b: "O estado vai no dativo, sem sujeito.", ex: [["Мне холодно.", "Estou com frio.", "Mne kholodno."], ["Мне не спится.", "Não consigo dormir.", "Mne ne spitsya."]] },
-        { t: "Diminutivos e estilo oficial", b: "Os sufixos -ик e -ичка dão tom afetivo: домик, водичка. Em documentos: в соответствии с (de acordo com), в связи с (em razão de).", ex: [["в соответствии с законом", "de acordo com a lei", "v sootvetstvii s zakonom"]] },
+        { t: "Diminutivos e estilo oficial", b: "Os sufixos -ик e -ичк- dão tom afetivo: домик, водичка. Em documentos: в соответствии с (de acordo com), в связи с (em razão de).", ex: [["в соответствии с законом", "de acordo com a lei", "v sootvetstvii s zakonom"]] },
         { t: "Expressões idiomáticas", b: "Ни пуха ни пера: boa sorte; responde-se К чёрту! Делать из мухи слона: fazer tempestade em copo d'água. Когда рак на горе свистнет: nunca.", ex: [["Он делает из мухи слона.", "Ele faz tempestade em copo d'água.", "On delayet iz mukhi slona."]] }
       ], q: [
         m("Ни пуха ни пера significa", ["boa sorte", "sem penas", "que pena", "nada feito"]),
@@ -2175,7 +2175,7 @@ DATA.shared.push({ id: "x8", t: "As Filipinas no mesmo mar", b: "O tagalo não u
       { id: "ru-c2", lv: 0, cat: "lingua", t: "ты, вы e o patronímico", b: "вы é o tratamento formal e também o plural. Em situação formal, chama-se a pessoa pelo nome e pelo patronímico, formado do nome do pai: Иван Петрович é Ivan, filho de Pyotr." },
       { id: "ru-c3", lv: 0, cat: "regioes", t: "Um país de onze fusos", b: "A Rússia se estende por onze fusos horários, mas o russo varia pouco de região para região. No norte, o o átono se pronuncia o; no centro e no sul, soa a, como no padrão de Moscou. Dentro do país falam-se mais de cem outras línguas, como o tártaro e o checheno." },
       { id: "ru-c4", lv: 0, cat: "folclore", t: "Baba-Iagá e o Ano-Novo", b: "Nos contos russos, Baba-Iagá é a bruxa que mora numa cabana sobre pés de galinha, e o Pássaro de Fogo traz sorte e perigo a quem o captura. A maior festa do ano é o Ano-Novo, com o Vovô Gelo e a neta Snegúrotchka; a Máslenitsa, com panquecas, despede o inverno." },
-      { id: "ru-c5", lv: 0, cat: "religiao", t: "Ortodoxia e diversidade", b: "Em 988, o príncipe Vladimir adotou o cristianismo de Bizâncio. A Igreja Ortodoxa Russa segue o calendário juliano, e o Natal cai em 7 de janeiro. O país tem também regiões de maioria muçulmana, como o Tartaristão, e budista, como a Buriácia." },
+      { id: "ru-c5", lv: 0, cat: "religiao", t: "Ortodoxia e diversidade", b: "Em 988, o príncipe Vladimir adotou o cristianismo de Bizâncio. A Igreja Ortodoxa Russa segue o calendário juliano, e o Natal cai em 7 de janeiro. O país tem também regiões de maioria muçulmana, como o Tartaristão, e de forte tradição budista, como a Buriácia." },
       { id: "ru-c6", lv: 0, cat: "historia", t: "Da Rus a 1991", b: "A Rus de Kiev formou-se no século IX. O domínio mongol durou de cerca de 1240 a 1480. Pedro, o Grande, simplificou o alfabeto em 1708. A Revolução de 1917 levou à União Soviética, que existiu de 1922 a 1991." }
     ]
   };
@@ -2374,7 +2374,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Esta é a casa de Ali.", ["یہ", "علی", "کا", "گھر", "ہے"])
       ] },
       { id: "ur3", t: "Presente habitual e perguntas", sub: "تا e تی, نہیں, palavras interrogativas, gostar", g: [
-        { t: "Presente habitual", b: "Radical + تا (homem), تی (mulher) ou تے (plural e respeito), mais ہونا.", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
+        { t: "Presente habitual", b: "Radical + تا (masculino singular), تی (feminino singular e feminino plural) ou تے (masculino plural e respeito), mais uma forma de ہونا (ہوں، ہے، ہیں).", ex: [["میں اردو بولتا ہوں۔", "Falo urdu (homem).", "Main Urdu bolta hun."], ["میں اردو بولتی ہوں۔", "Falo urdu (mulher).", "Main Urdu bolti hun."]] },
         { t: "Perguntas e negação", b: "کیا no início faz pergunta de sim ou não. کون (quem), کہاں (onde), کب (quando), کیوں (por quê), کیسے (como). نہیں vem antes do verbo, e o auxiliar costuma cair: میں نہیں سمجھتا.", ex: [["آپ کہاں رہتے ہیں؟", "Onde o senhor mora?", "Ap kahan rahte hain?"], ["میں نہیں سمجھتا۔", "Não entendo.", "Main nahin samajhta."]] },
         { t: "Gostar", b: "Quem gosta vai na forma com کو: مجھے (eu), تجھے (tu), اسے (ele, ela), آپ کو (o senhor).", ex: [["مجھے چائے پسند ہے۔", "Gosto de chá.", "Mujhe chae pasand hai."]] }
       ], q: [
@@ -2583,7 +2583,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "mr3", t: "Presente e perguntas", sub: "-तो e -ते, नाही, palavras interrogativas, gostar", g: [
         { t: "Presente", b: "मी बोलतो (homem), मी बोलते (mulher); तुम्ही बोलता.", ex: [["मी मराठी बोलतो.", "Falo marati (homem).", "Mi Marathi bolto."], ["मी मराठी बोलते.", "Falo marati (mulher).", "Mi Marathi bolte."]] },
-        { t: "Perguntas e negação", b: "कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही.", ex: [["तुम्ही कुठे राहता?", "Onde o senhor mora?", "Tumhi kuthe rahta?"], ["मला समजत नाही.", "Não entendo.", "Mala samjat nahi."]] },
+        { t: "Perguntas e negação", b: "कोण (quem), काय (o quê), कुठे (onde), केव्हा (quando), का (por quê). Na negação, o verbo fica em -त e vem नाही (ex.: मी जात नाही); com आहे, a negação é só नाही (मी विद्यार्थी नाही).", ex: [["तुम्ही कुठे राहता?", "Onde o senhor mora?", "Tumhi kuthe rahta?"], ["मला समजत नाही.", "Não entendo.", "Mala samjat nahi."]] },
         { t: "Gostar", b: "Quem gosta vai na forma मला; o verbo concorda com a coisa.", ex: [["मला चहा आवडतो.", "Gosto de chá.", "Mala chaha avadto."]] }
       ], q: [
         m("Falo marati (homem): मी मराठी （　）.", ["बोलतो", "बोलते", "बोलता", "बोलतात"]),
@@ -2687,7 +2687,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
         o("Esta é a casa de Ram.", ["ਇਹ", "ਰਾਮ", "ਦਾ", "ਘਰ", "ਹੈ"])
       ] },
       { id: "pa3", t: "Presente habitual e perguntas", sub: "-ਦਾ e -ਦੀ, ਨਹੀਂ, palavras interrogativas, gostar", g: [
-        { t: "Presente habitual", b: "Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais o presente de ਹੋਣਾ (ਹਾਂ, ਹੈ, ਹੋ, ਹਨ); verbos cujo radical termina em vogal levam ਂ antes de ਦ: ਜਾਣਾ → ਜਾਂਦਾ, ਆਉਣਾ → ਆਉਂਦਾ.", ex: [["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।", "Falo punjabi (homem).", "Main Panjabi bolda han."], ["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।", "Falo punjabi (mulher).", "Main Panjabi boldi han."]] },
+        { t: "Presente habitual", b: "Radical + ਦਾ (homem), ਦੀ (mulher) ou ਦੇ (plural e respeito), mais o presente de ਹੋਣਾ (ਹਾਂ, ਹੈ, ਹੋ, ਹਨ); verbos cujo radical termina em vogal levam ਂ antes de ਦ: ਜਾਣਾ → ਜਾਂਦਾ, ਆਉਣਾ → ਆਉਂਦਾ. Exceções frequentes: ਹੋਣਾ → ਹੁੰਦਾ, ਦੇਣਾ → ਦਿੰਦਾ.", ex: [["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦਾ ਹਾਂ।", "Falo punjabi (homem).", "Main Panjabi bolda han."], ["ਮੈਂ ਪੰਜਾਬੀ ਬੋਲਦੀ ਹਾਂ।", "Falo punjabi (mulher).", "Main Panjabi boldi han."]] },
         { t: "Perguntas e negação", b: "ਕੀ no início faz pergunta de sim ou não. ਕੌਣ (quem), ਕਿੱਥੇ (onde), ਕਦੋਂ (quando), ਕਿਉਂ (por quê). ਨਹੀਂ vem antes do verbo, e o auxiliar costuma cair: ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ.", ex: [["ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ?", "Onde o senhor mora?", "Tusin kitthe rahinde ho?"], ["ਮੈਂ ਨਹੀਂ ਸਮਝਦਾ।", "Não entendo.", "Main nahin samajhda."]] },
         { t: "Gostar", b: "Quem gosta vai na forma com ਨੂੰ: ਮੈਨੂੰ (eu), ਤੈਨੂੰ (tu), ਉਸਨੂੰ (ele, ela).", ex: [["ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ।", "Gosto de chá.", "Mainu chah pasand hai."]] }
       ], q: [
@@ -3380,7 +3380,7 @@ const DEVANAGARI = [["अ", "a", "vogal"], ["आ", "aa", "vogal"], ["इ", "i", 
       ] },
       { id: "te4", t: "A2: passado, futuro e ação em curso", sub: "Passado, futuro, contínuo e negação do passado", g: [
         { t: "Passado", b: "నేను వెళ్ళాను (fui), నేను చదివాను (li).", ex: [["నేను నిన్న బడికి వెళ్ళాను.", "Ontem fui à escola.", "Nenu ninna badiki vellanu."]] },
-        { t: "Futuro e ação em curso", b: "A ação em curso leva -తున్న- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo), చదువుతున్నది (ela está lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
+        { t: "Futuro e ação em curso", b: "A ação em curso leva -తున్న- e a terminação da pessoa: చదువుతున్నాను (estou lendo), చదువుతున్నాడు (ele está lendo), చదువుతోంది (ela está lendo).", ex: [["నేను రేపు వెళ్తాను.", "Irei amanhã.", "Nenu repu veltanu."], ["నేను చదువుతున్నాను.", "Estou lendo.", "Nenu chaduvutunnanu."]] },
         { t: "Negar o passado", b: "A forma do verbo em -a mais లేదు, igual para todas as pessoas: వెళ్ళ + లేదు.", ex: [["నేను వెళ్ళలేదు.", "Não fui.", "Nenu vellaledu."]] }
       ], q: [
         m("Fui: నేను （　）.", ["వెళ్ళాను", "వెళ్తాను", "వెళ్ళలేదు", "చదివాను"]),
